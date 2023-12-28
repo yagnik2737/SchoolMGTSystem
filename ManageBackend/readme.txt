@@ -1,0 +1,1 @@
+﻿Scaffold-DbContext "server=DESKTOP-6O86VQ0\MSSQLSERVER01;database=SEM-6-DB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Force

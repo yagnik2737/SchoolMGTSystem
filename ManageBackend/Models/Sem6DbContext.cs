@@ -1,0 +1,176 @@
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+
+namespace ManageBackend.Models;
+
+public partial class Sem6DbContext : DbContext
+{
+    public Sem6DbContext()
+    {
+    }
+
+    public Sem6DbContext(DbContextOptions<Sem6DbContext> options)
+        : base(options)
+    {
+    }
+
+    public virtual DbSet<AddressArea> AddressAreas { get; set; }
+
+    public virtual DbSet<City> Cities { get; set; }
+
+    public virtual DbSet<State> States { get; set; }
+
+    public virtual DbSet<Student> Students { get; set; }
+
+    public virtual DbSet<StudentAttechment> StudentAttechments { get; set; }
+
+    public virtual DbSet<Subject> Subjects { get; set; }
+
+    public virtual DbSet<Teacher> Teachers { get; set; }
+
+    public virtual DbSet<TeacherAttechment> TeacherAttechments { get; set; }
+
+    public virtual DbSet<User> Users { get; set; }
+
+    public virtual DbSet<UserAttechment> UserAttechments { get; set; }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("server=DESKTOP-6O86VQ0\\MSSQLSERVER01;database=SEM-6-DB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=True;");
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<AddressArea>(entity =>
+        {
+            entity.HasKey(e => e.AreaId).HasName("PK_AREA_MASTER");
+
+            entity.ToTable("Address_area");
+
+            entity.Property(e => e.AreaId).HasColumnName("AREA_ID");
+            entity.Property(e => e.AreaName)
+                .HasMaxLength(50)
+                .HasColumnName("AREA_NAME");
+            entity.Property(e => e.CityId).HasColumnName("CITY_ID");
+            entity.Property(e => e.Pincode)
+                .HasMaxLength(10)
+                .HasColumnName("PINCODE");
+            entity.Property(e => e.Remark)
+                .HasMaxLength(512)
+                .HasColumnName("REMARK");
+        });
+
+        modelBuilder.Entity<City>(entity =>
+        {
+            entity.HasKey(e => e.CityId).HasName("PK_MASTER_CITY");
+
+            entity.ToTable("City");
+
+            entity.Property(e => e.CityId).HasColumnName("CITY_ID");
+            entity.Property(e => e.CityName)
+                .HasMaxLength(50)
+                .HasColumnName("CITY_NAME");
+            entity.Property(e => e.Remark)
+                .HasMaxLength(512)
+                .HasColumnName("REMARK");
+            entity.Property(e => e.StateId).HasColumnName("STATE_ID");
+            entity.Property(e => e.StdCode)
+                .HasMaxLength(50)
+                .HasColumnName("STD_CODE");
+        });
+
+        modelBuilder.Entity<State>(entity =>
+        {
+            entity.HasKey(e => e.StateId).HasName("PK_MASTER_STATE");
+
+            entity.Property(e => e.StateId).HasColumnName("STATE_ID");
+            entity.Property(e => e.Remark)
+                .HasMaxLength(512)
+                .HasColumnName("REMARK");
+            entity.Property(e => e.StateName)
+                .HasMaxLength(50)
+                .HasColumnName("STATE_NAME");
+        });
+
+        modelBuilder.Entity<Student>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_Student");
+
+            entity.Property(e => e.BirthDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.Div).HasMaxLength(50);
+            entity.Property(e => e.EmailAddress).HasMaxLength(100);
+            entity.Property(e => e.FatherName).HasMaxLength(50);
+            entity.Property(e => e.FatherphoneNo).HasMaxLength(50);
+            entity.Property(e => e.FirstName).HasMaxLength(50);
+            entity.Property(e => e.JoiningDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.LastName).HasMaxLength(50);
+            entity.Property(e => e.MiddleName).HasMaxLength(50);
+            entity.Property(e => e.ModifiedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.MotherName).HasMaxLength(50);
+            entity.Property(e => e.PhoneNo).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<StudentAttechment>(entity =>
+        {
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+        });
+
+        modelBuilder.Entity<Subject>(entity =>
+        {
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.ModifiedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.Property(e => e.Value).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<Teacher>(entity =>
+        {
+            entity.ToTable("Teacher");
+
+            entity.Property(e => e.BirthDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.EmailAddress).HasMaxLength(100);
+            entity.Property(e => e.FirstName).HasMaxLength(50);
+            entity.Property(e => e.JoiningDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.LastName).HasMaxLength(50);
+            entity.Property(e => e.MiddleName).HasMaxLength(50);
+            entity.Property(e => e.ModifiedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.Password).IsRequired();
+            entity.Property(e => e.PhoneNo).HasMaxLength(50);
+            entity.Property(e => e.StandardId).HasMaxLength(50);
+            entity.Property(e => e.SubId).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<TeacherAttechment>(entity =>
+        {
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+        });
+
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.Property(e => e.BirthDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.EmailAddress).HasMaxLength(100);
+            entity.Property(e => e.EmpCode).HasMaxLength(50);
+            entity.Property(e => e.FirstName).HasMaxLength(50);
+            entity.Property(e => e.GenderId).HasMaxLength(50);
+            entity.Property(e => e.JoiningDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.LastName).HasMaxLength(50);
+            entity.Property(e => e.MiddleName).HasMaxLength(50);
+            entity.Property(e => e.ModifiedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.PhoneNo).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<UserAttechment>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_AdminAttechments");
+
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+        });
+
+        OnModelCreatingPartial(modelBuilder);
+    }
+
+    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+}
