@@ -1,0 +1,33 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-table.component';
+import { LoginComponent } from './shared/login/login.component';
+import { AuthGuardService } from './global/services/auth-guard.service';
+import { UserListComponent } from './pages/Admin/Users/List/user-list.component';
+
+const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  { path: 'login', component: LoginComponent, canActivate: [AuthGuardService] },
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'Users',
+    component: UserListComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'time-table',
+    component: ManageTimeTableComponent,
+    canActivate: [AuthGuardService],
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule],
+})
+export class AppRoutingModule {}

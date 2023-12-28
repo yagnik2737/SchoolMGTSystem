@@ -1,0 +1,27 @@
+<ng-container *ngIf="isAuthenticated(); else unauthenticated">
+  <app-user-home>
+    <router-outlet></router-outlet>
+  </app-user-home>
+</ng-container>
+
+<ng-template #unauthenticated>
+  <app-login></app-login>
+</ng-template>
+<ngx-spinner
+  bdColor="rgba(245, 245, 245, 0.80)"
+  size="medium"
+  color="#fff"
+  type="square-jelly-box"
+  [fullScreen]="true"
+  template="<img height='140px' src='../assets/images/loader.gif'/>"
+  ><p
+    style="
+      color: rgb(40, 45, 190);
+      font-size: 20px;
+      font-weight: 400;
+      padding-top: 65px;
+    "
+  >
+    Loading ...
+  </p></ngx-spinner
+>

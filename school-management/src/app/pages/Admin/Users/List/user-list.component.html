@@ -1,0 +1,175 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Users</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div class="pull-right">
+        <dx-button
+          text="Add Admin"
+          type="default"
+          (onClick)="onBtnAddUserClicked()"
+          [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+        >
+        </dx-button>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+<div class="d-con-page-tiles">
+  <div class="dashboard-content">
+    <div class="row mb-3">
+      <div class="col-xl-4 col-lg-2 col-sm-6 col-6 col-xs-2">
+        <div class="card card-stats mb-4 mb-xl-0 d-card-clickable">
+          <div class="card-body bg-new">
+            <div class="row">
+              <div class="col">
+                <h5 class="card-title text-uppercase text-card mb-0">Admin</h5>
+                <span class="h2 font-weight-bold mb-0 text-card">50 </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-4 col-lg-2 col-sm-6 col-6 col-xs-2">
+        <div class="card card-stats mb-4 mb-xl-0 d-card-clickable">
+          <div class="card-body bg-cancelled">
+            <div class="row">
+              <div class="col">
+                <h5 class="card-title text-uppercase text-card mb-0">Clerk</h5>
+                <span class="h2 font-weight-bold mb-0 text-card">50</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-4 col-lg-2 col-sm-6 col-6 col-xs-2">
+        <div class="card card-stats mb-4 mb-xl-0 d-card-clickable">
+          <div class="card-body bg-sent">
+            <div class="row">
+              <div class="col">
+                <h5 class="card-title text-uppercase text-card mb-0">Total</h5>
+                <span class="h2 font-weight-bold mb-0 text-card">50</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content-block dx-card responsive-paddings">
+  <div class="d-con-no-filter-grid-flex-row">
+    <dx-data-grid
+      class="d-grid-no-bacth-actions-filter"
+      [dataSource]="users"
+      [remoteOperations]="true"
+      keyExpr="id"
+      (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
+    >
+      <dxo-search-panel
+        [visible]="true"
+        [highlightCaseSensitive]="true"
+      ></dxo-search-panel>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
+      <dxo-filter-row [visible]="true"></dxo-filter-row>
+      <dxo-load-panel [enabled]="true"></dxo-load-panel>
+      <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+      <dxo-scrolling mode="virtual"></dxo-scrolling>
+      <dxo-export
+        [enabled]="true"
+        [fileName]="'Vison Users'"
+        [allowExportSelectedData]="false"
+      >
+        <dxo-texts exportAll="Export to Excel"></dxo-texts>
+      </dxo-export>
+      <dxi-column
+        caption="Profile"
+        [allowExporting]="false"
+        dataField="img"
+        [width]="80"
+        [allowFiltering]="false"
+        [allowSorting]="false"
+        cellTemplate="cellTemplate"
+      >
+        <div *dxTemplate="let data of 'cellTemplate'">
+          <img class="rounded" src="{{ data.value }}" />
+        </div>
+      </dxi-column>
+      <dxi-column dataField="firstName" caption="User Name"> </dxi-column>
+      <dxi-column dataField="emailAddress" caption="Email"> </dxi-column>
+      <dxi-column
+        dataField="empCode"
+        caption="Employee Code"
+        alignment="center"
+      >
+      </dxi-column>
+      <dxi-column dataField="role" caption="Role" alignment="center">
+      </dxi-column>
+      <dxi-column dataField="phoneNo" caption="Phone"> </dxi-column>
+      <dxi-column dataField="isActive" caption="Active"> </dxi-column>
+
+      <dxi-column
+        dataField="id"
+        [width]="80"
+        alignment="center"
+        caption="Action"
+        [allowEditing]="false"
+        [fixed]="true"
+        fixedPosition="right"
+        [allowExporting]="false"
+        [allowFiltering]="false"
+        [allowFixing]="false"
+        [allowGrouping]="false"
+        [allowHeaderFiltering]="false"
+        [allowHiding]="false"
+        [allowReordering]="false"
+        [allowResizing]="false"
+        [allowSearch]="false"
+        [allowSorting]="false"
+        cellTemplate="buttonTemplate"
+      >
+      </dxi-column>
+      <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+        <div class="d-con-cell-action">
+          <span
+            type="button"
+            class="grd-success-btn"
+            id="btnMainAction-{{ buttonInfo.data.id }}"
+            (click)="onBtnMainActionClick(buttonInfo.data.clientId)"
+          >
+            <i class="bx bxs-edit"></i>
+          </span>
+          <span
+            type="button"
+            class="grd-danger-btn"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="
+              onBtnMoreActionsClick(
+                buttonInfo.data,
+                'btnMoreActions-' + buttonInfo.row.rowIndex
+              )
+            "
+          >
+            <i class="fa-solid fa-trash"></i>
+          </span>
+        </div>
+      </div>
+      <!-- <dxo-summary>
+        <dxi-total-item column="firstName" summaryType="count" [customizeText]="count">
+        </dxi-total-item>
+      </dxo-summary> -->
+    </dx-data-grid>
+  </div>
+</div>
+<ng-template #componentContainer></ng-template>

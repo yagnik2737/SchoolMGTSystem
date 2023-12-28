@@ -1,0 +1,119 @@
+.auth-body-bg {
+  background-color: #222 !important;
+}
+// slider css
+@keyframes slidy {
+  0% {
+    left: 0%;
+  }
+
+  20% {
+    left: 0%;
+  }
+
+  25% {
+    left: -100%;
+  }
+
+  45% {
+    left: -100%;
+  }
+
+  50% {
+    left: -200%;
+  }
+
+  70% {
+    left: -200%;
+  }
+
+  75% {
+    left: -300%;
+  }
+
+  95% {
+    left: -300%;
+  }
+
+  100% {
+    left: -400%;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+}
+
+div#slider {
+  overflow: hidden;
+}
+
+div#slider figure img {
+  width: 20%;
+  height: 590px;
+  float: left;
+  filter: brightness(86%);
+}
+
+div#slider figure {
+  position: relative;
+  width: 500%;
+  height: 300%;
+  margin: 0;
+  left: 0;
+  text-align: left;
+  font-size: 0;
+  animation: 10s slidy infinite;
+}
+.slide {
+  height: 300px;
+}
+
+//========================= second column css
+
+.d-login-button {
+  margin-bottom: 15px;
+  margin-top: 20px;
+  font-size: 16px !important;
+  text-transform: uppercase;
+}
+
+.btn-block-50 {
+  width: 40%;
+}
+
+.auth-full-page-content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  background: #fff !important;
+  opacity: 0.99;
+  height: 100%;
+}
+
+@media (min-width: 1200px) {
+  .auth-full-page-content {
+    min-height: 100vh;
+  }
+
+  .auth-full-bg {
+    height: 100vh;
+  }
+}
+
+.d-login-in-error-panel {
+  background-color: rgba(221, 65, 65, 0.2);
+  padding: 20px;
+  text-align: left;
+  margin-bottom: 20px;
+  color: rgb(221, 65, 65);
+  border: 1px solid rgb(221, 65, 65);
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  padding: 10px;
+  font-size: 1em;
+  font-family: "Poppins", sans-serif !important;
+}

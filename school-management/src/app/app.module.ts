@@ -1,0 +1,133 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import {
+  DxButtonModule,
+  DxLoadPanelModule,
+  DxDataGridModule,
+  DxTemplateModule,
+  DxToolbarModule,
+  DxDrawerModule,
+  DxScrollViewModule,
+  DxTreeViewModule,
+  DevExtremeModule,
+  DxDropDownBoxModule,
+  DxSelectBoxModule,
+  DxCheckBoxModule,
+  DxContextMenuModule,
+  DxTabsModule,
+  DxFormModule,
+  DxPopupModule,
+  DxResponsiveBoxModule,
+  DxNumberBoxModule,
+  DxRadioGroupModule,
+  DxListModule,
+  DxTreeListModule,
+  DxFileUploaderModule,
+  DxTextBoxModule,
+  DxTagBoxModule,
+  DxTextAreaModule,
+  DxDateBoxModule,
+  DxValidatorModule,
+  DxValidationGroupModule,
+  DxColorBoxModule,
+  DxSwitchModule,
+  DxTabPanelModule,
+} from 'devextreme-angular';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { SideNavComponent } from './layout/side-nav/side-nav.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-table.component';
+import { CommonModule } from '@angular/common';
+import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { UserPanelComponent } from './layout/user-panel/user-panel.component';
+import { UserHomeComponent } from './layout/user-home/user-home.component';
+import { LoginComponent } from './shared/login/login.component';
+import { AuthService } from './shared/login/services/auth.service';
+import { SystemStateService } from './global/helpers/system-state.service';
+import { ScreenService } from './global/services/screen.service';
+import { UserProfileService } from './global/services/user-profile.service';
+import { AuthGuardService } from './global/services/auth-guard.service';
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { UserService } from './pages/Admin/Users/Services/user.service';
+import { GridListHelper } from './global/helpers/GridListHelper';
+import { UserListComponent } from './pages/Admin/Users/List/user-list.component';
+import { UserDetailComponent } from './pages/Admin/Users/Detail/user-detail/user-detail.component';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    SideNavComponent,
+    DashboardComponent,
+    ManageTimeTableComponent,
+    UserPanelComponent,
+    UserHomeComponent,
+    LoginComponent,
+    UserListComponent,
+    UserDetailComponent,
+  ],
+  imports: [
+    DevExtremeModule,
+    CommonModule,
+    FormsModule,
+    DxDataGridModule,
+    DxDropDownBoxModule,
+    DxButtonModule,
+    DxTabsModule,
+    DxSelectBoxModule,
+    DxCheckBoxModule,
+    DxContextMenuModule,
+    DxFormModule,
+    DxPopupModule,
+    // NgApexchartsModule,
+    DxScrollViewModule,
+    DxResponsiveBoxModule,
+    DxNumberBoxModule,
+    DxRadioGroupModule,
+    DxListModule,
+    DxTreeListModule,
+    DxFileUploaderModule,
+    DxTextBoxModule,
+    DxTagBoxModule,
+    DxTextAreaModule,
+    DxDateBoxModule,
+    DxTreeViewModule,
+    DxValidatorModule,
+    DxValidationGroupModule,
+    DxColorBoxModule,
+    DxSwitchModule,
+    BrowserAnimationsModule,
+    // DxChartModule,
+    // DxGalleryModule,
+    DxToolbarModule,
+    // DxFileUploaderModule,
+    DxTabPanelModule,
+    DxTemplateModule,
+    DxLoadPanelModule,
+    // DxHtmlEditorModule,
+    BrowserModule,
+    AppRoutingModule,
+    HttpClientModule,
+    NgxSpinnerModule,
+    FormsModule,
+    ReactiveFormsModule,
+    // EmailEditorModule,
+    // NgApexchartsModule,
+    // PdfJsViewerModule,
+    // NgxDropzoneModule,
+    // NgxQRCodeModule,
+  ],
+  providers: [
+    AuthService,
+    SystemStateService,
+    ScreenService,
+    UserProfileService,
+    AuthGuardService,
+    UserService,
+    GridListHelper,
+  ],
+  bootstrap: [AppComponent],
+})
+export class AppModule {}

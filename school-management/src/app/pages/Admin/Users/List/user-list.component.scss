@@ -1,0 +1,54 @@
+::ng-deep {
+  .card-stats .card-title {
+    font-size: 15px !important;
+    margin: 0 0 7px 0 !important;
+    font-weight: 600 !important;
+  }
+  .card-header .card-title,
+  .card-header .card-category {
+    font-size: 20px !important;
+  }
+  .card-stats .h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .d-card-clickable {
+    cursor: pointer;
+  }
+
+  .d-con-cell-action {
+    display: flex;
+    .grd-success-btn {
+      border-radius: 10px;
+      font-size: 20px;
+      background-color: #14a44d;
+      color: white;
+      padding: 0 3px;
+      margin: 0 10px;
+
+      &:hover {
+        background-color: #0f843d;
+      }
+    }
+    .grd-danger-btn {
+      border-radius: 10px;
+      font-size: 17px;
+      background-color: #dc4c64;
+      color: white;
+      padding: 0 5px;
+
+      &:hover {
+        background-color: #a4384a;
+      }
+    }
+  }
+}
+
+.d-con-no-filter-grid-flex-row {
+  display: flex;
+  flex-direction: row;
+  height: calc(100vh - 190px);
+  .screen-x-small & {
+    height: calc(100vh - 200px);
+  }
+}

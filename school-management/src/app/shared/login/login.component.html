@@ -1,0 +1,123 @@
+<div class="container-fluid p-0 auth-body-bg">
+  <div class="row g-0">
+    <!--  start colum -->
+    <div class="col-xl-8 col-12 col-md-6">
+      <div id="slider">
+        <figure>
+          <div style="text-align: center">
+            <img
+              style="max-height: 937px"
+              id="slide"
+              src="../../../assets/images/slider1.png"
+            />
+            <img id="slide" src="../../../assets/images/P11.jpg" />
+            <img id="slide" src="../../../assets/images/P8.jpg" />
+            <img id="slide" src="../../../assets/images/Doc1_page-0001.jpg" />
+          </div>
+        </figure>
+      </div>
+    </div>
+    <!-- end col -->
+    <div class="col-xl-4 col-12 col-md-6">
+      <div class="auth-full-page-content p-2">
+        <div class="w-100">
+          <div class="d-flex flex-column h-100">
+            <div class="my-auto m-4">
+              <div class="mb-4">
+                <img
+                  src="../../../assets/images/logo.png"
+                  style="
+                    display: block;
+                    margin-left: auto;
+                    margin-right: auto;
+                    width: 50%;
+                  "
+                  alt=""
+                />
+              </div>
+
+              <div class="d-login-in-error-panel" *ngIf="loginFailed">
+                <div [innerHTML]="loginFailedMsg"></div>
+              </div>
+              <div>
+                <dx-form
+                  #loginForm
+                  [formData]="loginInfo"
+                  [showColonAfterLabel]="false"
+                  labelMode="floatingMode"
+                  [requiredMark]="''"
+                  (onEditorEnterKey)="onFrmLoginEditorEnterKey($event)"
+                >
+                  <dxi-item
+                    dataField="roleId"
+                    editorType="dxSelectBox"
+                    [editorOptions]="{
+                      dataSource: dtsRoles,
+                      valueExpr: 'lookupValue',
+                      displayExpr: 'lookupText',
+                    }"
+                  >
+                    <dxo-label text="Role"></dxo-label>
+                    <dxi-validation-rule
+                      type="required"
+                      message="Role is required"
+                    >
+                    </dxi-validation-rule>
+                  </dxi-item>
+                  <dxi-item dataField="username">
+                    <dxi-validation-rule
+                      type="required"
+                      message="Username is required"
+                    >
+                    </dxi-validation-rule>
+                    <dxi-validation-rule
+                      type="email"
+                      *ngIf="isClient"
+                      message="Username is not valid"
+                    >
+                    </dxi-validation-rule>
+                    <dxo-label text="Username"></dxo-label>
+                  </dxi-item>
+
+                  <dxi-item
+                    dataField="password"
+                    [editorOptions]="{ mode: 'password' }"
+                  >
+                    <dxi-validation-rule
+                      type="required"
+                      message="Password is required"
+                    >
+                    </dxi-validation-rule>
+                    <dxo-label text="Password"></dxo-label>
+                  </dxi-item>
+                </dx-form>
+                <dx-button
+                  [text]="btnSigninText"
+                  [disabled]="isBtnSigninDisabled"
+                  type="default"
+                  (onClick)="onSignInBtnClick()"
+                  [elementAttr]="{
+                    class: 'd-login-button btn-block-50 bg-primary'
+                  }"
+                >
+                </dx-button>
+                <div class="mt-2">
+                  <p class="text-muted">
+                    Forgot your password ?
+                    <a
+                      (click)="onChangeScreenClick('password')"
+                      href="javascript:void(0)"
+                      class="text-primary"
+                    >
+                      <span class="text-primary">Click here</span>
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
