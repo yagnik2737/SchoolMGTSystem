@@ -2,6 +2,7 @@
 using ManageBackend.Models;
 using ManageBackend.Services.Teachers.DTO;
 using ManageBackend.Services.Users.DTO;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics.Eventing.Reader;
 
@@ -17,15 +18,22 @@ namespace ManageBackend.Services.Teachers
             _context = context; 
         }
 
-        public async Task<TeacherBasicDTO> Create(TeacherBasicDTO inputDTO)
+        public async Task<TeacherBasicDTO> Create(TeacherDTO teacherdata)
         {
+            var inputDTO = teacherdata.TeacherObj;
             //inputDTO.JoiningDate = inputDTO.JoiningDate.Value.Date.AddDays(1);
             //inputDTO.BirthDate = inputDTO.BirthDate.Value.Date.AddDays(1);
+            inputDTO.Password = inputDTO.FirstName + "123";
             inputDTO.Password = BCrypt.Net.BCrypt.HashPassword(inputDTO.Password);
             var entity = _mapper.Map<Teacher>(inputDTO);
             entity.CreatedDate = DateTime.Now;
             await _context.Teachers.AddAsync(entity);
             await _context.SaveChangesAsync();
+            var attechmet = await createAttechment(teacherdata.attchmentObj, entity.Id);
+            if (attechmet == null)
+            {
+                throw new Exception("Attechment Not Created");
+            }
             return _mapper.Map<TeacherBasicDTO>(entity);
         }
 
@@ -33,12 +41,12 @@ namespace ManageBackend.Services.Teachers
         {
             TeacherAttechment output = new TeacherAttechment();
             output.TeacherId = teacherId;
-            output.FileName = obj.FileName;
-            output.FileData = obj.FileData;
+            output.FileName = obj.FileName == null ? "" : obj.FileName;
+            output.FileData = obj.FileData == null ? "" : obj.FileData;
             output.CreatedDate = DateTime.Now;
 
-            _context.TeacherAttechments.AddAsync(output);
-            _context.SaveChanges();
+            await _context.TeacherAttechments.AddAsync(output);
+            await _context.SaveChangesAsync();
             return output;
         }
 
@@ -61,5 +69,58 @@ namespace ManageBackend.Services.Teachers
             var result = await _context.TeacherAttechments.Where(t => t.TeacherId == id).FirstOrDefaultAsync();
             return result;
         }
+
+        public async Task<TeacherBasicDTO> Update(TeacherDTO teacherdata)
+        {
+            try
+            {
+                var inputDTO = teacherdata.TeacherObj;
+
+                var userEntity = await _context.Teachers.Where(x => x.Id == inputDTO.Id).AsNoTracking().FirstOrDefaultAsync();
+                if (userEntity != null)
+                {
+                    var maper = _mapper.Map<Teacher>(inputDTO);
+                    maper.ModifiedDate = DateTime.Now;
+                    _context.Teachers.Update(maper);
+                    await _context.SaveChangesAsync();
+                    var attechemnt = await UpdateAttechment(teacherdata.attchmentObj, maper.Id);
+                    return _mapper.Map<TeacherBasicDTO>(maper);
+                }
+                else
+                {
+                    throw new Exception("User Not Found");
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public async Task<TeacherAttechment> UpdateAttechment(TeacherAttechment obj, int teacherId)
+        {
+
+            var attechments = _context.TeacherAttechments.Where(u => u.TeacherId == teacherId).FirstOrDefault();
+            if (attechments != null)
+            {
+                attechments.FileName = obj.FileName == null ? "" : obj.FileName;
+                attechments.FileData = obj.FileData == null ? "" : obj.FileData;
+                _context.TeacherAttechments.Update(attechments);
+                await _context.SaveChangesAsync();
+                return obj;
+            }
+            else
+            {
+                throw new Exception("Attechment not Updated");
+            }
+
+        }
+
+
+
+
     }
+
+
 }

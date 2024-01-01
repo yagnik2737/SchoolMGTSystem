@@ -19,6 +19,8 @@ public partial class Sem6DbContext : DbContext
 
     public virtual DbSet<City> Cities { get; set; }
 
+    public virtual DbSet<Role> Roles { get; set; }
+
     public virtual DbSet<State> States { get; set; }
 
     public virtual DbSet<Student> Students { get; set; }
@@ -77,6 +79,16 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.StdCode)
                 .HasMaxLength(50)
                 .HasColumnName("STD_CODE");
+        });
+
+        modelBuilder.Entity<Role>(entity =>
+        {
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.Description).HasMaxLength(500);
+            entity.Property(e => e.ModifiedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.Title)
+                .IsRequired()
+                .HasMaxLength(100);
         });
 
         modelBuilder.Entity<State>(entity =>
@@ -154,7 +166,6 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.EmailAddress).HasMaxLength(100);
             entity.Property(e => e.EmpCode).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(50);
-            entity.Property(e => e.GenderId).HasMaxLength(50);
             entity.Property(e => e.JoiningDate).HasColumnType("smalldatetime");
             entity.Property(e => e.LastName).HasMaxLength(50);
             entity.Property(e => e.MiddleName).HasMaxLength(50);

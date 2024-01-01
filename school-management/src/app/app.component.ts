@@ -1,6 +1,8 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from './shared/login/services/auth.service';
 import dxDataGrid from 'devextreme/ui/data_grid';
+import dxPopup from 'devextreme/ui/popup';
+import * as $ from 'jquery';
 
 @Component({
   selector: 'app-root',
@@ -42,6 +44,20 @@ export class AppComponent {
         //   showPageSizeSelector: true,
         //   allowedPageSizes: [25, 50, 75, 100]
         // }
+      },
+    });
+
+    dxPopup.defaultOptions({
+      options: {
+        onShowing: () => {
+          $('body').css({ overflow: 'hidden' });
+        },
+        onHiding: () => {
+          const hasShownPopup = $('body div').hasClass('d-con-popup');
+          if (!hasShownPopup) {
+            $('body').css({ overflow: 'auto' });
+          }
+        },
       },
     });
   }

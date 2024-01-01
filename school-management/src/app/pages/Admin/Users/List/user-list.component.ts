@@ -13,9 +13,11 @@ import {
 } from 'src/app/global/helpers/utility-classes';
 import { UserService } from '../Services/user.service';
 import { ListBase } from 'src/app/global/base-class/List-base';
-import { NgxSpinner, NgxSpinnerService } from 'ngx-spinner';
-import { UserDetailComponent } from '../Detail/user-detail/user-detail.component';
+import {  NgxSpinnerService } from 'ngx-spinner';
+import { UserDetailComponent } from '../Detail/user-detail.component';
 import { ComponentHelper } from 'src/app/global/helpers/component.helper';
+import { forkJoin } from 'rxjs';
+import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
 
 @Component({
   selector: 'app-user-list',
@@ -24,7 +26,12 @@ import { ComponentHelper } from 'src/app/global/helpers/component.helper';
 })
 export class UserListComponent extends ListBase implements OnInit {
   users: Array<any> = [];
-  selectedState: number = 0;
+
+  userSummary: any = {
+    allUser: 0,
+    clerkCount: 0,
+    adminUser: 0,
+  };
   public editUserComponentRef: ComponentRef<UserDetailComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;
@@ -44,8 +51,9 @@ export class UserListComponent extends ListBase implements OnInit {
     },
   ];
   ngOnInit(): void {
-    this.getAllUsers();
+    this.InitEditor();
   }
+
   constructor(
     private userser: UserService,
     public gridListHelper: GridListHelper,
@@ -58,10 +66,24 @@ export class UserListComponent extends ListBase implements OnInit {
   onBtnAddUserClicked() {
     super.ToggleLoadingPanel(true);
     this.isDataProcessing = true;
-    this.showUserDetail(null);
+    this.showUserDetail(null, null);
   }
 
-  public showUserDetail(entity) {
+  InitEditor() {
+    super.TogglegridLoadingPanel(true);
+    const dataSource = [
+      this.userser.getAllUsers(this.selectedState),
+      this.userser.getAllUserSummary(),
+    ];
+    forkJoin(dataSource).subscribe((res: any) => {
+      super.TogglegridLoadingPanel(false);
+      this.users = res[0];
+      this.userSummary = res[1];
+      console.log(res);
+    });
+  }
+
+  public showUserDetail(entity, Username) {
     this.editUserComponentRef = ComponentHelper.addComponent(
       this.componentFactoryResolver,
       this.componentContainer,
@@ -71,28 +93,22 @@ export class UserListComponent extends ListBase implements OnInit {
     if (entity == null) {
       detailInstance.popupTitle = 'New Admin';
     } else {
-      detailInstance.popupTitle = 'Admin - ' + entity.firstName;
+      detailInstance.popupTitle = 'Admin - ' + Username;
     }
 
-    detailInstance.userID = entity == null ? 0 : entity.id;
+    detailInstance.userID = entity == null ? 0 : entity;
     detailInstance.InitEditors();
 
     detailInstance.popupHiddenEvent.subscribe((response) => {
       this.isDataProcessing = false;
       super.ToggleLoadingPanel(false);
       if (detailInstance.isDataSaved) {
-        // this.initData();
+        this.InitEditor();
       }
       ComponentHelper.removeComponent(
         this.componentContainer,
         this.editUserComponentRef
       );
-    });
-  }
-
-  getAllUsers() {
-    this.userser.getAllUsers().subscribe((res: any) => {
-      this.users = res;
     });
   }
 
@@ -108,25 +124,46 @@ export class UserListComponent extends ListBase implements OnInit {
         'value',
         'text',
         this.selectedState,
-        this.onDdlArchiveValueChange,
-        null,
+        this.onDropValueChange,
+        this.ondropInit,
         true
       )
     );
   }
 
-  private onDdlArchiveValueChange = (args) => {
-    this.selectedState = args.value;
-    // this.GetUser(() => {
-    //   super.toggleLoadingPanel(false);
-    // });
+  private onDropValueChange = (args) => {
+    if (args != null) {
+      this.selectedState = args.value;
+    }
+    this.InitEditor();
   };
 
   onBtnRefreshClick = () => {
-    this.getAllUsers();
+    this.InitEditor();
   };
 
-  onBtnMainActionClick(data: any) {}
+  onBtnEditClick(data: any) {
+    super.ToggleLoadingPanel(true);
+    this.showUserDetail(data.id, data.userName);
+  }
 
-  onBtnMoreActionsClick(x: any, data: any) {}
+  onBtnDeleteClick(id: any) {
+    CustomDialogHelper.confirm('Are you sure you want to delete ?')
+      .show()
+      .done((popupResult) => {
+        if (popupResult) {
+          this.TogglegridLoadingPanel(true);
+          this.userser.deleteUser(id).subscribe((res: any) => {
+            if (res.success) {
+              this.TogglegridLoadingPanel(false);
+              CustomDialogHelper.notifySuccessMsg('User Deleted Successfully');
+              this.InitEditor();
+            }
+          });
+        }
+      });
+  }
+  public onGrdUsersRowClick(e) {
+    this.gridListHelper.onDoubleClick(e);
+  }
 }

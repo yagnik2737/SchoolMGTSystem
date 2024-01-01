@@ -13,6 +13,8 @@
         public string email { get; set; }
         public string userName { get; set; }    
         public int roleid { get; set; }
+
+        public string UserId { get; set; }    
         public string role { get; set; }
         public string imageurl { get; set; }
 

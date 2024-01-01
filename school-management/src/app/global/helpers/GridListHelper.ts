@@ -100,4 +100,39 @@ private getBatchActionsElementAttr(isModal: boolean, customsTarget?: string) {
   }
 }
 
+public onDoubleClick(e: any, AnchorId: string = '', callbackFn: any = null): void {
+  const component = e.component;
+  if (!component.clickCount) {
+      component.clickCount = 1;
+  } else {
+      component.clickCount = component.clickCount + 1;
+  }
+  if (!component.lastRowClickedId) {
+      component.lastRowClickedId = e.rowIndex;
+  }
+  if (component.clickCount === 1) {
+      component.lastClickTime = new Date();
+      setTimeout(() => {
+          component.lastClickTime = 0;
+          component.clickCount = 0;
+          component.lastRowClickedId = undefined;
+      }, 200);
+  } else if (component.clickCount === 2 && e.rowIndex === component.lastRowClickedId) {
+      const now: any = new Date();
+      if ((now - component.lastClickTime) < 200) {
+          if (AnchorId !== '') {
+              $('#' + AnchorId + '-' + e.data.id).click();
+          } else {
+              $('#btnMainAction-' + e.data.id).click();
+          }
+          if (callbackFn) {
+              callbackFn();
+          }
+      }
+      component.clickCount = 0;
+      component.lastClickTime = 0;
+      component.lastRowClickedId = undefined;
+  }
+}
+
 }

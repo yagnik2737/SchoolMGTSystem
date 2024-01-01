@@ -6,12 +6,32 @@ import { ServiceBase } from 'src/app/global/base-class/service-base';
   providedIn: 'root',
 })
 export class UserService extends ServiceBase {
-  private readonly getAllUsersURL = this.apiUrlDomain + 'api/users';
+  private readonly defaultURL = this.apiUrlDomain + 'users';
+  private readonly getUserByIdURL = this.defaultURL + '/getById/';
+  private readonly InsertUpdateUserURL = this.defaultURL + '/InsertUpdate';
+  private readonly getAllUserSummaryURL = this.defaultURL + '/userSummary';
+  private readonly DeleteUserURL = this.defaultURL + "?userId="
   constructor(private http: HttpClient) {
     super();
   }
 
-  getAllUsers() {
-    return this.http.get(this.getAllUsersURL);
+  getAllUsers(RoleId: any) {
+    return this.http.get(this.defaultURL + '?RoleId=' + RoleId);
+  }
+
+  getUserById(UID: any) {
+    return this.http.get(this.getUserByIdURL + UID);
+  }
+
+  InsertUpdateUser(user: any) {
+    return this.http.post(this.InsertUpdateUserURL, user);
+  }
+
+  getAllUserSummary() {
+    return this.http.get(this.getAllUserSummaryURL);
+  }
+
+  deleteUser(id : any){
+    return this.http.delete(this.DeleteUserURL + id);
   }
 }

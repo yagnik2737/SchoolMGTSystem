@@ -28,6 +28,7 @@ body {
 }
 
 .responsive-paddings {
+  position: relative;
   padding: 15px;
   padding-bottom: 0;
   .screen-large & {

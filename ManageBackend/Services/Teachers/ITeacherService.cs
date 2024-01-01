@@ -6,10 +6,12 @@ namespace ManageBackend.Services.Teachers
 {
     public interface ITeacherService
     { 
-        public Task<TeacherBasicDTO> Create(TeacherBasicDTO inputDTO);
+        public Task<TeacherBasicDTO> Create(TeacherDTO techcherobj);
         public Task<TeacherAttechment> createAttechment(TeacherAttechment obj, int teacherId);
 
         public Task<TeacherBasicDTO> GetById(int Id);
         public Task<TeacherAttechment> GetByIdAttachment(int id);
+
+        public Task<TeacherBasicDTO> Update(TeacherDTO teacherobj);
     }
 }

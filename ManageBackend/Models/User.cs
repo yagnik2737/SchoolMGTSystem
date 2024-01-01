@@ -23,7 +23,7 @@ public partial class User
 
     public int? BloodGroupId { get; set; }
 
-    public string GenderId { get; set; }
+    public int? GenderId { get; set; }
 
     public int? Age { get; set; }
 
@@ -33,7 +33,7 @@ public partial class User
 
     public bool? IsActive { get; set; }
 
-    public int? CreatedById { get; set; }
+    public string CreatedById { get; set; }
 
     public DateTime? CreatedDate { get; set; }
 

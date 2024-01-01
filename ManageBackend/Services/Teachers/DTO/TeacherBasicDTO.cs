@@ -1,4 +1,6 @@
-﻿namespace ManageBackend.Services.Teachers.DTO
+﻿using ManageBackend.Models;
+
+namespace ManageBackend.Services.Teachers.DTO
 {
     public class TeacherBasicDTO
     {
@@ -49,5 +51,11 @@
         public int? TeacherId { get; set; }
 
         public string SubId { get; set; }
+    }
+
+    public class TeacherDTO
+    {
+        public TeacherBasicDTO TeacherObj { get; set; }
+        public TeacherAttechment attchmentObj { get; set; }
     }
 }

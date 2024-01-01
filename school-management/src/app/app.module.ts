@@ -54,7 +54,13 @@ import { NgxSpinnerModule } from 'ngx-spinner';
 import { UserService } from './pages/Admin/Users/Services/user.service';
 import { GridListHelper } from './global/helpers/GridListHelper';
 import { UserListComponent } from './pages/Admin/Users/List/user-list.component';
-import { UserDetailComponent } from './pages/Admin/Users/Detail/user-detail/user-detail.component';
+import { UserDetailComponent } from './pages/Admin/Users/Detail/user-detail.component';
+import { AdreessService } from './global/services/adreess.service';
+import { GlobalClass } from './global/helpers/globalClass';
+import { CustomDialogHelper } from './global/helpers/custom-dialog.helper';
+import { PdfViewerComponent } from './shared/pdf-viwer/pdf-viewer/pdf-viewer.component';
+import { PdfJsViewerModule } from 'ng2-pdfjs-viewer';
+import { SystemSpinnerComponent } from './shared/system-spinner/system-spinner.component';
 
 @NgModule({
   declarations: [
@@ -67,6 +73,8 @@ import { UserDetailComponent } from './pages/Admin/Users/Detail/user-detail/user
     LoginComponent,
     UserListComponent,
     UserDetailComponent,
+    PdfViewerComponent,
+    SystemSpinnerComponent,
   ],
   imports: [
     DevExtremeModule,
@@ -99,6 +107,7 @@ import { UserDetailComponent } from './pages/Admin/Users/Detail/user-detail/user
     DxColorBoxModule,
     DxSwitchModule,
     BrowserAnimationsModule,
+
     // DxChartModule,
     // DxGalleryModule,
     DxToolbarModule,
@@ -115,7 +124,7 @@ import { UserDetailComponent } from './pages/Admin/Users/Detail/user-detail/user
     ReactiveFormsModule,
     // EmailEditorModule,
     // NgApexchartsModule,
-    // PdfJsViewerModule,
+    PdfJsViewerModule,
     // NgxDropzoneModule,
     // NgxQRCodeModule,
   ],
@@ -127,6 +136,9 @@ import { UserDetailComponent } from './pages/Admin/Users/Detail/user-detail/user
     AuthGuardService,
     UserService,
     GridListHelper,
+    AdreessService,
+    GlobalClass,
+    CustomDialogHelper,
   ],
   bootstrap: [AppComponent],
 })

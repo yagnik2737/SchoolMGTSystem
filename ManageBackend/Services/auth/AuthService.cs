@@ -34,6 +34,7 @@ namespace ManageBackend.Services.auth
                         resObj.roleid = user.RoleId;
                         resObj.role = authdetail.roleId == 1 ? "Admin" : "Clerk";
                         resObj.userName = user.FirstName +' '+ user.LastName;
+                        resObj.UserId = user.Id + "#" + user.RoleId;
                         resObj.email = user.EmailAddress;
                         resObj.imageurl = user.ByteImg;
                         resObj.success = true;

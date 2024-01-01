@@ -4,8 +4,6 @@ export class ServiceBase {
   public messages: any[] = [];
 
   constructor() {
-    this.apiUrlDomain = 'https://localhost:44355/';
+    this.apiUrlDomain = 'https://localhost:44355/api/';
   }
-
-  
 }

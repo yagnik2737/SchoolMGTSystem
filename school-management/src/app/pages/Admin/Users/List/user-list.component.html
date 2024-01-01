@@ -29,36 +29,51 @@
   <div class="dashboard-content">
     <div class="row mb-3">
       <div class="col-xl-4 col-lg-2 col-sm-6 col-6 col-xs-2">
-        <div class="card card-stats mb-4 mb-xl-0 d-card-clickable">
+        <div
+          class="card card-stats mb-4 mb-xl-0 d-card-clickable"
+          (click)="onTileClick(1)"
+        >
           <div class="card-body bg-new">
             <div class="row">
               <div class="col">
                 <h5 class="card-title text-uppercase text-card mb-0">Admin</h5>
-                <span class="h2 font-weight-bold mb-0 text-card">50 </span>
+                <span class="h2 font-weight-bold mb-0 text-card"
+                  >{{ userSummary.adminUser }}
+                </span>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="col-xl-4 col-lg-2 col-sm-6 col-6 col-xs-2">
-        <div class="card card-stats mb-4 mb-xl-0 d-card-clickable">
+        <div
+          class="card card-stats mb-4 mb-xl-0 d-card-clickable"
+          (click)="onTileClick(2)"
+        >
           <div class="card-body bg-cancelled">
             <div class="row">
               <div class="col">
                 <h5 class="card-title text-uppercase text-card mb-0">Clerk</h5>
-                <span class="h2 font-weight-bold mb-0 text-card">50</span>
+                <span class="h2 font-weight-bold mb-0 text-card">{{
+                  userSummary.clerkCount
+                }}</span>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="col-xl-4 col-lg-2 col-sm-6 col-6 col-xs-2">
-        <div class="card card-stats mb-4 mb-xl-0 d-card-clickable">
+        <div
+          class="card card-stats mb-4 mb-xl-0 d-card-clickable"
+          (click)="onTileClick(0)"
+        >
           <div class="card-body bg-sent">
             <div class="row">
               <div class="col">
                 <h5 class="card-title text-uppercase text-card mb-0">Total</h5>
-                <span class="h2 font-weight-bold mb-0 text-card">50</span>
+                <span class="h2 font-weight-bold mb-0 text-card">{{
+                  userSummary.allUser
+                }}</span>
               </div>
             </div>
           </div>
@@ -69,6 +84,7 @@
 </div>
 
 <div class="content-block dx-card responsive-paddings">
+  <system-spinner [grdspin]="true"></system-spinner>
   <div class="d-con-no-filter-grid-flex-row">
     <dx-data-grid
       class="d-grid-no-bacth-actions-filter"
@@ -76,6 +92,7 @@
       [remoteOperations]="true"
       keyExpr="id"
       (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
+      (onRowClick)="onGrdUsersRowClick($event)"
     >
       <dxo-search-panel
         [visible]="true"
@@ -83,7 +100,7 @@
       ></dxo-search-panel>
       <dxo-header-filter [visible]="true"></dxo-header-filter>
       <dxo-filter-row [visible]="true"></dxo-filter-row>
-      <dxo-load-panel [enabled]="true"></dxo-load-panel>
+
       <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
       <dxo-scrolling mode="virtual"></dxo-scrolling>
       <dxo-export
@@ -102,11 +119,11 @@
         [allowSorting]="false"
         cellTemplate="cellTemplate"
       >
-        <div *dxTemplate="let data of 'cellTemplate'">
-          <img class="rounded" src="{{ data.value }}" />
+        <div *dxTemplate="let temp of 'cellTemplate'">
+          <img class="grd-img" src="{{ temp.data.imgUrl }}" />
         </div>
       </dxi-column>
-      <dxi-column dataField="firstName" caption="User Name"> </dxi-column>
+      <dxi-column dataField="userName" caption="User Name"> </dxi-column>
       <dxi-column dataField="emailAddress" caption="Email"> </dxi-column>
       <dxi-column
         dataField="empCode"
@@ -114,7 +131,7 @@
         alignment="center"
       >
       </dxi-column>
-      <dxi-column dataField="role" caption="Role" alignment="center">
+      <dxi-column dataField="roleName" caption="Role" alignment="center">
       </dxi-column>
       <dxi-column dataField="phoneNo" caption="Phone"> </dxi-column>
       <dxi-column dataField="isActive" caption="Active"> </dxi-column>
@@ -142,27 +159,22 @@
       </dxi-column>
       <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
         <div class="d-con-cell-action">
-          <span
-            type="button"
-            class="grd-success-btn"
+          <dx-button
+            icon="edit"
+            type="success"
+            class="grd-btn"
             id="btnMainAction-{{ buttonInfo.data.id }}"
-            (click)="onBtnMainActionClick(buttonInfo.data.clientId)"
+            (click)="onBtnEditClick(buttonInfo.data)"
           >
-            <i class="bx bxs-edit"></i>
-          </span>
-          <span
-            type="button"
-            class="grd-danger-btn"
+          </dx-button>
+          <dx-button
+            icon="trash"
+            type="danger"
+            class="grd-btn ms-2"
             id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
-            (click)="
-              onBtnMoreActionsClick(
-                buttonInfo.data,
-                'btnMoreActions-' + buttonInfo.row.rowIndex
-              )
-            "
+            (click)="onBtnDeleteClick(buttonInfo.data.id)"
           >
-            <i class="fa-solid fa-trash"></i>
-          </span>
+          </dx-button>
         </div>
       </div>
       <!-- <dxo-summary>

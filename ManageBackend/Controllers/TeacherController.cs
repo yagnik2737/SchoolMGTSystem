@@ -18,27 +18,48 @@ namespace ManageBackend.Controllers
             _teacherSer = teacherSer;
         }
 
-        public class TeacherDTO
-        {
-            public TeacherBasicDTO TeacherObj { get; set; }
-            public TeacherAttechment attchmentObj { get; set; }
-        }
+       
 
         [HttpPost]
         [Route("create")]
         public async Task<IActionResult> Create([FromBody] TeacherDTO obj_data)
         {
-            var result = await _teacherSer.Create(obj_data.TeacherObj);
 
-            var res = await _teacherSer.createAttechment(obj_data.attchmentObj, result.Id);
-            if (result != null && res != null)
+            try
             {
-                return Ok(new { success = true, message = "Teacher created successfully", });
+                if (obj_data.TeacherObj.Id > 0)
+                {
+                    var result = await _teacherSer.Update(obj_data);
+
+                    if (result != null)
+                    {
+                        return Ok(new { success = true, message = "User Updated successfully", });
+                    }
+                    else
+                    {
+                        return BadRequest();
+                    }
+
+                }
+                else
+                {
+                    var result = await _teacherSer.Create(obj_data);
+
+                    if (result != null)
+                    {
+                        return Ok(new { success = true, message = "User created successfully", });
+                    }
+                    else
+                    {
+                        return BadRequest();
+                    }
+                }
             }
-            else
+            catch (Exception e)
             {
-                return BadRequest();
+                return BadRequest(e);
             }
+
         }
 
         [HttpGet]

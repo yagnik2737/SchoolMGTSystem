@@ -61,4 +61,19 @@ export class UserProfileService {
     }
     return this._Image;
   }
+
+  private _UserId: string;
+  set UserId(id: string) {
+    this._UserId = id;
+    sessionStorage.setItem('UserId', String(id));
+  }
+
+  get UserId() {
+    var id = sessionStorage.getItem('UserId');
+    if (id) {
+      return id;
+    }
+    return this._UserId;
+  }
+
 }

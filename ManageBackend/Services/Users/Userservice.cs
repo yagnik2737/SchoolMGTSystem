@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
+using ManageBackend.Enums;
 using ManageBackend.Models;
 using ManageBackend.Services.Users.DTO;
 using Microsoft.EntityFrameworkCore;
-using System.Reflection.Metadata.Ecma335;
 
 namespace ManageBackend.Services.Users
 {
@@ -17,29 +17,7 @@ namespace ManageBackend.Services.Users
             _context = context;
         }
 
-        //    public async Task<List<UserBasicDTO>> getByFilter(UserFilterDTO filterDTO)
-        //    {
-        //        List<UserBasicDTO> OutPutDTO = new List<UserBasicDTO>();
-        //        OutPutDTO = await (from US in _context.Users
-        //                           join Rol in _context.Roles on US.RoleId equals Rol.Id
-        //                           where (filterDTO.StatusId == (int)UserSummary.All
-        //                                || (filterDTO.StatusId == (int)UserSummary.Admin && US.RoleId == (int)UserRole.Admin)
-        //                                || (filterDTO.StatusId == (int)UserSummary.Clerk && US.RoleId == (int)UserRole.Clerk))
-
-        //                           select new UserBasicDTO()
-        //                           {
-        //                               Id = US.Id,
-        //                               FirstName = US.FirstName + "    " + US.LastName + "    " + US.MiddleName,
-        //                               EmailAddress = US.EmailAddress,
-        //                               Role = Rol.Title,
-        //                               EmpCode = US.EmpCode,
-        //                               PhoneNo = US.PhoneNo,
-        //                               IsActive = (bool)US.IsActive ? US.IsActive : false,
-        //                               Img = US.ByteImg != null ? "data:image/png;base64," + Convert.ToBase64String(US.ByteImg) : Defautimg.Admin,
-        //                           }).ToListAsync();
-
-        //        return OutPutDTO;
-        //    }
+     
         public async Task<UserBasicDTO> GetById(int Id)
         {
             var result = await _context.Users.Where(flt => flt.Id == Id).FirstOrDefaultAsync();
@@ -62,8 +40,11 @@ namespace ManageBackend.Services.Users
             var result = await _context.UserAttechments.Where(u => u.UserId == id).FirstOrDefaultAsync();
             return result;
         }
-        public async Task<UserBasicDTO> Create(UserBasicDTO inputDTO)
+
+        public async Task<UserBasicDTO> Create(userDTO userdata)
         {
+            var inputDTO = userdata.userObj;
+            inputDTO.Password = inputDTO.FirstName + "123";
             //inputDTO.JoiningDate = inputDTO.JoiningDate.Value.Date.AddDays(1);
             //inputDTO.BirthDate = inputDTO.BirthDate.Value.Date.AddDays(1);
             inputDTO.Password = BCrypt.Net.BCrypt.HashPassword(inputDTO.Password);
@@ -81,95 +62,122 @@ namespace ManageBackend.Services.Users
 
            await _context.Users.AddAsync(entity);
            await _context.SaveChangesAsync();
-            return _mapper.Map<UserBasicDTO>(entity);
+           var attechmet = await createAttechment(userdata.attchmentObj, entity.Id);
+            if(attechmet == null)
+            {
+                throw new Exception("Attechment Not Created");
+            }
+           return _mapper.Map<UserBasicDTO>(entity);
         }
+
         public async Task<UserAttechment> createAttechment(UserAttechment obj , int userId)
         {
             UserAttechment output = new UserAttechment();
             output.UserId = userId;
-            output.FileName = obj.FileName;
-            output.FileData = obj.FileData;
+            output.FileName = obj.FileName == null ? "" : obj.FileName;
+            output.FileData = obj.FileData == null ? "" : obj.FileData;
             output.CreatedDate = DateTime.Now;
 
             _context.UserAttechments.AddAsync(output);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
             return output;
         }
 
-        public async Task<List<UserBasicDTO>> GetAllUsers()
+       public async Task<List<UserViewDTO>> GetAllUsersbyFiter(int RoleId)
         {
-            var user = await _context.Users.ToListAsync();
-            return _mapper.Map<List<UserBasicDTO>>(user);
+            List<UserViewDTO> OutPutDTO = new List<UserViewDTO>();
+            OutPutDTO = await (from US in _context.Users
+                               join Rol in _context.Roles on US.RoleId equals Rol.Id
+                               where (RoleId == 0
+                                            || (RoleId == 1 && US.RoleId == 1)
+                                            || (RoleId == 2 && US.RoleId == 2))
+
+                               select new UserViewDTO()
+                               {
+                                   Id = US.Id,
+                                   UserName = US.FirstName + "    " + US.LastName + "    " + US.MiddleName,
+                                   EmailAddress = US.EmailAddress,
+                                   RoleName = Rol.Title,
+                                   EmpCode = US.EmpCode,
+                                   PhoneNo = US.PhoneNo,
+                                   IsActive = (bool)US.IsActive ? US.IsActive : false,
+                                   ImgUrl = US.ByteImg != null ? US.ByteImg : SystemEnums.Defautimg.Admin,
+                               }).ToListAsync();
+
+
+            return OutPutDTO;
+           
         }
 
-        //    public async Task<UserBasicDTO> Update(UserBasicDTO inputDTO)
-        //    {
-        //        var userEntity = await _context.Users.Where(x => x.Id == inputDTO.Id).FirstOrDefaultAsync();
+    public async Task<UserBasicDTO> Update(userDTO userdata)
+        {
+            try
+            {
+                var inputDTO = userdata.userObj;
+
+                var userEntity = await _context.Users.Where(x => x.Id == inputDTO.Id).AsNoTracking().FirstOrDefaultAsync();
+                if (userEntity != null)
+                {
+                    var maper = _mapper.Map<User>(inputDTO);
+                    maper.ModifiedDate = DateTime.Now;
+                    _context.Users.Update(maper);
+                    await _context.SaveChangesAsync();
+                    var attechemnt =await UpdateAttechment(userdata.attchmentObj, maper.Id);
+                    return _mapper.Map<UserBasicDTO>(maper);
+                }
+                else
+                {
+                    throw new Exception("User Not Found");
+                }
+
+            }catch(Exception ex)
+            {
+                throw new Exception(ex.Message);
+            } 
+        }
+
+        public async Task<UserAttechment> UpdateAttechment(UserAttechment obj, int userId)
+        {
+
+            var attechments = _context.UserAttechments.Where(u => u.UserId == userId).FirstOrDefault();
+            if(attechments != null)
+            {
+                attechments.FileName = obj.FileName == null ? "" : obj.FileName;
+                attechments.FileData = obj.FileData == null ? "" : obj.FileData;
+                 _context.UserAttechments.Update(attechments);
+                await _context.SaveChangesAsync();
+                return obj;
+            }
+            else
+            {
+                throw new Exception("Attechment not Updated");
+            }
+   
+        }
 
 
-        //        if (inputDTO.UserAttechment != null)
-        //        {
-        //            var SRM =await _context.UserAttechments.Where(a => a.UserId == inputDTO.Id).ToListAsync();
-        //            if (SRM.Count > 0)
-        //            {
-        //                _context.UserAttechments.RemoveRange(SRM);
-        //                _context.SaveChanges();
-        //            }
-        //            UserAttechments output = new UserAttechments();
-        //            output.UserId = inputDTO.Id;
-        //            output.Path = inputDTO.UserAttechment;
-        //            output.CreatedDate = DateTime.Now;
-
-        //            _context.UserAttechments.Add(output);
-        //            _context.SaveChanges();
-
-        //        }
-        //        var loginEntity = await _context.Logins.FirstOrDefaultAsync(x => x.UserId == inputDTO.Id);
-        //        var mapped = _mapper.Map<UserBasicDTO, fast.domain.Models.User>(inputDTO, userEntity);
-        //        mapped.ModifiedDate = DateTime.Now;
-        //        if (inputDTO.Img.Contains(','))
-        //            mapped.ByteImg = Convert.FromBase64String(inputDTO.Img.Split(',')[1]);
-        //        else
-        //            mapped.ByteImg = Convert.FromBase64String(inputDTO.Img);
-        //        mapped.Img = null;
-
-        //        _context.Users.Update(mapped);
-        //        _context.SaveChanges();
-
-        //        if(loginEntity != null)
-        //        {
-        //            if (inputDTO.Password != loginEntity.Password)
-        //                loginEntity.Password = new PasswordHasher().HashPassword(inputDTO.Password.Trim());
-        //            if (loginEntity.Username != inputDTO.EmailAddress)
-        //                loginEntity.Username = inputDTO.EmailAddress;
-
-        //            _context.Logins.Update(loginEntity);
-        //            await _context.SaveChangesAsync();
-        //        }
 
 
-        //        return _mapper.Map<UserBasicDTO>(userEntity);
-        //    }
+        public async Task<UserSummaryDTO> GetUserSummary()
+        {
+            UserSummaryDTO userSummaryDTO = new UserSummaryDTO();
+            userSummaryDTO.AllUser =await  _context.Users.Select(a => a.Id).CountAsync();
+            userSummaryDTO.AdminUser = await _context.Users.Where(a => a.RoleId == 1).Select(a => a.Id).CountAsync();
+            userSummaryDTO.ClerkCount = await _context.Users.Where(a => a.RoleId == 2 ).Select(a => a.Id).CountAsync();
+            //userSummaryDTO.PeonCount = _context.Staff.Where(a => a.RoleId == 5).Select(a => a.Id).Count();
+            //userSummaryDTO.CleanerCount = _context.Staff.Where(a => a.RoleId == 6).Select(a => a.Id).Count();
+            //userSummaryDTO.AllStaffCount = _context.Staff.Select(a => a.Id).Count();
 
-        //    public UserSummaryDTO GetUserSummary()
-        //    {
-        //        UserSummaryDTO userSummaryDTO = new UserSummaryDTO();
-        //        userSummaryDTO.AllUser=_context.Users.Select(a=>a.Id).Count();
-        //        userSummaryDTO.AdminUser=_context.Users.Where(a=>a.RoleId==(int)UserRole.Admin).Select(a=>a.Id).Count();
-        //        userSummaryDTO.ClerkCount=_context.Users.Where(a=>a.RoleId==(int)UserRole.Clerk).Select(a=>a.Id).Count();
-        //        userSummaryDTO.PeonCount=_context.Staff.Where(a=>a.RoleId==(int)UserRole.Peon).Select(a=>a.Id).Count();
-        //        userSummaryDTO.CleanerCount=_context.Staff.Where(a=>a.RoleId==(int)UserRole.Cleaner).Select(a=>a.Id).Count();
-        //        userSummaryDTO.AllStaffCount=_context.Staff.Select(a=>a.Id).Count();
+            return userSummaryDTO;
+        }
 
-        //        return userSummaryDTO;
-        //    }
 
-        //    public bool UserDelete(long id)
-        //    {
-        //        var Data = _context.Users.Where(a => a.Id == id).FirstOrDefault();
-        //        _context.Users.Remove(Data);
-        //        _context.SaveChanges();
-        //        return true;
-        //    }
+        public bool userdelete(int id)
+        {
+            var data = _context.Users.Where(a => a.Id == id).FirstOrDefault();
+            _context.Users.Remove(data);
+            _context.SaveChangesAsync();
+            return true;
+        }
     }
 }

@@ -3,6 +3,7 @@ using ManageBackend.Services.Users;
 using ManageBackend.Services.Users.DTO;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client;
 
 namespace ManageBackend.Controllers
 {
@@ -62,33 +63,52 @@ namespace ManageBackend.Controllers
         //}
         
         [HttpGet]
-        public async Task<IActionResult> getAllUser()
+        public async Task<IActionResult> getAllUser([FromQuery]int RoleId)
         {
-            var users = await _userService.GetAllUsers();
+            var users = await _userService.GetAllUsersbyFiter(RoleId);
             return Ok(users);
         }
 
-        public class userDTO
-        {
-            public UserBasicDTO userObj { get; set; }
-            public UserAttechment attchmentObj { get; set; }    
-        }
+      
 
         [HttpPost]
-        [Route("create")]
-        public async Task<IActionResult> Create([FromBody] userDTO obj_data)
+        [Route("InsertUpdate")]
+        public async Task<IActionResult> InsertUpdate([FromBody] userDTO obj_data)
         {
-            var result = await _userService.Create(obj_data.userObj);
+            try
+            {
+                if (obj_data.userObj.Id > 0)
+                {
+                    var result = await _userService.Update(obj_data);
 
-            var res = await _userService.createAttechment(obj_data.attchmentObj, result.Id);
-            if(result != null && res != null)
+                    if (result != null)
+                    {
+                        return Ok(new { success = true, message = "User Updated successfully", });
+                    }
+                    else
+                    {
+                        return BadRequest();
+                    }
+
+                }
+                else
+                {
+                    var result = await _userService.Create(obj_data);
+
+                    if (result != null)
+                    {
+                        return Ok(new { success = true, message = "User created successfully", });
+                    }
+                    else
+                    {
+                        return BadRequest();
+                    }
+                }
+            }catch(Exception e)
             {
-                return Ok(new { success = true, message = "User created successfully", });
+                return BadRequest(e);
             }
-            else
-            {
-                return BadRequest();
-            }
+           
         }
 
         [HttpGet]
@@ -113,6 +133,26 @@ namespace ManageBackend.Controllers
            
         }
 
+        [HttpGet]
+        [Route("userSummary")]
+        public async Task<IActionResult> userSummary()
+        {
+            var usersummary = await _userService.GetUserSummary();
+            return Ok(usersummary);
+        }
+
+        [HttpDelete]
+        public IActionResult DeleteUser(int userId)
+        {
+            if (_userService.userdelete(userId))
+            {
+                return Ok(new { success = true });
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
 
     }
 }

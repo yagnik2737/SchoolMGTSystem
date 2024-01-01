@@ -1,4 +1,18 @@
 ::ng-deep {
+  .d-grid-no-bacth-actions-filter {
+    position: relative;
+  }
+
+  .grd-img {
+    height: 40px;
+    width: 40px;
+  }
+  .grd-btn {
+    .dx-button-content {
+      padding: 6px !important;
+    }
+  }
+
   .card-stats .card-title {
     font-size: 15px !important;
     margin: 0 0 7px 0 !important;

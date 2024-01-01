@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { ButtonOptions } from '../helpers/utility-classes';
 import * as $ from 'jquery';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { CustomDialogHelper } from '../helpers/custom-dialog.helper';
 
 @Component({
   template: '',
@@ -9,21 +10,19 @@ import { NgxSpinnerService } from 'ngx-spinner';
 export abstract class DetailBase {
   constructor(public spinner: NgxSpinnerService) {}
 
-  public dtsStudBloodGp: any = [
-    { id: 1, name: 'A+' },
-    { id: 2, name: 'A-' },
-    { id: 3, name: 'B+' },
-    { id: 4, name: 'B-' },
-    { id: 5, name: 'O+' },
-    { id: 6, name: 'AB+' },
-    { id: 7, name: 'AB-' },
-  ];
-
   ToggleLoadingPanel(Position: boolean) {
     if (Position) {
       this.spinner.show();
     } else {
       this.spinner.hide();
+    }
+  }
+
+  TogglegridLoadingPanel(Position: boolean) {
+    if (Position) {
+      this.spinner.show('grdspinner');
+    } else {
+      this.spinner.hide('grdspinner');
     }
   }
   @Output() popupHiddenEvent = new EventEmitter<any>();
@@ -34,8 +33,10 @@ export abstract class DetailBase {
   public popupVisible = false;
   public minWidth = 515;
   public minHeight = 253;
+
   protected isChangesDiscarded = false;
   public isDataProcessing = false;
+
   public showAnimation = {
     type: 'slideIn',
     direction: 'top',
@@ -45,6 +46,22 @@ export abstract class DetailBase {
     type: 'slideOut',
     direction: 'top',
   };
+
+  public dtsGender: any = [
+    { id: 1, name: 'Male' },
+    { id: 2, name: 'Female' },
+    { id: 3, name: 'Other' },
+  ];
+
+  public dtsStudBloodGp: any = [
+    { id: 1, name: 'A+' },
+    { id: 2, name: 'A-' },
+    { id: 3, name: 'B+' },
+    { id: 4, name: 'B-' },
+    { id: 5, name: 'O+' },
+    { id: 6, name: 'AB+' },
+    { id: 7, name: 'AB-' },
+  ];
 
   protected getTrowserToolbarItems(
     btnActionsOptions: ButtonOptions,
@@ -116,6 +133,7 @@ export abstract class DetailBase {
         visible: btnSaveOptions.visible,
         disabled: btnSaveOptions.disabled,
         options: {
+          useSubmitBehavior: true,
           icon: 'save',
           text: btnSaveOptions.text !== '' ? btnSaveOptions.text : 'Save',
           elementAttr: { class: 'd-round-button' },
@@ -171,5 +189,22 @@ export abstract class DetailBase {
     hasShownPopup
       ? $('body').css({ overflow: 'hidden' })
       : $('body').css({ overflow: 'auto' });
+  }
+
+  protected confirmUnsavedChanges(saveCallbackFn: any = null, unsavedCallbackFn: any = null, cancelCallbackFn: any = null) {
+    CustomDialogHelper.unsavedChangesConfirm()
+      .show().done((popupResult) => {
+        const unsavedConfirmResult = sessionStorage.getItem('unsavedConfirmResult');
+        if (unsavedConfirmResult && popupResult && unsavedConfirmResult === 'Save') {
+          sessionStorage.removeItem('unsavedConfirmResult');
+          saveCallbackFn();
+        } else if (!unsavedConfirmResult && popupResult) {
+          unsavedCallbackFn();
+        } else if (!popupResult) {
+          if (cancelCallbackFn !== null) {
+            cancelCallbackFn();
+          }
+        }
+      });
   }
 }
