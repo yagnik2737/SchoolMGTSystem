@@ -133,7 +133,7 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
             entity.Property(e => e.ModifiedDate).HasColumnType("smalldatetime");
             entity.Property(e => e.Name).HasMaxLength(100);
-            entity.Property(e => e.Value).HasMaxLength(50);
+            entity.Property(e => e.Stadndards).HasMaxLength(50);
         });
 
         modelBuilder.Entity<Teacher>(entity =>
