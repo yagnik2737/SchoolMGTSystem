@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\angular\\BCA SEM-6 Project\\ManageBackend\\ManageBackend.csproj": {}
+    "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj": {}
   },
   "projects": {
-    "D:\\angular\\BCA SEM-6 Project\\ManageBackend\\ManageBackend.csproj": {
+    "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\angular\\BCA SEM-6 Project\\ManageBackend\\ManageBackend.csproj",
+        "projectUniqueName": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj",
         "projectName": "ManageBackend",
-        "projectPath": "D:\\angular\\BCA SEM-6 Project\\ManageBackend\\ManageBackend.csproj",
+        "projectPath": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj",
         "packagesPath": "C:\\Users\\Windows 10 Pro\\.nuget\\packages\\",
-        "outputPath": "D:\\angular\\BCA SEM-6 Project\\ManageBackend\\obj\\",
+        "outputPath": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Windows 10 Pro\\AppData\\Roaming\\NuGet\\NuGet.Config",

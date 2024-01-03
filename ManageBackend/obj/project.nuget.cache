@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "a+C9R28kCGN8kk4RLc5y7vJ6m2e+/9kD/Bsr7FPm/5rbrVoYkig8EXInRE3rEZyyvPbGqSR4n7D+Ev0eLKFWpw==",
+  "dgSpecHash": "0lLU1M1V9NJgzlLbP6WLO/M9vkByQj14I/NByjzLsiCwZr6+iZPvNOnULsbXphbCd1G/lqmpgaUg4c1cII1mmg==",
   "success": true,
-  "projectFilePath": "D:\\angular\\BCA SEM-6 Project\\ManageBackend\\ManageBackend.csproj",
+  "projectFilePath": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Windows 10 Pro\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\Windows 10 Pro\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
