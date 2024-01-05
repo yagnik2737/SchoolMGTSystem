@@ -101,7 +101,7 @@ export const navigation = [
     items: [
       {
         text: 'Subject',
-        path: '/subject-data',
+        path: '/Subjects',
       },
       {
         text: 'Fees Amount List',

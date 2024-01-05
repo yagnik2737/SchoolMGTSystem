@@ -1,0 +1,35 @@
+<dx-popup
+  class="d-con-pop"
+  [(visible)]="popupVisible"
+  [toolbarItems]="popupToolbarItems"
+  [(width)]="popupWidth"
+  [(height)]="popupHeight"
+  [title]="popupTitle"
+  [dragEnabled]="true"
+  [resizeEnabled]="true"
+  (onHiding)="onPopupHiding($event)"
+  (onHidden)="onPopupHidden($event)"
+  (onInitialized)="onLookupPopupInitialized($event)"
+>
+  <div class="d-con-form">
+    <!-- <dx-form #frmSubjectDetails [formData]="frmSubjectDetail" [colCount]="2" labelMode="floatingMode"
+            [showColonAfterLabel]="false">
+            <dxi-item dataField="name">
+                <dxo-label text="Subject Name"></dxo-label>
+                <dxi-validation-rule type="required" message="Subject is required.">
+                </dxi-validation-rule>
+            </dxi-item>
+            <dxi-item dataField="value">
+                <dx-tag-box [items]="standards" [(value)]="selectedStand" displayExpr="name" valueExpr="id" placeholder="Select Standard">
+                </dx-tag-box>
+            </dxi-item>
+
+            <dxi-item dataField="isActive" editorType="dxCheckBox" [editorOptions]="{text: 'Active'}">
+                <dxo-label [visible]="false" text=""></dxo-label>
+                <dxi-validation-rule type="required" message="Is ACtive is required.">
+                </dxi-validation-rule>
+            </dxi-item>
+        </dx-form> -->
+  </div>
+</dx-popup>
+<ng-template #componentContainer></ng-template>

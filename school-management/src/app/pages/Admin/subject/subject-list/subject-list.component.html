@@ -1,0 +1,156 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Subject</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div class="pull-right">
+        <dx-button
+          text="Add Subject"
+          type="default"
+          (onClick)="onBtnAddSubjectClicked()"
+          [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+        >
+        </dx-button>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+<div class="content-block dx-card responsive-paddings">
+  <system-spinner [grdspin]="true"></system-spinner>
+  <div class="d-con-no-filter-grid-flex-row">
+    <dx-data-grid
+      class="d-grid-no-bacth-actions-filter"
+      [dataSource]="datasource"
+      [remoteOperations]="true"
+      keyExpr="id"
+      (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
+      (onRowClick)="onGrdUsersRowClick($event)"
+    >
+      <dxo-search-panel
+        [visible]="true"
+        [highlightCaseSensitive]="true"
+      ></dxo-search-panel>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
+      <dxo-filter-row [visible]="true"></dxo-filter-row>
+
+      <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+      <dxo-scrolling mode="virtual"></dxo-scrolling>
+      <dxo-export
+        [enabled]="true"
+        [fileName]="'Vison Users'"
+        [allowExportSelectedData]="false"
+      >
+        <dxo-texts exportAll="Export to Excel"></dxo-texts>
+      </dxo-export>
+      <dxi-column
+        dataField="name"
+        caption="Subject Name"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="value"
+        caption="Assigned Standard"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="isActive"
+        alignment="left"
+        caption="In Active"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+        cellTemplate="grdCheckBoxCellTemplate"
+      >
+      </dxi-column>
+      <div
+        *dxTemplate="let data of 'grdCheckBoxCellTemplate'"
+        class="d-flex justify-content-left"
+      >
+        <dx-check-box
+          [(value)]="data.value"
+          class="dx-field-value"
+          [readOnly]="true"
+        ></dx-check-box>
+      </div>
+      <dxi-column
+        dataField="modifiedDate"
+        format="dd/MM/yyyy"
+        caption="Modified Date"
+        [width]="200"
+        dataType="date"
+        [hidingPriority]="1"
+        [allowHeaderFiltering]="true"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="modifiedBy"
+        caption="Modified By"
+        [width]="200"
+        [hidingPriority]="0"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+
+      <dxi-column
+        dataField="id"
+        [width]="80"
+        alignment="center"
+        caption="Action"
+        [allowEditing]="false"
+        [fixed]="true"
+        fixedPosition="right"
+        [allowExporting]="false"
+        [allowFiltering]="false"
+        [allowFixing]="false"
+        [allowGrouping]="false"
+        [allowHeaderFiltering]="false"
+        [allowHiding]="false"
+        [allowReordering]="false"
+        [allowResizing]="false"
+        [allowSearch]="false"
+        [allowSorting]="false"
+        cellTemplate="buttonTemplate"
+      >
+      </dxi-column>
+      <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+        <div class="d-con-cell-action">
+          <dx-button
+            icon="edit"
+            type="success"
+            class="grd-btn"
+            id="btnMainAction-{{ buttonInfo.data.id }}"
+            (click)="onBtnEditClick(buttonInfo.data)"
+          >
+          </dx-button>
+          <dx-button
+            icon="trash"
+            type="danger"
+            class="grd-btn ms-2"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="onBtnDeleteClick(buttonInfo.data.id)"
+          >
+          </dx-button>
+        </div>
+      </div>
+      <!-- <dxo-summary>
+        <dxi-total-item column="firstName" summaryType="count" [customizeText]="count">
+        </dxi-total-item>
+      </dxo-summary> -->
+    </dx-data-grid>
+  </div>
+</div>
+<ng-template #componentContainer></ng-template>
