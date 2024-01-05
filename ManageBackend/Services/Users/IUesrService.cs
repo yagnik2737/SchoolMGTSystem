@@ -13,7 +13,7 @@ namespace ManageBackend.Services.Users
         public Task<List<UserViewDTO>> GetAllUsersbyFiter(int roleId);
         public Task<UserBasicDTO> Update(userDTO inputDTO);
         public Task<UserSummaryDTO> GetUserSummary();
-        public bool userdelete(int Id);
+        public Task<bool> userdelete(int Id);
         //public bool ValidateEmail(ValidationDTO validationDTO);
     }
 }

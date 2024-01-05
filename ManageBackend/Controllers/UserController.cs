@@ -142,9 +142,9 @@ namespace ManageBackend.Controllers
         }
 
         [HttpDelete]
-        public IActionResult DeleteUser(int userId)
+        public async Task<IActionResult> DeleteUser(int userId)
         {
-            if (_userService.userdelete(userId))
+            if (await _userService.userdelete(userId))
             {
                 return Ok(new { success = true });
             }

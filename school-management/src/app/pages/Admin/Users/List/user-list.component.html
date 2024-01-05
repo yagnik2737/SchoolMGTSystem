@@ -93,6 +93,7 @@
       keyExpr="id"
       (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
       (onRowClick)="onGrdUsersRowClick($event)"
+      (onExporting)="onExporting($event)"
     >
       <dxo-search-panel
         [visible]="true"
@@ -105,10 +106,7 @@
       <dxo-scrolling mode="virtual"></dxo-scrolling>
       <dxo-export
         [enabled]="true"
-        [fileName]="'Vison Users'"
-        [allowExportSelectedData]="false"
       >
-        <dxo-texts exportAll="Export to Excel"></dxo-texts>
       </dxo-export>
       <dxi-column
         caption="Profile"

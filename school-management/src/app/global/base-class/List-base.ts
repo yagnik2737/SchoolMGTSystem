@@ -1,3 +1,6 @@
+import { exportDataGrid } from 'devextreme/excel_exporter';
+import { Workbook } from 'exceljs';
+import * as saveAs from 'file-saver';
 import { NgxSpinnerService } from 'ngx-spinner';
 
 export class ListBase {
@@ -63,5 +66,20 @@ export class ListBase {
         this.ddlArchiveInstance.option('value', tile);
       }
     }
+  }
+
+  onExporting(e) {
+    const workbook = new Workbook();
+    const worksheet = workbook.addWorksheet('Employees');
+
+    exportDataGrid({
+      component: e.component,
+      worksheet,
+      autoFilterEnabled: true,
+    }).then(() => {
+      workbook.xlsx.writeBuffer().then((buffer) => {
+        saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'Vision.xlsx');
+      });
+    });
   }
 }

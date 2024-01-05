@@ -18,6 +18,9 @@ import { UserDetailComponent } from '../Detail/user-detail.component';
 import { ComponentHelper } from 'src/app/global/helpers/component.helper';
 import { forkJoin } from 'rxjs';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
+import { Workbook } from 'exceljs';
+import { exportDataGrid } from 'devextreme/excel_exporter';
+import * as saveAs from 'file-saver';
 
 @Component({
   selector: 'app-user-list',
@@ -163,6 +166,9 @@ export class UserListComponent extends ListBase implements OnInit {
         }
       });
   }
+
+  
+
   public onGrdUsersRowClick(e) {
     this.gridListHelper.onDoubleClick(e);
   }

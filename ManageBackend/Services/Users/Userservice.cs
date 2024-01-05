@@ -44,7 +44,7 @@ namespace ManageBackend.Services.Users
         public async Task<UserBasicDTO> Create(userDTO userdata)
         {
             var inputDTO = userdata.userObj;
-            inputDTO.Password = inputDTO.FirstName + "123";
+            inputDTO.Password = "123456";
             //inputDTO.JoiningDate = inputDTO.JoiningDate.Value.Date.AddDays(1);
             //inputDTO.BirthDate = inputDTO.BirthDate.Value.Date.AddDays(1);
             inputDTO.Password = BCrypt.Net.BCrypt.HashPassword(inputDTO.Password);
@@ -95,7 +95,7 @@ namespace ManageBackend.Services.Users
                                select new UserViewDTO()
                                {
                                    Id = US.Id,
-                                   UserName = US.FirstName + "    " + US.LastName + "    " + US.MiddleName,
+                                   UserName = US.FirstName + " " + US.LastName,
                                    EmailAddress = US.EmailAddress,
                                    RoleName = Rol.Title,
                                    EmpCode = US.EmpCode,
@@ -172,12 +172,19 @@ namespace ManageBackend.Services.Users
         }
 
 
-        public bool userdelete(int id)
+        public async Task<bool> userdelete(int id)
         {
+            try
+            {    
             var data = _context.Users.Where(a => a.Id == id).FirstOrDefault();
             _context.Users.Remove(data);
-            _context.SaveChangesAsync();
+             await _context.SaveChangesAsync();
             return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
         }
     }
 }
