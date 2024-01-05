@@ -21,7 +21,7 @@ namespace ManageBackend.Services.auth
             var resObj = new AuthResDto();
             if (authdetail.roleId == 1 || authdetail.roleId == 2)
             {
-                var user = await _context.Users.FirstOrDefaultAsync(u => u.EmailAddress == authdetail.username);
+                var user = await _context.Users.FirstOrDefaultAsync(u => u.EmailAddress == authdetail.username && u.RoleId == authdetail.roleId);
                 if (user == null)
                 {
                     throw new Exception("User not Found");
@@ -32,7 +32,7 @@ namespace ManageBackend.Services.auth
                     if (ispassmatched)
                     {
                         resObj.roleid = user.RoleId;
-                        resObj.role = authdetail.roleId == 1 ? "Admin" : "Clerk";
+                        resObj.role = user.RoleId == 1 ? "Admin" : "Clerk";
                         resObj.userName = user.FirstName +' '+ user.LastName;
                         resObj.UserId = user.Id + "#" + user.RoleId;
                         resObj.email = user.EmailAddress;

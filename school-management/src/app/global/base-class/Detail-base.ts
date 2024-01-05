@@ -8,7 +8,12 @@ import { CustomDialogHelper } from '../helpers/custom-dialog.helper';
   template: '',
 })
 export abstract class DetailBase {
-  constructor(public spinner: NgxSpinnerService) {}
+  popupHeight;
+  popupWidth;
+  constructor(public spinner: NgxSpinnerService) {
+    this.popupWidth = 800;
+    this.popupHeight = 400;
+  }
 
   ToggleLoadingPanel(Position: boolean) {
     if (Position) {
@@ -191,11 +196,22 @@ export abstract class DetailBase {
       : $('body').css({ overflow: 'auto' });
   }
 
-  protected confirmUnsavedChanges(saveCallbackFn: any = null, unsavedCallbackFn: any = null, cancelCallbackFn: any = null) {
+  protected confirmUnsavedChanges(
+    saveCallbackFn: any = null,
+    unsavedCallbackFn: any = null,
+    cancelCallbackFn: any = null
+  ) {
     CustomDialogHelper.unsavedChangesConfirm()
-      .show().done((popupResult) => {
-        const unsavedConfirmResult = sessionStorage.getItem('unsavedConfirmResult');
-        if (unsavedConfirmResult && popupResult && unsavedConfirmResult === 'Save') {
+      .show()
+      .done((popupResult) => {
+        const unsavedConfirmResult = sessionStorage.getItem(
+          'unsavedConfirmResult'
+        );
+        if (
+          unsavedConfirmResult &&
+          popupResult &&
+          unsavedConfirmResult === 'Save'
+        ) {
           sessionStorage.removeItem('unsavedConfirmResult');
           saveCallbackFn();
         } else if (!unsavedConfirmResult && popupResult) {

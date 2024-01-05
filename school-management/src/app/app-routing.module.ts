@@ -5,6 +5,7 @@ import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-
 import { LoginComponent } from './shared/login/login.component';
 import { AuthGuardService } from './global/services/auth-guard.service';
 import { UserListComponent } from './pages/Admin/Users/List/user-list.component';
+import { SubjectListComponent } from './pages/Admin/subject/subject-list/subject-list.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -22,6 +23,11 @@ const routes: Routes = [
   {
     path: 'time-table',
     component: ManageTimeTableComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'Subjects',
+    component: SubjectListComponent,
     canActivate: [AuthGuardService],
   },
 ];
