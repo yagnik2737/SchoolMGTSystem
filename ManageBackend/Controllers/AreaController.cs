@@ -27,7 +27,7 @@ namespace ManageBackend.Controllers
         public async Task<IActionResult> getAllCityBySID([FromQuery]int sid)
         {
             var cities = await _areaService.getCityBySID(sid);
-            return Ok(cities);
+            return Ok(cities); 
         }
     }
 }
