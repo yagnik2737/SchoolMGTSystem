@@ -1,14 +1,8 @@
 {
   "version": 2,
-<<<<<<< HEAD
-  "dgSpecHash": "0lLU1M1V9NJgzlLbP6WLO/M9vkByQj14I/NByjzLsiCwZr6+iZPvNOnULsbXphbCd1G/lqmpgaUg4c1cII1mmg==",
-  "success": true,
-  "projectFilePath": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj",
-=======
   "dgSpecHash": "BPgnZRGtFRa+mCzZby1l/3YJw7miFbf071q2fsT6FandShYT03DeuVYQ0vLxREueDe1pYb1N6bZ29ly1bZ5QPA==",
   "success": true,
   "projectFilePath": "D:\\FinalProject\\ManageBackend\\ManageBackend.csproj",
->>>>>>> 1f2c6e142c227dd38304a1f95ecc5a2827bf6b89
   "expectedPackageFiles": [
     "C:\\Users\\DELL\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\DELL\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
@@ -92,5 +86,12 @@
     "C:\\Users\\DELL\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.4.5.4.nupkg.sha512",
     "C:\\Users\\DELL\\.nuget\\packages\\system.windows.extensions\\6.0.0\\system.windows.extensions.6.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Problem reading the cache file D:\\FinalProject\\ManageBackend\\obj\\project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
+    }
+  ]
 }
