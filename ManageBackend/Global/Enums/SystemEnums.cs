@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
 
-namespace fast.service.Enums
+namespace ManageBackend.Enums
 {
     public enum UserRole
     {

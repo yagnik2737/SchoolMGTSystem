@@ -12,24 +12,47 @@
   (onInitialized)="onLookupPopupInitialized($event)"
 >
   <div class="d-con-form">
-    <!-- <dx-form #frmSubjectDetails [formData]="frmSubjectDetail" [colCount]="2" labelMode="floatingMode"
-            [showColonAfterLabel]="false">
-            <dxi-item dataField="name">
-                <dxo-label text="Subject Name"></dxo-label>
-                <dxi-validation-rule type="required" message="Subject is required.">
-                </dxi-validation-rule>
-            </dxi-item>
-            <dxi-item dataField="value">
-                <dx-tag-box [items]="standards" [(value)]="selectedStand" displayExpr="name" valueExpr="id" placeholder="Select Standard">
-                </dx-tag-box>
-            </dxi-item>
+    <form [formGroup]="rForm"></form>
+    <dx-form
+      [colCount]="2"
+      labelMode="floatingMode"
+      [showColonAfterLabel]="false"
+    >
+      <dxi-item itemType="group" [colCount]="2" [colSpan]="2">
+        <dxi-item>
+          <dx-text-box label="Subject Name *" formControlName="firstName">
+            <dx-validator>
+              <dxi-validation-rule
+                type="required"
+                message="Subject is required."
+              >
+              </dxi-validation-rule>
+            </dx-validator>
+          </dx-text-box>
+        </dxi-item>
+        <dxi-item>
+          <dx-tag-box
+            [items]="standards"
+            [(value)]="standards[0]"
+            displayExpr="name"
+            valueExpr="id"
+            placeholder="Select Standard"
+            label="Standards"
+          >
+          </dx-tag-box>
+        </dxi-item>
 
-            <dxi-item dataField="isActive" editorType="dxCheckBox" [editorOptions]="{text: 'Active'}">
-                <dxo-label [visible]="false" text=""></dxo-label>
-                <dxi-validation-rule type="required" message="Is ACtive is required.">
-                </dxi-validation-rule>
-            </dxi-item>
-        </dx-form> -->
+        <dxi-item
+          dataField="isActive"
+          editorType="dxCheckBox"
+          [editorOptions]="{ text: 'Active' }"
+        >
+          <dxo-label [visible]="false" text=""></dxo-label>
+          <dxi-validation-rule type="required" message="Is ACtive is required.">
+          </dxi-validation-rule>
+        </dxi-item>
+      </dxi-item>
+    </dx-form>
   </div>
 </dx-popup>
 <ng-template #componentContainer></ng-template>

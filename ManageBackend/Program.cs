@@ -2,7 +2,9 @@
 using ManageBackend.Models;
 using ManageBackend.Services.Area;
 using ManageBackend.Services.auth;
+using ManageBackend.Services.Standards;
 using ManageBackend.Services.Students;
+using ManageBackend.Services.Subjects;
 using ManageBackend.Services.Teachers;
 using ManageBackend.Services.Users;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -89,7 +91,9 @@ namespace ManageBackend
             builder.Services.AddScoped<ITeacherService, TeacherService>();
             builder.Services.AddScoped<IStudentService, StudentService>();
             builder.Services.AddScoped<IAreaService , AreaService>();
-          
+            builder.Services.AddScoped<ISubjectService, SubjectService>();
+            builder.Services.AddScoped<IStandardServicecs, StandardService>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

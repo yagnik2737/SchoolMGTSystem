@@ -162,9 +162,9 @@ export class UserDetailComponent extends DetailBase implements OnInit {
   }
 
   onSave = () => {
-    super.ToggleLoadingPanel(true);
-    this.isDataProcessing = true;
     if (this.isFormValid()) {
+      super.ToggleLoadingPanel(true);
+      this.isDataProcessing = true;
       var userData = {
         userObj: this.rForm.value,
         attchmentObj: this.DocForm.value,
@@ -179,7 +179,10 @@ export class UserDetailComponent extends DetailBase implements OnInit {
             CustomDialogHelper.notifySuccessMsg(res.message);
           }
         },
-        (err) => console.log(err)
+        (err) => {
+          super.ToggleLoadingPanel(false);
+          console.log(err);
+        }
       );
     } else {
       CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields');
