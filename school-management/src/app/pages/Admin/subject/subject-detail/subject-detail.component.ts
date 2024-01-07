@@ -1,4 +1,6 @@
 import { Component, HostListener, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 
@@ -8,8 +10,22 @@ import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
   styleUrls: ['./subject-detail.component.scss'],
 })
 export class SubjectDetailComponent extends DetailBase implements OnInit {
+  standards: Array<any> = [];
+  rForm: FormGroup;
+
+  constructor(public spin: NgxSpinnerService , private fb : FormBuilder) {
+    super(spin);
+  }
+
   ngOnInit(): void {
     this.initPopupToolbarItems();
+    this.initForm();
+  }
+
+  initForm() {
+    this.rForm = this.fb.group({
+      
+    })
   }
 
   private initPopupToolbarItems(): void {
@@ -24,8 +40,12 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
       new ButtonOptions('', false, null, this.isDataProcessing),
       new ButtonOptions('', true, this.onBtnSaveClick, this.isDataProcessing),
       new ButtonOptions('', false, null, this.isDataProcessing),
-      new ButtonOptions('', true, null, this.isDataProcessing)
+      new ButtonOptions('', false, null, this.isDataProcessing)
     );
+  }
+
+  initData() {
+    this.popupVisible = true;
   }
 
   onBtnCancelClick = () => {};
