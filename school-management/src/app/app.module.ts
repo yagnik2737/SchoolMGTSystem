@@ -61,6 +61,8 @@ import { CustomDialogHelper } from './global/helpers/custom-dialog.helper';
 import { PdfViewerComponent } from './shared/pdf-viwer/pdf-viewer/pdf-viewer.component';
 import { PdfJsViewerModule } from 'ng2-pdfjs-viewer';
 import { SystemSpinnerComponent } from './shared/system-spinner/system-spinner.component';
+import { SubjectListComponent } from './pages/Admin/subject/subject-list/subject-list.component';
+import { SubjectDetailComponent } from './pages/Admin/subject/subject-detail/subject-detail.component';
 
 @NgModule({
   declarations: [
@@ -75,6 +77,8 @@ import { SystemSpinnerComponent } from './shared/system-spinner/system-spinner.c
     UserDetailComponent,
     PdfViewerComponent,
     SystemSpinnerComponent,
+    SubjectListComponent,
+    SubjectDetailComponent,
   ],
   imports: [
     DevExtremeModule,

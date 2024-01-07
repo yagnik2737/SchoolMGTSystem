@@ -1,8 +1,9 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, HostBinding, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from './shared/login/services/auth.service';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxPopup from 'devextreme/ui/popup';
 import * as $ from 'jquery';
+import { ScreenService } from './global/services/screen.service';
 
 @Component({
   selector: 'app-root',
@@ -10,7 +11,10 @@ import * as $ from 'jquery';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  constructor(private authSer: AuthService) {
+  @HostBinding('class') get getClass() {
+    return Object.keys(this.screen.sizes).filter(cl => this.screen.sizes[cl]).join(' ');
+  }
+  constructor(private authSer: AuthService , private screen : ScreenService) {
     dxDataGrid.defaultOptions({
       options: {
         loadPanel: null,

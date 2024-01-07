@@ -50,13 +50,6 @@ div#slider {
   overflow: hidden;
 }
 
-div#slider figure img {
-  width: 20%;
-  height: 590px;
-  float: left;
-  filter: brightness(86%);
-}
-
 div#slider figure {
   position: relative;
   width: 500%;
@@ -93,6 +86,13 @@ div#slider figure {
   height: 100%;
 }
 
+div#slider figure img {
+  height: 400px;
+  float: left;
+  filter: brightness(86%);
+  width: 20%;
+}
+
 @media (min-width: 1200px) {
   .auth-full-page-content {
     min-height: 100vh;
@@ -100,6 +100,14 @@ div#slider figure {
 
   .auth-full-bg {
     height: 100vh;
+  }
+
+  div#slider figure img {
+    width: 20%;
+    height: 99.5vh;
+    // height: 590px;
+    float: left;
+    filter: brightness(86%);
   }
 }
 
