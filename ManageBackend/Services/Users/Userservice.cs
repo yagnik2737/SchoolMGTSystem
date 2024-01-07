@@ -1,8 +1,9 @@
 ﻿using AutoMapper;
-using ManageBackend.Enums;
+
 using ManageBackend.Models;
 using ManageBackend.Services.Users.DTO;
 using Microsoft.EntityFrameworkCore;
+using System.Net.Mail;
 
 namespace ManageBackend.Services.Users
 {
@@ -101,7 +102,7 @@ namespace ManageBackend.Services.Users
                                    EmpCode = US.EmpCode,
                                    PhoneNo = US.PhoneNo,
                                    IsActive = (bool)US.IsActive ? US.IsActive : false,
-                                   ImgUrl = US.ByteImg != null ? US.ByteImg : SystemEnums.Defautimg.Admin,
+                                   ImgUrl = US.ByteImg != null ? US.ByteImg : Enums.Defautimg.Admin,
                                }).ToListAsync();
 
 
@@ -176,10 +177,29 @@ namespace ManageBackend.Services.Users
         {
             try
             {    
-            var data = _context.Users.Where(a => a.Id == id).FirstOrDefault();
-            _context.Users.Remove(data);
-             await _context.SaveChangesAsync();
-            return true;
+            var data =await  _context.Users.Where(a => a.Id == id).FirstOrDefaultAsync();
+                if (data != null)
+                {
+                    _context.Users.Remove(data);
+                    var Attachment = await _context.UserAttechments.Where(u => u.UserId == id).FirstOrDefaultAsync();
+                    if (Attachment != null)
+                    {
+                        _context.UserAttechments.Remove(Attachment);
+                        await _context.SaveChangesAsync();
+                        return true;
+                    }
+                    else
+                    {
+                     throw new Exception("Attechment Not Found");
+                    }
+
+
+                } else {
+                  throw new Exception("User Not Found");
+
+                    }
+
+           
             }
             catch (Exception ex)
             {

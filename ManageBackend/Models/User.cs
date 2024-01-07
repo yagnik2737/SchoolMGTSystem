@@ -28,7 +28,7 @@ public partial class User
     public int? Age { get; set; }
 
     public string Password { get; set; }
-        
+
     public DateTime? BirthDate { get; set; }
 
     public bool? IsActive { get; set; }
