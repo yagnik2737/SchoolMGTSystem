@@ -111,6 +111,29 @@ export class UserHomeComponent {
   minMenuSize = 0;
   shaderEnabled = false;
 
+  // navigationChanged(event) {
+  //   const path = event.itemData.path;
+  //   const pointerEvent = event.event;
+
+  //   if (path && this.menuOpened) {
+  //     if (event.node.selected) {
+  //       pointerEvent.preventDefault();
+  //     } else {
+  //       this.router.navigate([path]);
+  //       // this.selectedRoute = path;
+  //       this.scrollView.instance.scrollTo(0);
+  //     }
+
+  //     // if (this.hideMenuAfterNavigation) {
+  //     //   this.temporaryMenuOpened = false;
+  //     //   this.menuOpened = false;
+  //     //   pointerEvent.stopPropagation();
+  //     // }
+  //   } else {
+  //     pointerEvent.preventDefault();
+  //   }
+  // }
+
   navigationChanged(event) {
     const path = event.itemData.path;
     const pointerEvent = event.event;
@@ -118,17 +141,18 @@ export class UserHomeComponent {
     if (path && this.menuOpened) {
       if (event.node.selected) {
         pointerEvent.preventDefault();
-      } else {
+      } 
+       
+      else {
         this.router.navigate([path]);
-        // this.selectedRoute = path;
         this.scrollView.instance.scrollTo(0);
       }
 
-      // if (this.hideMenuAfterNavigation) {
-      //   this.temporaryMenuOpened = false;
-      //   this.menuOpened = false;
-      //   pointerEvent.stopPropagation();
-      // }
+      if (this.hideMenuAfterNavigation) {
+        // this.temporaryMenuOpened = false;
+        this.menuOpened = false;
+        pointerEvent.stopPropagation();
+      }
     } else {
       pointerEvent.preventDefault();
     }

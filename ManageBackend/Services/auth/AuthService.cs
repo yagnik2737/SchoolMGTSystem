@@ -34,7 +34,7 @@ namespace ManageBackend.Services.auth
                         resObj.roleid = user.RoleId;
                         resObj.role = user.RoleId == 1 ? "Admin" : "Clerk";
                         resObj.userName = user.FirstName +' '+ user.LastName;
-                        resObj.UserId = user.Id + "#" + user.RoleId;
+                        resObj.UserId = user.Id.ToString();
                         resObj.email = user.EmailAddress;
                         resObj.imageurl = user.ByteImg;
                         resObj.success = true;
@@ -62,6 +62,7 @@ namespace ManageBackend.Services.auth
                         resObj.roleid = 3;
                         resObj.role = "Student";
                         resObj.userName = student.FirstName + ' '+student.LastName;
+                        resObj.UserId = student.Id.ToString();
                         resObj.email = student.EmailAddress;
                         resObj.imageurl = student.ByteImg;
                         resObj.success = true;
@@ -88,6 +89,7 @@ namespace ManageBackend.Services.auth
                         resObj.roleid = 4;
                         resObj.role = "Teacher";
                         resObj.userName = teacher.FirstName + ' '+ teacher.LastName;
+                        resObj.UserId = teacher.Id.ToString();
                         resObj.email = teacher.EmailAddress;
                         resObj.imageurl = teacher.ByteImg;
                         resObj.success = true;

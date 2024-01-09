@@ -9,7 +9,7 @@ public partial class Subject
 
     public string Name { get; set; }
 
-    public string Stadndards { get; set; }
+    public string Standards { get; set; }
 
     public DateTime? CreatedDate { get; set; }
 
