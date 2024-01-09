@@ -1,6 +1,7 @@
 ﻿using ManageBackend.Services.Subjects;
 using ManageBackend.Services.Subjects.DTO;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ManageBackend.Controllers
@@ -30,18 +31,36 @@ namespace ManageBackend.Controllers
         }
 
         [HttpPost]
-        [Route("create")]
-        public async Task<IActionResult> Create(SubjectBasicDTO inputDTO)
+        [Route("InsertUpdate")]
+        public async Task<IActionResult> InsertUpdate(SubjectBasicDTO inputDTO)
         {
-            return Ok(await _service.Create(inputDTO));
+            if(inputDTO.Id == 0)
+            {
+                var result = await _service.Create(inputDTO);
+                if (result != null)
+                {
+                    return Ok(new { success = true, message = "Subject Created successfully", });
+                }
+                else
+                {
+                    return BadRequest();
+                }
+            }
+            else
+            {
+                var result = await _service.update(inputDTO);
+                if (result != null)
+                {
+                    return Ok(new { success = true, message = "Subject Updated successfully", });
+                }
+                else
+                {
+                    return BadRequest();
+                }
+            }
         }
 
-        [HttpPost]
-        [Route("update")]
-        public async Task<IActionResult> update(SubjectBasicDTO inputDTO)
-        {
-            return Ok(await _service.update(inputDTO));
-        }
+        
 
         [HttpGet]
         [Route("getSubject")]

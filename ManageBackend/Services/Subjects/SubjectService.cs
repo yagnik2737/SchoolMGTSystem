@@ -27,10 +27,10 @@ namespace ManageBackend.Services.Subjects
                          {
                              Id = Sub.Id,
                              Name = Sub.Name,
-                             Stadndards = Sub.Stadndards,
+                             Standards = Sub.Standards,
                              IsActive = Sub.IsActive == null ? Sub.IsActive == false : Sub.IsActive,
                              ModifiedDate = Sub.ModifiedDate,
-                             ModifiedBy = US.FirstName + ' ' + US.LastName,
+                             ModifiedBy = US.FirstName,
                          }).ToList();
 
             return outputDTO;
@@ -45,7 +45,7 @@ namespace ManageBackend.Services.Subjects
                          {
                              Id = Sub.Id,
                              Name = Sub.Name,
-                             Stadndards = Sub.Stadndards
+                             Standards = Sub.Standards
                          }).Distinct().ToList();
 
             return outputDTO;
@@ -60,10 +60,10 @@ namespace ManageBackend.Services.Subjects
                          {
                              Id = Sub.Id,
                              Name = Sub.Name,
-                             Stadndards = Sub.Stadndards
+                             Standards = Sub.Standards
                          }).Distinct().ToList();
 
-            outputDTO = outputDTO.Where(a => a.Stadndards.Split(',').Any(a => a == standId.ToString())).ToList();
+            outputDTO = outputDTO.Where(a => a.Standards.Split(',').Any(a => a == standId.ToString())).ToList();
             return outputDTO;
         }
 

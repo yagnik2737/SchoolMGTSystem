@@ -11,6 +11,7 @@ import { GridListHelper } from 'src/app/global/helpers/GridListHelper';
 import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 import { SubjectDetailComponent } from '../subject-detail/subject-detail.component';
 import { ComponentHelper } from 'src/app/global/helpers/component.helper';
+import { SubjectService } from '../service/subject.service';
 
 @Component({
   selector: 'app-subject-list',
@@ -25,9 +26,12 @@ export class SubjectListComponent extends ListBase {
   constructor(
     private spin: NgxSpinnerService,
     public gridListHelper: GridListHelper,
+    public Service: SubjectService,
+
     private componentFactoryResolver: ComponentFactoryResolver
   ) {
     super(spin);
+    this.getAllSubject();
   }
 
   public onGrdUsersToolbarPreparing(e: any) {
@@ -58,7 +62,8 @@ export class SubjectListComponent extends ListBase {
     );
     const detailInstance = this.editSubjectComponentRef.instance;
     if (entity?.id > 0) {
-      detailInstance.popupTitle = 'Edit Subject -' + entity.Name;
+      detailInstance.popupTitle = 'Edit Subject -' + entity.name;
+      detailInstance.subjectId = entity.id;
     } else {
       detailInstance.popupTitle = 'Add Subject';
     }
@@ -77,6 +82,14 @@ export class SubjectListComponent extends ListBase {
     });
   }
 
-  onBtnEditClick(data: any) {}
+  getAllSubject() {
+    this.Service.getAllSubject().subscribe((res:any) => {
+      this.datasource = res;
+    })
+  }
+
+  onBtnEditClick(data: any) {
+    this.ShowUserDetails(data);
+  }
   onBtnDeleteClick(id: any) {}
 }

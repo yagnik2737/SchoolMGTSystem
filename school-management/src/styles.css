@@ -38,3 +38,13 @@
   font-size: 18px;
   padding-top: 3px;
 }
+
+.grd-img {
+  height: 40px;
+  width: 40px;
+}
+.grd-btn {
+  .dx-button-content {
+    padding: 6px !important;
+  }
+}
