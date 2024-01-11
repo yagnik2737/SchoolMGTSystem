@@ -41,6 +41,6 @@ export class AuthService extends ServiceBase {
     this.userprofileService.Role = user.role;
     this.userprofileService.Image = user.imageurl;
     this.userprofileService.RoleId = user.roleid;
-    this.userprofileService.UserId = user.UserId;
+    this.userprofileService.UserId = user.userId;
   }
 }
