@@ -1,0 +1,61 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Gallery</h2>
+      </div>
+    </dxi-item>
+    <dxi-item *ngIf="user?.RoleId != '3'">
+      <div *dxTemplate>
+        <div class="pull-right">
+          <dx-button
+            text="Add Photos"
+            type="default"
+            (onClick)="onBtnGalleryDetailsClick()"
+            [disabled]="isDataProcessing == true"
+            [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+          >
+          </dx-button>
+        </div>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+<div id="content" style="margin-top: 20px">
+  <div class="row" style="text-align: center; margin: 16px">
+    <div class="container" *ngFor="let item of dtsGalleryList">
+      <div class="flipper">
+        <div class="front">
+          <img
+            style="border-radius: 20px"
+            class="imgWH"
+            src="{{ item.img }}"
+            alt="cherry blossoms"
+          />
+          <hr class="m-0 p-0" />
+          <p
+            style="padding-top: 0px; white-space: nowrap; overflow: hidden"
+            class="caption"
+          >
+            {{ item.title }}
+          </p>
+        </div>
+        <div class="back">
+          <h1>{{ item.title }}</h1>
+          <hr />
+          <p class="date">{{ item.date | date : "dd/MM/yyyy" }}</p>
+          <p class="description">{{ "◆  " + item.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #componentContainer></ng-template>

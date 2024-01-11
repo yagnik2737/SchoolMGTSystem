@@ -79,7 +79,7 @@ namespace ManageBackend.Services.Teachers
                 var userEntity = await _context.Teachers.Where(x => x.Id == inputDTO.Id).AsNoTracking().FirstOrDefaultAsync();
                 if (userEntity != null)
                 {
-                    var maper = _mapper.Map<Teacher>(inputDTO);
+                    var maper = _mapper.Map<TeacherBasicDTO,Teacher>(inputDTO , userEntity);
                     maper.ModifiedDate = DateTime.Now;
                     _context.Teachers.Update(maper);
                     await _context.SaveChangesAsync();

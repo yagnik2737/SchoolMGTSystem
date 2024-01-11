@@ -3,6 +3,7 @@ import { ButtonOptions } from '../helpers/utility-classes';
 import * as $ from 'jquery';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CustomDialogHelper } from '../helpers/custom-dialog.helper';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   template: '',
@@ -28,6 +29,14 @@ export abstract class DetailBase {
       this.spinner.show('grdspinner');
     } else {
       this.spinner.hide('grdspinner');
+    }
+  }
+
+  isFormValid(rForm: FormGroup): boolean {
+    if (rForm.valid) {
+      return true;
+    } else {
+      return false;
     }
   }
   @Output() popupHiddenEvent = new EventEmitter<any>();

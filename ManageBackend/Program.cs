@@ -2,6 +2,7 @@
 using ManageBackend.Models;
 using ManageBackend.Services.Area;
 using ManageBackend.Services.auth;
+using ManageBackend.Services.Gallary;
 using ManageBackend.Services.Standards;
 using ManageBackend.Services.Students;
 using ManageBackend.Services.Subjects;
@@ -26,7 +27,7 @@ namespace ManageBackend
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            //builder.Services.AddSwaggerGen();
             builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
             builder.Services.AddSwaggerGen(opt =>
             {
@@ -93,6 +94,7 @@ namespace ManageBackend
             builder.Services.AddScoped<IAreaService , AreaService>();
             builder.Services.AddScoped<ISubjectService, SubjectService>();
             builder.Services.AddScoped<IStandardServicecs, StandardService>();
+            builder.Services.AddScoped<IGallaryService, GallaryService>();
 
             var app = builder.Build();
 

@@ -63,6 +63,8 @@ import { PdfJsViewerModule } from 'ng2-pdfjs-viewer';
 import { SystemSpinnerComponent } from './shared/system-spinner/system-spinner.component';
 import { SubjectListComponent } from './pages/Admin/subject/subject-list/subject-list.component';
 import { SubjectDetailComponent } from './pages/Admin/subject/subject-detail/subject-detail.component';
+import { GallaryListComponent } from './shared/Gallary/gallary-list/gallary-list.component';
+import { GallaryDetailComponent } from './shared/Gallary/gallary-detail/gallary-detail.component';
 
 @NgModule({
   declarations: [
@@ -79,6 +81,8 @@ import { SubjectDetailComponent } from './pages/Admin/subject/subject-detail/sub
     SystemSpinnerComponent,
     SubjectListComponent,
     SubjectDetailComponent,
+    GallaryListComponent,
+    GallaryDetailComponent,
   ],
   imports: [
     DevExtremeModule,

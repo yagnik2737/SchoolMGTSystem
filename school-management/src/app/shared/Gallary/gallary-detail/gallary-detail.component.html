@@ -1,0 +1,208 @@
+<dx-popup
+  class="d-con-popup"
+  [fullScreen]="true"
+  [title]="popupTitle"
+  [dragEnabled]="false"
+  [showCloseButton]="true"
+  [shading]="false"
+  [toolbarItems]="popupToolbarItems"
+  [(visible)]="popupVisible"
+  (onHidden)="onPopupHidden($event)"
+>
+  <dxo-animation [hide]="hideAnimation" [show]="showAnimation"> </dxo-animation>
+
+  <dx-scroll-view
+    *dxTemplate="let data of 'content'"
+    class="d-con-popup-content"
+  >
+    <form [formGroup]="rForm">
+      <dx-form labelMode="floatingMode" [colCount]="4">
+        <dxi-item itemType="group" cssClass="first-group">
+          <dxi-item>
+            <div class="text-center m-0">
+              <div class="d-flex justify-content-center">
+                <div class="card-body imgDiv pt-0">
+                  <img
+                    src="{{ ImageURL }}"
+                    style="
+                      height: 187px;
+                      width: 203px;
+                      border-radius: 20px;
+                      box-shadow: -3px 5px 18px -3px;
+                      padding: 4px;
+                    "
+                  />
+                </div>
+              </div>
+              <div class="pt-2">
+                <dx-button
+                  text="Upload Photo"
+                  type="default"
+                  [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+                  style="text-align: center; width: 203px"
+                  (click)="fileInput.click()"
+                >
+                </dx-button>
+                <input
+                  #fileInput
+                  type="file"
+                  accept="image/png, image/jpeg"
+                  (change)="onImageChange($event)"
+                  hidden
+                />
+              </div>
+            </div>
+          </dxi-item>
+        </dxi-item>
+
+        <dxi-item itemType="group" [colSpan]="3" [colCount]="2" caption="">
+          <dxi-item>
+            <dx-text-box label="Event Title*" formControlName="title">
+              <dx-validator>
+                <dxi-validation-rule
+                  type="required"
+                  message="Title is required"
+                ></dxi-validation-rule>
+              </dx-validator>
+            </dx-text-box>
+          </dxi-item>
+          <dxi-item>
+            <dx-date-box
+              type="date"
+              label="Date*"
+              formControlName="date"
+              displayFormat="dd/MM/yyyy"
+              ><dx-validator>
+                <dxi-validation-rule
+                  type="required"
+                  message="Date is required."
+                >
+                </dxi-validation-rule
+              ></dx-validator>
+            </dx-date-box>
+          </dxi-item>
+          <dxi-item [colSpan]="2">
+            <dx-text-area
+              height="70"
+              maxLength="85"
+              label="Description *"
+              formControlName="description"
+              [autoResizeEnabled]="false"
+              ><dx-validator>
+                <dxi-validation-rule
+                  type="required"
+                  message="Description is required"
+                ></dxi-validation-rule>
+                ></dx-validator
+              >
+            </dx-text-area>
+          </dxi-item>
+          <dxi-item class="mt-2">
+            <dx-check-box
+              [value]="true"
+              text="Active"
+              formControlName="isActive"
+            >
+            </dx-check-box>
+          </dxi-item>
+        </dxi-item>
+
+        <dxi-item itemType="group" [colCount]="1" [colSpan]="4" caption="">
+          <dxo-col-count-by-screen
+            [xs]="1"
+            [sm]="1"
+            [md]="1"
+            [lg]="1"
+          ></dxo-col-count-by-screen>
+          <dxi-item>
+            <div *dxTemplate class="dx-card mt-2 responsive-paddings">
+              <system-spinner [grdspin]="true"></system-spinner>
+
+              <dx-data-grid
+                class="d-grid-no-bacth-actions-filter"
+                [dataSource]="dtsGallary"
+                [remoteOperations]="true"
+                keyExpr="id"
+                (onExporting)="onExporting($event)"
+              >
+                <dxo-search-panel
+                  [visible]="true"
+                  [highlightCaseSensitive]="true"
+                ></dxo-search-panel>
+                <dxo-header-filter [visible]="true"></dxo-header-filter>
+                <dxo-filter-row [visible]="false"></dxo-filter-row>
+                <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+                <dxo-scrolling mode="virtual"></dxo-scrolling>
+                <dxo-export [enabled]="true"> </dxo-export>
+                <dxi-column
+                  caption="Profile"
+                  [allowExporting]="false"
+                  dataField="byteImg"
+                  [width]="80"
+                  [allowFiltering]="false"
+                  [allowSorting]="false"
+                  cellTemplate="cellTemplate"
+                >
+                  <div *dxTemplate="let temp of 'cellTemplate'">
+                    <img class="grd-img" src="{{ temp.data.byteImg }}" />
+                  </div>
+                </dxi-column>
+                <dxi-column dataField="title" caption="Event Title">
+                </dxi-column>
+                <dxi-column dataField="description" caption="Description">
+                </dxi-column>
+
+                <dxi-column dataField="date" caption="Event Date"> </dxi-column>
+                <dxi-column dataField="isActive" caption="Active"> </dxi-column>
+
+                <dxi-column
+                  dataField="id"
+                  [width]="80"
+                  alignment="center"
+                  caption="Action"
+                  [allowEditing]="false"
+                  [fixed]="true"
+                  fixedPosition="right"
+                  [allowExporting]="false"
+                  [allowFiltering]="false"
+                  [allowFixing]="false"
+                  [allowGrouping]="false"
+                  [allowHeaderFiltering]="false"
+                  [allowHiding]="false"
+                  [allowReordering]="false"
+                  [allowResizing]="false"
+                  [allowSearch]="false"
+                  [allowSorting]="false"
+                  cellTemplate="buttonTemplate"
+                >
+                </dxi-column>
+                <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+                  <div class="d-con-cell-action">
+                    <dx-button
+                      icon="edit"
+                      type="success"
+                      class="grd-btn"
+                      id="btnMainAction-{{ buttonInfo.data.id }}"
+                      (click)="onBtnEditClick(buttonInfo.data.id)"
+                    >
+                    </dx-button>
+                    <dx-button
+                      icon="trash"
+                      type="danger"
+                      class="grd-btn ms-2"
+                      id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+                      (click)="onBtnDeleteClick(buttonInfo.data.id)"
+                    >
+                    </dx-button>
+                  </div>
+                </div>
+              </dx-data-grid>
+            </div>
+          </dxi-item>
+        </dxi-item>
+      </dx-form>
+    </form>
+  </dx-scroll-view>
+</dx-popup>
+<ng-template #componentContainer></ng-template>
+<ng-template #componentDetailContainer></ng-template>

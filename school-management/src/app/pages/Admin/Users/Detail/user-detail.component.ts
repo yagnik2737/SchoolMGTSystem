@@ -152,17 +152,8 @@ export class UserDetailComponent extends DetailBase implements OnInit {
     );
   }
 
-  isFormValid(): boolean {
-    console.log(this.rForm);
-    if (this.rForm.valid) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-
   onSave = () => {
-    if (this.isFormValid()) {
+    if (super.isFormValid(this.rForm)) {
       super.ToggleLoadingPanel(true);
       this.isDataProcessing = true;
       var userData = {

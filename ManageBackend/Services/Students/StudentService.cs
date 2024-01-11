@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using ManageBackend.Models;
 using ManageBackend.Services.Students.DTO;
-using ManageBackend.Services.Teachers.DTO;
 using Microsoft.EntityFrameworkCore;
 
 namespace ManageBackend.Services.Students

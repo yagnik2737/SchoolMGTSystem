@@ -6,6 +6,7 @@ import { LoginComponent } from './shared/login/login.component';
 import { AuthGuardService } from './global/services/auth-guard.service';
 import { UserListComponent } from './pages/Admin/Users/List/user-list.component';
 import { SubjectListComponent } from './pages/Admin/subject/subject-list/subject-list.component';
+import { GallaryListComponent } from './shared/Gallary/gallary-list/gallary-list.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -28,6 +29,11 @@ const routes: Routes = [
   {
     path: 'Subjects',
     component: SubjectListComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'gallary',
+    component: GallaryListComponent,
     canActivate: [AuthGuardService],
   },
 ];

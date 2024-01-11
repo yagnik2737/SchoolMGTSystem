@@ -82,8 +82,8 @@ export const navigation = [
     levelType: 'Admin',
   },
   {
-    text: 'GALLERY',
-    path: '/gallery',
+    text: 'GALLARY',
+    path: '/gallary',
     icon: 'fas fa-images',
     levelType: 'Admin',
   },
@@ -179,8 +179,8 @@ export const navigation = [
     levelType: 'Clerk',
   },
   {
-    text: 'GALLERY',
-    path: '/gallery',
+    text: 'GALLARY',
+    path: '/gallary',
     icon: 'fas fa-images',
     levelType: 'Clerk',
   },
@@ -240,8 +240,8 @@ export const navigation = [
     levelType: 'Teacher',
   },
   {
-    text: 'GALLERY',
-    path: '/gallery',
+    text: 'GALLARY',
+    path: '/gallary',
     icon: 'fas fa-images',
     levelType: 'Teacher',
   },
@@ -283,8 +283,8 @@ export const navigation = [
     levelType: 'Student',
   },
   {
-    text: 'GALLERY',
-    path: '/gallery',
+    text: 'GALLARY',
+    path: '/gallary',
     icon: 'fas fa-images',
     levelType: 'Student',
   },

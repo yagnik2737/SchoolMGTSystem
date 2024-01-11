@@ -92,11 +92,22 @@ namespace ManageBackend.Services.Subjects
 
         public async Task<SubjectBasicDTO> update(SubjectBasicDTO inputDTO)
         {
-            var entity = _mapper.Map<Subject>(inputDTO);
-            entity.ModifiedDate = DateTime.Now;
-            _context.Subjects.Update(entity);
-            _context.SaveChanges();
-            return _mapper.Map<SubjectBasicDTO>(entity);
+            var subjectentity = _context.Subjects.Where(s => s.Id == inputDTO.Id).FirstOrDefault();
+            if (subjectentity != null)
+            {
+                var entity = _mapper.Map<SubjectBasicDTO,Subject>(inputDTO , subjectentity);
+                entity.ModifiedDate = DateTime.Now;
+                _context.Subjects.Update(entity);
+                _context.SaveChanges();
+                return _mapper.Map<SubjectBasicDTO>(entity);
+
+            }
+            else
+            {
+                throw new Exception("subject Not Found");
+
+            }
+            
         }
 
         public async Task<SubjectBasicDTO> Delete(int subId)

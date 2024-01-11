@@ -19,6 +19,8 @@ public partial class Sem6DbContext : DbContext
 
     public virtual DbSet<City> Cities { get; set; }
 
+    public virtual DbSet<Gallary> Gallaries { get; set; }
+
     public virtual DbSet<Role> Roles { get; set; }
 
     public virtual DbSet<Standard> Standards { get; set; }
@@ -81,6 +83,17 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.StdCode)
                 .HasMaxLength(50)
                 .HasColumnName("STD_CODE");
+        });
+
+        modelBuilder.Entity<Gallary>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_Gallery");
+
+            entity.ToTable("Gallary");
+
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.Date).HasColumnType("smalldatetime");
+            entity.Property(e => e.Title).HasMaxLength(50);
         });
 
         modelBuilder.Entity<Role>(entity =>

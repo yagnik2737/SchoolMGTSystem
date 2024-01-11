@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ManageBackend.Models;
 using ManageBackend.Services.Area.DTO;
+using ManageBackend.Services.Gallary.DTO;
 using ManageBackend.Services.Students.DTO;
 using ManageBackend.Services.Subjects.DTO;
 using ManageBackend.Services.Teachers.DTO;
@@ -19,6 +20,7 @@ namespace ManageBackend.Automapper
             CreateMap<City , cityDTO>().ReverseMap();
             CreateMap<State, stateDTO>().ReverseMap();
             CreateMap<Subject , SubjectBasicDTO>().ReverseMap();
+            CreateMap<Gallary , GallaryBasicDTO>().ReverseMap();
         }
 
     }

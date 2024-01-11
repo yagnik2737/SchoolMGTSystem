@@ -236,7 +236,6 @@
               formControlName="stateId"
               searchMode="contains"
               searchExpr="stateName"
-              [minSearchLength]="0"
               [searchEnabled]="true"
               [showDataBeforeSearch]="true"
               [items]="dtsStates"
@@ -328,12 +327,7 @@
 
         <dxi-item itemType="group"></dxi-item>
 
-        <dxi-item
-          itemType="group"
-          caption="Document
-      "
-          [colCount]="1"
-        >
+        <dxi-item itemType="group" caption="Document" [colCount]="1">
           <dxi-item>
             <div class="input-group custom-file-button">
               <dx-button

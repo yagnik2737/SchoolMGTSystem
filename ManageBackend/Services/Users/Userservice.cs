@@ -46,15 +46,15 @@ namespace ManageBackend.Services.Users
         {
             var inputDTO = userdata.userObj;
             inputDTO.Password = "123456";
-            //inputDTO.JoiningDate = inputDTO.JoiningDate.Value.Date.AddDays(1);
-            //inputDTO.BirthDate = inputDTO.BirthDate.Value.Date.AddDays(1);
+            inputDTO.JoiningDate = inputDTO.JoiningDate.Value.Date.AddDays(1);
+            inputDTO.BirthDate = inputDTO.BirthDate.Value.Date.AddDays(1);
             inputDTO.Password = BCrypt.Net.BCrypt.HashPassword(inputDTO.Password);
 
             var entity = _mapper.Map<User>(inputDTO);
 
             if (entity.EmpCode != null)
             {
-                string str = entity.LastName.Substring(0, 3);
+                string str = entity.LastName.Substring(0, 5);
                 entity.EmpCode = str + '-' + entity.EmpCode;
             }
 
@@ -119,7 +119,7 @@ namespace ManageBackend.Services.Users
                 var userEntity = await _context.Users.Where(x => x.Id == inputDTO.Id).AsNoTracking().FirstOrDefaultAsync();
                 if (userEntity != null)
                 {
-                    var maper = _mapper.Map<User>(inputDTO);
+                    var maper = _mapper.Map<UserBasicDTO,User>(inputDTO , userEntity);
                     maper.ModifiedDate = DateTime.Now;
                     _context.Users.Update(maper);
                     await _context.SaveChangesAsync();
@@ -155,9 +155,6 @@ namespace ManageBackend.Services.Users
             }
    
         }
-
-
-
 
         public async Task<UserSummaryDTO> GetUserSummary()
         {
