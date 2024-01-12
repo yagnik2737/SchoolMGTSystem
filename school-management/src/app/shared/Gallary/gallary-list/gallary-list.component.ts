@@ -56,7 +56,7 @@ export class GallaryListComponent extends ListBase implements OnInit {
       this.isDataProcessing = false;
       super.ToggleLoadingPanel(false);
       if (detailInstance.isDataSaved) {
-        // this.InitEditor();
+        this.InitData();
       }
       ComponentHelper.removeComponent(
         this.componentContainer,

@@ -15,7 +15,8 @@
           "Microsoft.EntityFrameworkCore.Design": "8.0.0",
           "Microsoft.EntityFrameworkCore.SqlServer": "8.0.0",
           "Microsoft.EntityFrameworkCore.Tools": "8.0.0",
-          "Swashbuckle.AspNetCore": "6.4.0"
+          "Swashbuckle.AspNetCore": "6.4.0",
+          "Syncfusion.DocIO.Net.Core": "24.1.45"
         },
         "runtime": {
           "ManageBackend.dll": {}
@@ -689,6 +690,47 @@
           }
         }
       },
+      "Syncfusion.Compression.Net.Core/24.1.45": {
+        "runtime": {
+          "lib/net8.0/Syncfusion.Compression.Portable.dll": {
+            "assemblyVersion": "24.1.45.0",
+            "fileVersion": "24.1.45.0"
+          }
+        }
+      },
+      "Syncfusion.DocIO.Net.Core/24.1.45": {
+        "dependencies": {
+          "Syncfusion.Compression.Net.Core": "24.1.45",
+          "Syncfusion.Licensing": "24.1.45",
+          "Syncfusion.OfficeChart.Net.Core": "24.1.45",
+          "System.Text.Encoding.CodePages": "6.0.0"
+        },
+        "runtime": {
+          "lib/net8.0/Syncfusion.DocIO.Portable.dll": {
+            "assemblyVersion": "24.1.45.0",
+            "fileVersion": "24.1.45.0"
+          }
+        }
+      },
+      "Syncfusion.Licensing/24.1.45": {
+        "runtime": {
+          "lib/net8.0/Syncfusion.Licensing.dll": {
+            "assemblyVersion": "24.1.45.0",
+            "fileVersion": "24.1.45.0"
+          }
+        }
+      },
+      "Syncfusion.OfficeChart.Net.Core/24.1.45": {
+        "dependencies": {
+          "Syncfusion.Compression.Net.Core": "24.1.45"
+        },
+        "runtime": {
+          "lib/net8.0/Syncfusion.OfficeChart.Portable.dll": {
+            "assemblyVersion": "24.1.45.0",
+            "fileVersion": "24.1.45.0"
+          }
+        }
+      },
       "System.CodeDom/4.4.0": {
         "runtime": {
           "lib/netstandard2.0/System.CodeDom.dll": {
@@ -1281,6 +1323,34 @@
       "sha512": "sha512-1Hh3atb3pi8c+v7n4/3N80Jj8RvLOXgWxzix6w3OZhB7zBGRwsy7FWr4e3hwgPweSBpwfElqj4V4nkjYabH9nQ==",
       "path": "swashbuckle.aspnetcore.swaggerui/6.4.0",
       "hashPath": "swashbuckle.aspnetcore.swaggerui.6.4.0.nupkg.sha512"
+    },
+    "Syncfusion.Compression.Net.Core/24.1.45": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-IW6bsqChqmDr+QfXaOzwjAx8L2yD0fk46qb0qfD+aCAv/ym9n582EkTvXP4Im0X2tUWSx8MGHtROSllrPbHr1w==",
+      "path": "syncfusion.compression.net.core/24.1.45",
+      "hashPath": "syncfusion.compression.net.core.24.1.45.nupkg.sha512"
+    },
+    "Syncfusion.DocIO.Net.Core/24.1.45": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-MKXl9PeKe2wvsml9hGEswO2mVkIsV4KwxRaTTqmmuqtgjRlhAH++RLZTyteXBaF/BZVqouFSsdOAlKhd476I0Q==",
+      "path": "syncfusion.docio.net.core/24.1.45",
+      "hashPath": "syncfusion.docio.net.core.24.1.45.nupkg.sha512"
+    },
+    "Syncfusion.Licensing/24.1.45": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ObnKVG0w2Zz0CgIr1o+j+AuZ7ZBPLOEQjFtNR43+25BA3DNCvP8iVXSMF7SA71nbd/L3Tjqk9mTPf1qUi8DcPA==",
+      "path": "syncfusion.licensing/24.1.45",
+      "hashPath": "syncfusion.licensing.24.1.45.nupkg.sha512"
+    },
+    "Syncfusion.OfficeChart.Net.Core/24.1.45": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5OgxEM7+sK6uMukSBNU9SkTee8qiyeIA+SVUvMs0J/0D+o9PNjeGTsUwjJqQ+9a0HN5d+dLRMpqO5VwRqCHWmQ==",
+      "path": "syncfusion.officechart.net.core/24.1.45",
+      "hashPath": "syncfusion.officechart.net.core.24.1.45.nupkg.sha512"
     },
     "System.CodeDom/4.4.0": {
       "type": "package",

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { Workbook } from 'exceljs';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -9,6 +9,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserProfileService } from 'src/app/global/services/user-profile.service';
 import { GallaryService } from '../Servics/gallary.service';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
+import { GlobalClass } from 'src/app/global/helpers/globalClass';
+
+import { DxFormComponent, DxValidatorComponent } from 'devextreme-angular';
+import { GridListHelper } from 'src/app/global/helpers/GridListHelper';
 
 @Component({
   selector: 'app-gallary-detail',
@@ -17,13 +21,17 @@ import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper'
 })
 export class GallaryDetailComponent extends DetailBase implements OnInit {
   public popupToolbarItems: Array<any> = [];
+  public isFormSubmit = false;
+  @ViewChild('frmevent', { static: false }) frmevent: DxFormComponent;
   dtsGallary: Array<any> = [];
   rForm: FormGroup;
   constructor(
     private spin: NgxSpinnerService,
     private fb: FormBuilder,
     private userProfile: UserProfileService,
-    private gallaryService: GallaryService
+    private gallaryService: GallaryService,
+    private globalclass: GlobalClass,
+    private gridListHelper: GridListHelper
   ) {
     super(spin);
   }
@@ -71,8 +79,8 @@ export class GallaryDetailComponent extends DetailBase implements OnInit {
 
   public InitEditors() {
     this.InitForm();
-    this.InitData();
     this.popupVisible = true;
+    this.InitData();
   }
 
   InitData() {
@@ -95,7 +103,10 @@ export class GallaryDetailComponent extends DetailBase implements OnInit {
     this.popupVisible = false;
   };
 
+  @ViewChild('targetValidator', { static: false })
+  validator: DxValidatorComponent;
   saveGallary(isSaveAndNew: boolean) {
+    this.isFormSubmit = true;
     if (super.isFormValid(this.rForm)) {
       super.ToggleLoadingPanel(true);
       console.log(this.rForm.getRawValue());
@@ -103,9 +114,11 @@ export class GallaryDetailComponent extends DetailBase implements OnInit {
         .InsertUpdateGallary(this.rForm.getRawValue())
         .subscribe((res: any) => {
           if (res.success) {
+            this.isDataSaved = true;
             super.ToggleLoadingPanel(false);
             CustomDialogHelper.notifySuccessMsg(res.message);
             if (isSaveAndNew) {
+              this.isFormSubmit = false;
               this.InitEditors();
             } else {
               this.popupVisible = false;
@@ -119,6 +132,10 @@ export class GallaryDetailComponent extends DetailBase implements OnInit {
         CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields !!');
       }
     }
+  }
+
+  onGrdUsersRowClick(e: any) {
+    this.gridListHelper.onDoubleClick(e);
   }
 
   onExporting(e) {
@@ -139,7 +156,9 @@ export class GallaryDetailComponent extends DetailBase implements OnInit {
     });
   }
 
-  onBtnEditClick(id: any) {}
+  onBtnEditClick(data: any) {
+    this.globalclass.set_Value_From_Object_To_rForm(data, this.rForm);
+  }
   onBtnDeleteClick(id: any) {}
 
   onImageChange(event: any) {
