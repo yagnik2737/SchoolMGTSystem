@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ManageBackend.Models;
 using ManageBackend.Services.Area.DTO;
+using ManageBackend.Services.ExamShedual.DTO;
 using ManageBackend.Services.Gallary.DTO;
 using ManageBackend.Services.Students.DTO;
 using ManageBackend.Services.Subjects.DTO;
@@ -21,6 +22,8 @@ namespace ManageBackend.Automapper
             CreateMap<State, stateDTO>().ReverseMap();
             CreateMap<Subject , SubjectBasicDTO>().ReverseMap();
             CreateMap<Gallary , GallaryBasicDTO>().ReverseMap();
+            CreateMap<ExamShedual, ExamSchedualBasicDTO>().ReverseMap();
+            CreateMap<ExamSchedualAttechemntDTO, ExamSchedualAttechemntDTO>().ReverseMap();
         }
 
     }

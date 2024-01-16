@@ -19,6 +19,10 @@ public partial class Sem6DbContext : DbContext
 
     public virtual DbSet<City> Cities { get; set; }
 
+    public virtual DbSet<ExamShedual> ExamSheduals { get; set; }
+
+    public virtual DbSet<ExamShedualAttechement> ExamShedualAttechements { get; set; }
+
     public virtual DbSet<Gallary> Gallaries { get; set; }
 
     public virtual DbSet<Role> Roles { get; set; }
@@ -83,6 +87,24 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.StdCode)
                 .HasMaxLength(50)
                 .HasColumnName("STD_CODE");
+        });
+
+        modelBuilder.Entity<ExamShedual>(entity =>
+        {
+            entity.ToTable("ExamShedual");
+
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.EndDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.StartDate).HasColumnType("smalldatetime");
+        });
+
+        modelBuilder.Entity<ExamShedualAttechement>(entity =>
+        {
+            entity.ToTable("ExamShedualAttechement");
+
+            entity.Property(e => e.AttechemetUrl).HasColumnName("attechemetURL");
+            entity.Property(e => e.CreatedById).HasColumnName("createdById");
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
         });
 
         modelBuilder.Entity<Gallary>(entity =>

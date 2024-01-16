@@ -280,7 +280,6 @@ D:\FinalProject\ManageBackend\obj\Debug\net8.0\refint\ManageBackend.dll
 D:\FinalProject\ManageBackend\obj\Debug\net8.0\ManageBackend.pdb
 D:\FinalProject\ManageBackend\obj\Debug\net8.0\ManageBackend.genruntimeconfig.cache
 D:\FinalProject\ManageBackend\obj\Debug\net8.0\ref\ManageBackend.dll
-D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\Syncfusion.Compression.Portable.dll
-D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\Syncfusion.DocIO.Portable.dll
-D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\Syncfusion.Licensing.dll
-D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\Syncfusion.OfficeChart.Portable.dll
+D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\System.IO.Packaging.dll

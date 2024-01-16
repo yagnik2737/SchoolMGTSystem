@@ -44,6 +44,12 @@ export const navigation = [
     levelType: 'Admin',
   },
   {
+    text: 'EXAM SCHEDUAL',
+    path: '/exam-schedual',
+    icon: 'fas fa-scroll',
+    levelType: 'Admin',
+  },
+  {
     text: 'RESULT',
     path: '/student-result',
     icon: 'fas fa-chart-bar',

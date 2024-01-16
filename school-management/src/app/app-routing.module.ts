@@ -7,6 +7,7 @@ import { AuthGuardService } from './global/services/auth-guard.service';
 import { UserListComponent } from './pages/Admin/Users/List/user-list.component';
 import { SubjectListComponent } from './pages/Admin/subject/subject-list/subject-list.component';
 import { GallaryListComponent } from './shared/Gallary/gallary-list/gallary-list.component';
+import { ESchedualListComponent } from './pages/Admin/Exam-Schedual/eschedual-list/eschedual-list.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -34,6 +35,11 @@ const routes: Routes = [
   {
     path: 'gallary',
     component: GallaryListComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'exam-schedual',
+    component: ESchedualListComponent,
     canActivate: [AuthGuardService],
   },
 ];

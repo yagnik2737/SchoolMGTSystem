@@ -22,7 +22,6 @@ import { GridListHelper } from 'src/app/global/helpers/GridListHelper';
 export class GallaryDetailComponent extends DetailBase implements OnInit {
   public popupToolbarItems: Array<any> = [];
   public isFormSubmit = false;
-  @ViewChild('frmevent', { static: false }) frmevent: DxFormComponent;
   dtsGallary: Array<any> = [];
   rForm: FormGroup;
   constructor(

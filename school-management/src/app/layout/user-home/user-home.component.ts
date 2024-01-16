@@ -10,7 +10,7 @@ import { ScreenService } from 'src/app/global/services/screen.service';
   styleUrls: ['./user-home.component.scss'],
 })
 export class UserHomeComponent {
-  title = 'Vision Internation school';
+  title = 'Vision Internation School (2024-2025)';
   user: any;
   menuOpened: boolean;
   selectedRoute = '';
@@ -141,9 +141,7 @@ export class UserHomeComponent {
     if (path && this.menuOpened) {
       if (event.node.selected) {
         pointerEvent.preventDefault();
-      } 
-       
-      else {
+      } else {
         this.router.navigate([path]);
         this.scrollView.instance.scrollTo(0);
       }
