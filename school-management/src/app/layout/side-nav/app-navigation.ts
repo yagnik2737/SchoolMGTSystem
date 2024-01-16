@@ -33,7 +33,7 @@ export const navigation = [
   },
   {
     text: 'STUDENT',
-    path: '/student',
+    path: '/Student',
     icon: 'fas fa-user-graduate',
     levelType: 'Admin',
   },

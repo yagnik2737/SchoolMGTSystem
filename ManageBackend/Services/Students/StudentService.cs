@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using ManageBackend.Enums;
 using ManageBackend.Models;
 using ManageBackend.Services.Students.DTO;
 using ManageBackend.Services.Teachers.DTO;
@@ -14,6 +15,33 @@ namespace ManageBackend.Services.Students
         {
             _mapper = mappper;
             _context = context;
+        }
+
+        public async Task<List<studentOutputDTO>> getByFilter(int? standID)
+        {
+            var str = "-";
+
+            List<studentOutputDTO> OutPutDTO = new List<studentOutputDTO>();
+            OutPutDTO = await (from Stu in _context.Students.Where(a => (standID == null || a.StandardId == standID))
+                               join stnd in _context.Standards on Stu.StandardId equals stnd.Id
+
+                               select new studentOutputDTO()
+                               {
+                                   Id = Stu.Id,
+                                   FirstName = Stu.FirstName + "    " + Stu.LastName + "    " + Stu.FatherName,
+                                   Gender = Stu.GenderId.ToString(),
+                                   EmailAddress = Stu.EmailAddress,
+                                   RollNo = Stu.RollNo,
+                                   PhoneNo = Stu.PhoneNo,
+                                   Standard = stnd.Name,
+                                   standardId = Stu.StandardId,
+                                   Div = Stu.Div,
+                                   IsActive = (bool)Stu.IsActive ? Stu.IsActive : false,
+                                   Img = Stu.ByteImg != null ? Stu.ByteImg : Defautimg.Student,
+
+                               }).OrderBy(a => a.standardId).ThenBy(b => b.RollNo).ToListAsync();
+
+            return OutPutDTO;
         }
 
         public async Task<StudentBasicDTO> Create(StudentBasicDTO inputDTO)
