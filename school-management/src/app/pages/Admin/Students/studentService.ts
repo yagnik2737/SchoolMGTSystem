@@ -1,0 +1,28 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { ServiceBase } from 'src/app/global/base-class/service-base';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class StudentService extends ServiceBase {
+  private readonly defaultURL = this.apiUrlDomain;
+  private readonly getAllStudentURL = this.defaultURL + 'Student/getByFilter/';
+  private readonly getByIdURL = this.defaultURL + 'Student/getById/';
+  private readonly InsertUpdateStudentURL = this.defaultURL + 'Student/InsertUpdate/';
+  constructor(private http: HttpClient) {
+    super();
+  }
+
+  getStudentById(id: any) {
+    return this.http.get(this.getByIdURL + `${id}`);
+  }
+
+  getAllStudent(id: any) {
+    if (id == null)
+      return this.http.get(this.getAllStudentURL);
+    else
+      return this.http.get(this.getAllStudentURL + `?StandId=${id}`);
+  }
+
+}

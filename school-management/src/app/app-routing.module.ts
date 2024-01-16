@@ -6,6 +6,7 @@ import { LoginComponent } from './shared/login/login.component';
 import { AuthGuardService } from './global/services/auth-guard.service';
 import { UserListComponent } from './pages/Admin/Users/List/user-list.component';
 import { SubjectListComponent } from './pages/Admin/subject/subject-list/subject-list.component';
+import { StudentListComponent } from './pages/Admin/Students/List/student-list.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -18,6 +19,11 @@ const routes: Routes = [
   {
     path: 'Users',
     component: UserListComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'Student',
+    component: StudentListComponent,
     canActivate: [AuthGuardService],
   },
   {
