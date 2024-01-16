@@ -63,6 +63,8 @@ import { PdfJsViewerModule } from 'ng2-pdfjs-viewer';
 import { SystemSpinnerComponent } from './shared/system-spinner/system-spinner.component';
 import { SubjectListComponent } from './pages/Admin/subject/subject-list/subject-list.component';
 import { SubjectDetailComponent } from './pages/Admin/subject/subject-detail/subject-detail.component';
+import { StudentDetailComponent } from './pages/Admin/Students/Detail/student-detail.component';
+import { StudentListComponent } from './pages/Admin/Students/List/student-list.component';
 import { GallaryListComponent } from './shared/Gallary/gallary-list/gallary-list.component';
 import { GallaryDetailComponent } from './shared/Gallary/gallary-detail/gallary-detail.component';
 
@@ -81,6 +83,8 @@ import { GallaryDetailComponent } from './shared/Gallary/gallary-detail/gallary-
     SystemSpinnerComponent,
     SubjectListComponent,
     SubjectDetailComponent,
+    StudentDetailComponent,
+    StudentListComponent,
     GallaryListComponent,
     GallaryDetailComponent,
   ],

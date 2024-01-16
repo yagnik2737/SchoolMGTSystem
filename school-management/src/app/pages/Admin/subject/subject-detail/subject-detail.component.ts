@@ -92,6 +92,7 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
       this.Service.InsertUpdateSubject(this.rForm.value).subscribe((res:any) => {
         if(res.success){
           this.popupVisible = false;
+          this.isDataSaved= true;
           CustomDialogHelper.notifySuccessMsg(res.message)
         }
       })
