@@ -55,4 +55,20 @@
 
         public DateTime? JoiningDate { get; set; }
     }
+
+    public class studentOutputDTO
+    {
+        public int Id { get; set; }
+        public string FirstName { get; set; }
+        public string Gender { get; set; }
+        public string EmailAddress { get; set; }
+        public int? RollNo { get; set; }
+        public string PhoneNo { get; set; }
+        public string Standard { get; set; }
+        public int? standardId { get; set; }
+        public string Div { get; set; }
+        public bool? IsActive { get; set; }
+        public string? Img { get; set; }
+    }
+
 }

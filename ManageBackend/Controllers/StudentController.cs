@@ -22,6 +22,23 @@ namespace ManageBackend.Controllers
             public StudentAttechment attchmentObj { get; set; }
         }
 
+        [HttpGet]
+        [Route("getByFilter")]
+        public async Task<IActionResult> getByFilter(int? StandId)
+        {
+            var StuObj = await _stuService.getByFilter(StandId);
+
+            if (StuObj != null)
+            {
+                return Ok(StuObj);
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
+
+
         [HttpPost]
         [Route("create")]
         public async Task<IActionResult> Create([FromBody] StudentDTO obj_data)

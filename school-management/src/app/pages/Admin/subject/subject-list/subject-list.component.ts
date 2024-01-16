@@ -48,7 +48,10 @@ export class SubjectListComponent extends ListBase {
     this.gridListHelper.onDoubleClick(e);
   }
 
-  onBtnRefreshClick = () => {};
+  onBtnRefreshClick = () => {
+    this.TogglegridLoadingPanel(true);
+    this. getAllSubject();
+  };
   datasource: Array<any> = [];
   onBtnAddSubjectClicked() {
     this.ShowUserDetails(null);
@@ -74,6 +77,8 @@ export class SubjectListComponent extends ListBase {
       this.isDataProcessing = false;
       if (detailInstance.isDataSaved) {
         // this.initData();
+        this.getAllSubject();
+
       }
       ComponentHelper.removeComponent(
         this.componentContainer,
@@ -85,6 +90,7 @@ export class SubjectListComponent extends ListBase {
   getAllSubject() {
     this.Service.getAllSubject().subscribe((res:any) => {
       this.datasource = res;
+      this.TogglegridLoadingPanel(false);
     })
   }
 

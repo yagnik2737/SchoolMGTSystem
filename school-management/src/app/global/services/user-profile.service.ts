@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
+import { Route, Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserProfileService {
-  constructor() {}
+  constructor(private router:Router) {}
 
   private _Role: string;
   set Role(Role: string) {
@@ -53,6 +54,21 @@ export class UserProfileService {
     this._Image = image;
     sessionStorage.setItem('UserImage', String(image));
   }
+  public logout() {
+    // localStorage.removeItem("isRememberMe");
+    // localStorage.clear();
+    // sessionStorage.clear();
+    sessionStorage.clear();
+    // sessionStorage.removeItem("loggedIn");
+    // sessionStorage.removeItem("isSessionExpired");
+    // sessionStorage.removeItem("roleId");
+    // sessionStorage.removeItem("userId");
+    // sessionStorage.removeItem("role");
+    // sessionStorage.removeItem("loginId");
+    // sessionStorage.removeItem("userName");
+    this.router.navigate(['/login']);
+
+}
 
   get Image() {
     var image = sessionStorage.getItem('UserImage');

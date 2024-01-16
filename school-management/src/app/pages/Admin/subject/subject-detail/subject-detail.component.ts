@@ -94,13 +94,12 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
         this.rForm.value.standards
       );
       this.rForm.controls['standards'].setValue(strCsv);
-      this.rForm.controls['modifiedById'].setValue(this.user.UserId);
-      this.Service.InsertUpdateSubject(this.rForm.value).subscribe(
-        (res: any) => {
-          if (res.success) {
-            this.popupVisible = false;
-            CustomDialogHelper.notifySuccessMsg(res.message);
-          }
+      this.rForm.controls['modifiedById'].setValue(this.user.UserId)
+      this.Service.InsertUpdateSubject(this.rForm.value).subscribe((res:any) => {
+        if(res.success){
+          this.popupVisible = false;
+          this.isDataSaved= true;
+          CustomDialogHelper.notifySuccessMsg(res.message)
         }
       );
     } else {

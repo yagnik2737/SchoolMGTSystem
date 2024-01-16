@@ -3,6 +3,8 @@ import dxTreeList from 'devextreme/ui/tree_list';
 import { NavigationEnd, Router } from '@angular/router';
 import { DxScrollViewComponent } from 'devextreme-angular';
 import { ScreenService } from 'src/app/global/services/screen.service';
+import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
+import { UserProfileService } from 'src/app/global/services/user-profile.service';
 
 @Component({
   selector: 'app-user-home',
@@ -33,14 +35,14 @@ export class UserHomeComponent {
       text: 'Logout',
       icon: 'arrowright',
       onClick: () => {
-        // this.logout();
+        this.logout();
       },
     },
   ];
   @ViewChild(DxScrollViewComponent, { static: true })
   scrollView: DxScrollViewComponent;
 
-  constructor(private screen: ScreenService, private router: Router) {
+  constructor(private screen: ScreenService, private router: Router,private userProfileService: UserProfileService,) {
     // dxTreeList.defaultOptions({
     //   options: {
     //     loadPanel: null,
@@ -65,7 +67,6 @@ export class UserHomeComponent {
     this.screen.changed.subscribe(() => this.updateDrawer());
     setTimeout(() => {
       this.selectedRoute = this.router.url.split('?')[0];
-      console.log(this.selectedRoute);
     }, 1000);
 
     this.router.events.subscribe((val) => {
@@ -101,6 +102,15 @@ export class UserHomeComponent {
   toggleMenu = () => {
     this.menuOpened = !this.menuOpened;
   };
+
+  private logout() {
+    CustomDialogHelper.confirm('Do you want to sign out?')
+      .show().done((popupReuslt) => {
+        if (popupReuslt) {
+          this.userProfileService.logout();
+        }
+      });
+  }
 
   get showMenuAfterClick() {
     return !this.menuOpened;
