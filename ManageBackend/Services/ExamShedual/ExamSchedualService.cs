@@ -1,0 +1,123 @@
+﻿using AutoMapper;
+
+using ManageBackend.Models;
+using ManageBackend.Services.ExamShedual.DTO;
+using Microsoft.EntityFrameworkCore;
+
+namespace ManageBackend.Services.ExamShedual
+{
+    public class ExamSchedualService:IExamShedualService
+    {
+        private readonly Sem6DbContext _context;
+        private readonly IMapper _mapper;
+        public ExamSchedualService(Sem6DbContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<ExamSchedualBasicDTO> AddExamSchedual(ExamSchedualBasicDTO inputDTO)
+        {
+            inputDTO.StartDate = inputDTO.StartDate.Value.AddDays(1);
+            inputDTO.EndDate = inputDTO.EndDate.Value.AddDays(1);   
+            var entity = _mapper.Map<ManageBackend.Models.ExamShedual>(inputDTO);
+            entity.CreatedDate = DateTime.Now;
+            await _context.ExamSheduals.AddAsync(entity);
+            await _context.SaveChangesAsync();  
+            return _mapper.Map<ExamSchedualBasicDTO>(entity);
+        }
+
+        public async Task<ExamSchedualBasicDTO> UpdateSchedual(ExamSchedualBasicDTO inputdto)
+        {
+            var shedualdata = await _context.ExamSheduals.Where(e => e.Id == inputdto.Id).FirstOrDefaultAsync();
+            if(shedualdata != null)
+            {
+                _mapper.Map<ExamSchedualBasicDTO,ManageBackend.Models.ExamShedual>(inputdto , shedualdata);
+                _context.Entry(shedualdata).State = EntityState.Modified;
+                await _context.SaveChangesAsync();
+                return inputdto;
+            }
+            else
+            {
+                return null;
+            }
+
+        }
+
+
+        public async Task<List<ManageBackend.Models.ExamShedual>> GetALLSchedual()
+        {
+         var scheduals = await _context.ExamSheduals.ToListAsync();   
+      
+                return scheduals;
+            
+        }
+
+        public async Task<ManageBackend.Models.ExamShedual> getSingleSChedual(int SchedualID)
+        {
+            var schedual = await _context.ExamSheduals.Where(e => e.Id == SchedualID).FirstOrDefaultAsync();
+            if (schedual != null)
+            {
+                return schedual;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public async Task<ExamSchedualAttechemntDTO> CreateExamScedualAttechment(ExamSchedualAttechemntDTO inputdto)
+        {
+            var entity = _mapper.Map<ManageBackend.Models.ExamShedualAttechement>(inputdto);
+            entity.CreatedDate = DateTime.Now;
+            await _context.AddAsync(entity);
+            await _context.SaveChangesAsync();
+            return inputdto;
+        }
+
+        public async Task<ExamSchedualAttechemntDTO> UpdateExamScedualAttechment(ExamSchedualAttechemntDTO inputdto)
+        {
+            var entity = await _context.ExamShedualAttechements.Where(e => e.ShedualId == inputdto.ShedualId && e.StandardId == inputdto.StandardId).FirstOrDefaultAsync();
+
+            if(entity != null) { 
+             _mapper.Map<ExamSchedualAttechemntDTO,ManageBackend.Models.ExamShedualAttechement>(inputdto , entity);
+             _context.Update(entity);
+             await _context.SaveChangesAsync();
+             return inputdto;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public async Task<List<ExamSchedualAttechemntBasiDTO>> getAllExamSchedualAttechments(int ScedualId)
+        {
+            //var attechments = await _context.ExamShedualAttechements.Where(e => e.ShedualId == ScedualId).OrderBy(e => e.StandardId).ToListAsync();
+            //return _mapper.Map<List<ExamSchedualAttechemntDTO>>(attechments);
+
+            List<ExamSchedualAttechemntBasiDTO> attechment = new List<ExamSchedualAttechemntBasiDTO>();
+            attechment = await (from attech in _context.ExamShedualAttechements
+                          join sch in _context.ExamSheduals on attech.ShedualId equals sch.Id
+                          join std in _context.Standards on attech.StandardId equals std.Id
+                          join user in _context.Users on attech.CreatedById equals user.Id  
+                          where attech.ShedualId == ScedualId
+                          select new ExamSchedualAttechemntBasiDTO()
+                          {
+                              Standard = "std :" + std.Name,
+                              CreatedBy = user.FirstName ,
+                              AttechemetUrl = attech.AttechemetUrl,
+                              ShedualName = sch.Name ,
+                              createdDate = attech.CreatedDate
+                          }).ToListAsync();
+            return attechment;                  
+
+
+
+
+        }
+
+
+
+    }
+}

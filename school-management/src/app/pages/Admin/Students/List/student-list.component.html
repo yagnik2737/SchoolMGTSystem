@@ -132,25 +132,25 @@
         [allowSorting]="false"
         cellTemplate="buttonTemplate"
       ></dxi-column>
-        <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
-          <div class="d-con-cell-action">
-            <dx-button
-              icon="edit"
-              type="success"
-              class="grd-btn"
-              id="btnMainAction-{{ buttonInfo.data.id }}"
-              (click)="onBtnEditClick(buttonInfo.data)"
-            >
-            </dx-button>
-            <dx-button
-              icon="trash"
-              type="danger"
-              class="grd-btn ms-2"
-              id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
-              (click)="onBtnDeleteClick(buttonInfo.data.id)"
-            >
-            </dx-button>
-          </div>
+      <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+        <div class="d-con-cell-action">
+          <dx-button
+            icon="edit"
+            type="success"
+            class="grd-btn"
+            id="btnMainAction-{{ buttonInfo.data.id }}"
+            (click)="onBtnEditClick(buttonInfo.data)"
+          >
+          </dx-button>
+          <dx-button
+            icon="trash"
+            type="danger"
+            class="grd-btn ms-2"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="onBtnDeleteClick(buttonInfo.data.id)"
+          >
+          </dx-button>
+        </div>
       </div>
     </dx-data-grid>
   </div>

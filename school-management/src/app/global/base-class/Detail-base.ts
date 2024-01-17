@@ -162,6 +162,7 @@ export abstract class DetailBase {
         visible: btnSaveAndNewOptions.visible,
         disabled: btnSaveAndNewOptions.disabled,
         options: {
+          useSubmitBehavior: false,
           type: 'default',
           elementAttr: { class: 'd-round-button' },
           onClick: btnSaveAndNewOptions.onClickHandler,
@@ -232,4 +233,8 @@ export abstract class DetailBase {
         }
       });
   }
+
+  unsaved = () => {
+    this.popupVisible = true;
+  };
 }

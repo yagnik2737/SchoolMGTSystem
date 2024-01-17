@@ -20,4 +20,6 @@ public partial class Subject
     public DateTime? ModifiedDate { get; set; }
 
     public int? ModifiedById { get; set; }
+
+    public int? TotalMarks { get; set; }
 }

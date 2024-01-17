@@ -41,7 +41,7 @@ import { SideNavComponent } from './layout/side-nav/side-nav.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-table.component';
 import { CommonModule } from '@angular/common';
-import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UserPanelComponent } from './layout/user-panel/user-panel.component';
 import { UserHomeComponent } from './layout/user-home/user-home.component';
 import { LoginComponent } from './shared/login/login.component';
@@ -67,6 +67,10 @@ import { StudentDetailComponent } from './pages/Admin/Students/Detail/student-de
 import { StudentListComponent } from './pages/Admin/Students/List/student-list.component';
 import { GallaryListComponent } from './shared/Gallary/gallary-list/gallary-list.component';
 import { GallaryDetailComponent } from './shared/Gallary/gallary-detail/gallary-detail.component';
+import { ESchedualListComponent } from './pages/Admin/Exam-Schedual/eschedual-list/eschedual-list.component';
+import { ESchedualDetailComponent } from './pages/Admin/Exam-Schedual/eschedual-detail/eschedual-detail.component';
+import { EShedualService } from './pages/Admin/Exam-Schedual/services/eshedual.service';
+import { EshedualAttechComponent } from './pages/Admin/Exam-Schedual/Action/eshedual-attech/eshedual-attech.component';
 
 @NgModule({
   declarations: [
@@ -87,6 +91,9 @@ import { GallaryDetailComponent } from './shared/Gallary/gallary-detail/gallary-
     StudentListComponent,
     GallaryListComponent,
     GallaryDetailComponent,
+    ESchedualListComponent,
+    ESchedualDetailComponent,
+    EshedualAttechComponent,
   ],
   imports: [
     DevExtremeModule,
@@ -147,6 +154,7 @@ import { GallaryDetailComponent } from './shared/Gallary/gallary-detail/gallary-
     UserProfileService,
     AuthGuardService,
     UserService,
+    EShedualService,
     GridListHelper,
     AdreessService,
     GlobalClass,

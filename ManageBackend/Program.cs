@@ -2,6 +2,7 @@
 using ManageBackend.Models;
 using ManageBackend.Services.Area;
 using ManageBackend.Services.auth;
+using ManageBackend.Services.ExamShedual;
 using ManageBackend.Services.Gallary;
 using ManageBackend.Services.Standards;
 using ManageBackend.Services.Students;
@@ -95,6 +96,7 @@ namespace ManageBackend
             builder.Services.AddScoped<ISubjectService, SubjectService>();
             builder.Services.AddScoped<IStandardServicecs, StandardService>();
             builder.Services.AddScoped<IGallaryService, GallaryService>();
+            builder.Services.AddScoped<IExamShedualService ,ExamSchedualService>();
 
             var app = builder.Build();
 
