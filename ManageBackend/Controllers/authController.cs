@@ -31,6 +31,5 @@ namespace ManageBackend.Controllers
                 return BadRequest(ex.Message);
             }
           }
-      
     }
 }

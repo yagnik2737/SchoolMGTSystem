@@ -1,0 +1,128 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Exam Schedual</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div *dxTemplate>
+        <div class="pull-right">
+          <dx-button
+            text="Add Schedual"
+            type="default"
+            (onClick)="onAddExamSchedual()"
+            [disabled]="isDataProcessing == true"
+            [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+          >
+          </dx-button>
+        </div>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+<div class="content-block dx-card responsive-paddings">
+  <system-spinner style="z-index: 8000" [grdspin]="true"></system-spinner>
+  <div class="d-con-no-filter-grid-flex-row">
+    <dx-data-grid
+      class="d-grid-no-bacth-actions-filter"
+      [dataSource]="dtsExamSchedual"
+      [remoteOperations]="true"
+      keyExpr="id"
+      (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
+      (onRowClick)="onGrdUsersRowClick($event)"
+      (onExporting)="onExporting($event)"
+    >
+      <dxo-search-panel
+        [visible]="true"
+        [highlightCaseSensitive]="true"
+      ></dxo-search-panel>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
+      <dxo-filter-row [visible]="true"></dxo-filter-row>
+
+      <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+      <dxo-scrolling mode="virtual"></dxo-scrolling>
+      <dxo-export [enabled]="true"> </dxo-export>
+
+      <dxi-column dataField="name" caption="Schedual Name"> </dxi-column>
+      <dxi-column
+        dataField="startDate"
+        [allowHeaderFiltering]="false"
+        dataType="date"
+        format="dd/MM/yyyy"
+        caption="Start Date"
+      >
+      </dxi-column>
+      <dxi-column
+        [allowHeaderFiltering]="false"
+        dataField="endDate"
+        dataType="date"
+        format="dd/MM/yyyy"
+        caption="End Date"
+      >
+      </dxi-column>
+
+      <dxi-column
+        dataField="id"
+        [width]="130"
+        alignment="center"
+        caption="Action"
+        [allowEditing]="false"
+        [fixed]="true"
+        fixedPosition="right"
+        [allowExporting]="false"
+        [allowFiltering]="false"
+        [allowFixing]="false"
+        [allowGrouping]="false"
+        [allowHeaderFiltering]="false"
+        [allowHiding]="false"
+        [allowReordering]="false"
+        [allowResizing]="false"
+        [allowSearch]="false"
+        [allowSorting]="false"
+        cellTemplate="buttonTemplate"
+      >
+      </dxi-column>
+      <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+        <div class="d-con-cell-action">
+          <dx-button
+            icon="edit"
+            type="success"
+            class="grd-btn"
+            id="btnMainAction-{{ buttonInfo.data.id }}"
+            (click)="onBtnEditClick(buttonInfo.data)"
+          >
+          </dx-button>
+
+          <dx-button
+            icon="trash"
+            type="danger"
+            class="grd-btn ms-2"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="onBtnDeleteClick(buttonInfo.data.id)"
+          >
+          </dx-button>
+          <dx-button
+            icon="expandform"
+            type="default"
+            class="grd-btn ms-2"
+            (click)="onBtnAddAttechemntClick(buttonInfo.data)"
+          >
+          </dx-button>
+        </div>
+      </div>
+      <!-- <dxo-summary>
+        <dxi-total-item column="firstName" summaryType="count" [customizeText]="count">
+        </dxi-total-item>
+      </dxo-summary> -->
+    </dx-data-grid>
+  </div>
+</div>
+<ng-template #componentContainer></ng-template>

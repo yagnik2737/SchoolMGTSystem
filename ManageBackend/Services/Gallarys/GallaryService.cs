@@ -76,7 +76,7 @@ namespace ManageBackend.Services.Gallary
         
         public async Task<List<GallaryBasicDTO>> getAllGallarys()
         {
-            var gallaryList = await _context.Gallaries.OrderBy(g => g.CreatedDate).ToListAsync();
+            var gallaryList = await _context.Gallaries.OrderByDescending(g => g.CreatedDate).ToListAsync();
             return _mapper.Map<List<GallaryBasicDTO>>(gallaryList);
         }
     }

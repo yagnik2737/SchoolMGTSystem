@@ -60,6 +60,7 @@
             <dx-text-box label="Event Title*" formControlName="title">
               <dx-validator>
                 <dxi-validation-rule
+                  *ngIf="isFormSubmit"
                   type="required"
                   message="Title is required"
                 ></dxi-validation-rule>
@@ -74,6 +75,7 @@
               displayFormat="dd/MM/yyyy"
               ><dx-validator>
                 <dxi-validation-rule
+                  *ngIf="isFormSubmit"
                   type="required"
                   message="Date is required."
                 >
@@ -84,12 +86,12 @@
           <dxi-item [colSpan]="2">
             <dx-text-area
               height="70"
-              maxLength="85"
               label="Description *"
               formControlName="description"
               [autoResizeEnabled]="false"
               ><dx-validator>
                 <dxi-validation-rule
+                  *ngIf="isFormSubmit"
                   type="required"
                   message="Description is required"
                 ></dxi-validation-rule>
@@ -119,10 +121,12 @@
               <system-spinner [grdspin]="true"></system-spinner>
 
               <dx-data-grid
+                #frmevent
                 class="d-grid-no-bacth-actions-filter"
                 [dataSource]="dtsGallary"
                 [remoteOperations]="true"
                 keyExpr="id"
+                (onRowClick)="onGrdUsersRowClick($event)"
                 (onExporting)="onExporting($event)"
               >
                 <dxo-search-panel
@@ -152,7 +156,13 @@
                 <dxi-column dataField="description" caption="Description">
                 </dxi-column>
 
-                <dxi-column dataField="date" caption="Event Date"> </dxi-column>
+                <dxi-column
+                  dataField="date"
+                  [format]="'dd/MM/yyyy'"
+                  dataType="date"
+                  caption="Event Date"
+                >
+                </dxi-column>
                 <dxi-column dataField="isActive" caption="Active"> </dxi-column>
 
                 <dxi-column
@@ -183,7 +193,7 @@
                       type="success"
                       class="grd-btn"
                       id="btnMainAction-{{ buttonInfo.data.id }}"
-                      (click)="onBtnEditClick(buttonInfo.data.id)"
+                      (click)="onBtnEditClick(buttonInfo.data)"
                     >
                     </dx-button>
                     <dx-button

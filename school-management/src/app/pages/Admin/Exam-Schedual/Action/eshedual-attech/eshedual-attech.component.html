@@ -1,0 +1,188 @@
+<dx-popup
+  class="d-con-popup"
+  [fullScreen]="true"
+  [title]="popupTitle"
+  [dragEnabled]="false"
+  [showCloseButton]="true"
+  [shading]="false"
+  [toolbarItems]="popupToolbarItems"
+  [(visible)]="popupVisible"
+  (onHidden)="onPopupHidden($event)"
+>
+  <dxo-animation [hide]="hideAnimation" [show]="showAnimation"> </dxo-animation>
+
+  <dx-scroll-view
+    *dxTemplate="let data of 'content'"
+    class="d-con-popup-content"
+  >
+    <form [formGroup]="rForm">
+      <dx-form labelMode="floatingMode">
+        <dxi-item
+          itemType="group"
+          cssClass="first-group"
+          caption="Attechment Detail"
+          colCount="2"
+        >
+          <dxi-item>
+            <dx-select-box
+              label="Standard"
+              valueExpr="id"
+              formControlName="standardId"
+              displayExpr="name"
+              [searchEnabled]="true"
+              [items]="dtsStandard"
+            >
+              <dx-validator>
+                <dxi-validation-rule
+                  type="required"
+                  message="Standard is Required"
+                >
+                </dxi-validation-rule>
+              </dx-validator>
+            </dx-select-box>
+          </dxi-item>
+          <dxi-item class="mt-2">
+            <dx-button
+              *ngIf="rForm.controls['attechemetUrl'].value == null"
+              [disabled]="rForm.controls['standardId'].value == 0"
+              text="Upload Time Table"
+              type="default"
+              icon="upload"
+              [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+              style="text-align: center; width: 203px"
+              (click)="fileDocument.click()"
+            >
+            </dx-button>
+            <span
+              *ngIf="rForm.controls['attechemetUrl'].value != null"
+              style="font-size: 18px; margin-top: 5px"
+              >{{ PdfNAME }}
+              <dx-button
+                style="margin-left: 13px"
+                type="danger"
+                icon="remove"
+                (onClick)="OnremoveFile()"
+              ></dx-button
+            ></span>
+            <input
+              #fileDocument
+              type="file"
+              accept="application/pdf"
+              (change)="onDocumentChange($event)"
+              hidden
+            />
+          </dxi-item>
+        </dxi-item>
+
+        <dxi-item itemType="group" [colSpan]="4" caption="">
+          <dxo-col-count-by-screen
+            [xs]="1"
+            [sm]="1"
+            [md]="1"
+            [lg]="1"
+          ></dxo-col-count-by-screen>
+          <dxi-item>
+            <div *dxTemplate class="dx-card mt-2 responsive-paddings-master">
+              <system-spinner [grdspin]="true"></system-spinner>
+
+              <dx-data-grid
+                #frmevent
+                class="d-grid-no-bacth-actions-filter"
+                [dataSource]="dtsATtechments"
+                [remoteOperations]="true"
+                keyExpr="id"
+                (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
+                (onRowClick)="onGrdUsersRowClick($event)"
+              >
+                <dxo-search-panel
+                  [visible]="true"
+                  [highlightCaseSensitive]="true"
+                ></dxo-search-panel>
+                <dxo-header-filter [visible]="true"></dxo-header-filter>
+                <dxo-filter-row [visible]="false"></dxo-filter-row>
+                <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+                <dxo-scrolling mode="virtual"></dxo-scrolling>
+                <dxo-export [enabled]="true"> </dxo-export>
+                <dxi-column
+                  caption="Profile"
+                  [allowExporting]="false"
+                  dataField="byteImg"
+                  [width]="80"
+                  [allowFiltering]="false"
+                  [allowSorting]="false"
+                  cellTemplate="cellTemplate"
+                >
+                  <div *dxTemplate="let temp of 'cellTemplate'">
+                    <img class="grd-img" src="{{ temp.data.byteImg }}" />
+                  </div>
+                </dxi-column>
+                <dxi-column dataField="title" caption="Event Title">
+                </dxi-column>
+                <dxi-column dataField="description" caption="Description">
+                </dxi-column>
+
+                <dxi-column
+                  dataField="date"
+                  [format]="'dd/MM/yyyy'"
+                  dataType="date"
+                  caption="Event Date"
+                >
+                </dxi-column>
+                <dxi-column dataField="isActive" caption="Active"> </dxi-column>
+
+                <dxi-column
+                  dataField="id"
+                  [width]="120"
+                  alignment="center"
+                  caption="Action"
+                  [allowEditing]="false"
+                  [fixed]="true"
+                  fixedPosition="right"
+                  [allowExporting]="false"
+                  [allowFiltering]="false"
+                  [allowFixing]="false"
+                  [allowGrouping]="false"
+                  [allowHeaderFiltering]="false"
+                  [allowHiding]="false"
+                  [allowReordering]="false"
+                  [allowResizing]="false"
+                  [allowSearch]="false"
+                  [allowSorting]="false"
+                  cellTemplate="buttonTemplate"
+                >
+                </dxi-column>
+                <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+                  <div class="d-con-cell-action">
+                    <dx-button
+                      icon="edit"
+                      type="success"
+                      class="grd-btn"
+                      id="btnMainAction-{{ buttonInfo.data.id }}"
+                      (click)="onBtnEditClick(buttonInfo.data)"
+                    >
+                    </dx-button>
+                    <dx-button
+                      icon="trash"
+                      type="danger"
+                      class="grd-btn ms-2"
+                      id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+                      (click)="onBtnDeleteClick(buttonInfo.data.id)"
+                    ></dx-button>
+                    <dx-button
+                      icon="eyeopen"
+                      type="default"
+                      class="grd-btn ms-2"
+                      id="btnMainAction-{{ buttonInfo.data.id }}"
+                      (click)="onBtnEditClick(buttonInfo.data)"
+                    ></dx-button>
+                  </div>
+                </div>
+              </dx-data-grid>
+            </div>
+          </dxi-item>
+        </dxi-item>
+      </dx-form>
+    </form>
+  </dx-scroll-view>
+</dx-popup>
+<ng-template #componentContainer></ng-template>

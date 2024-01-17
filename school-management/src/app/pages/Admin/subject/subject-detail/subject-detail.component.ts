@@ -17,13 +17,16 @@ import { UserProfileService } from 'src/app/global/services/user-profile.service
 export class SubjectDetailComponent extends DetailBase implements OnInit {
   standards: Array<any> = [];
   rForm: FormGroup;
-  subjectId:any;
+  subjectId: any;
+  popupToolbarItems: Array<any> = [];
 
-        constructor(public spin: NgxSpinnerService , 
-          private fb : FormBuilder, 
-          public Service: SubjectService,
-          public global:GlobalClass,
-          private user:UserProfileService) {
+  constructor(
+    public spin: NgxSpinnerService,
+    private fb: FormBuilder,
+    public Service: SubjectService,
+    public global: GlobalClass,
+    private user: UserProfileService
+  ) {
     super(spin);
   }
 
@@ -34,12 +37,12 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
 
   initForm() {
     this.rForm = this.fb.group({
-      id:new FormControl(0),
-      name:new FormControl(null),
-      standards:new FormControl(null),
-      createdById:new FormControl(this.user.UserId),
-      isActive:new FormControl(true),
-      modifiedById:new FormControl(this.subjectId > 0 ? this.user.UserId : 0),
+      id: new FormControl(0),
+      name: new FormControl(null),
+      standards: new FormControl(null),
+      createdById: new FormControl(this.user.UserId),
+      isActive: new FormControl(true),
+      modifiedById: new FormControl(this.subjectId > 0 ? this.user.UserId : 0),
     });
   }
 
@@ -62,43 +65,50 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
   initData() {
     this.popupVisible = true;
 
-    const datasource = [this.Service.getStandard()]
-    if(this.subjectId > 0){
+    const datasource = [this.Service.getStandard()];
+    if (this.subjectId > 0) {
       datasource.push(this.Service.getSubjectById(this.subjectId));
     }
-    
-    forkJoin(datasource).subscribe((res:any) => {
-      if(res != null){
+
+    forkJoin(datasource).subscribe((res: any) => {
+      if (res != null) {
         this.standards = res[0];
-        
-        if(this.subjectId > 0){
-          this.global.set_Value_From_Object_To_rForm(res[1],this.rForm);
-          let arrStandards = this.global.GetArrayFromCSV(this.rForm.value.standards);
+
+        if (this.subjectId > 0) {
+          this.global.set_Value_From_Object_To_rForm(res[1], this.rForm);
+          let arrStandards = this.global.GetArrayFromCSV(
+            this.rForm.value.standards
+          );
           this.rForm.controls['standards'].setValue(arrStandards);
-          console.log(this.rForm.value)
+          console.log(this.rForm.value);
         }
       }
-    })
-
+    });
   }
 
   onBtnCancelClick = () => {};
 
   onBtnSaveClick = () => {
-    if(this.rForm.valid){
-      let strCsv = this.global.getCSVFromStringArray(this.rForm.value.standards)
+    if (this.rForm.valid) {
+      let strCsv = this.global.getCSVFromStringArray(
+        this.rForm.value.standards
+      );
       this.rForm.controls['standards'].setValue(strCsv);
-      this.rForm.controls['modifiedById'].setValue(this.user.UserId)
-      this.Service.InsertUpdateSubject(this.rForm.value).subscribe((res:any) => {
-        if(res.success){
-          this.popupVisible = false;
-          this.isDataSaved= true;
-          CustomDialogHelper.notifySuccessMsg(res.message)
+      this.rForm.controls['modifiedById'].setValue(this.user.UserId);
+      this.Service.InsertUpdateSubject(this.rForm.value).subscribe(
+        (res: any) => {
+          if (res.success) {
+            this.popupVisible = false;
+            this.isDataSaved = true;
+            CustomDialogHelper.notifySuccessMsg(res.message);
+          }
         }
-      })
+      );
+    } else {
+      CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields');
     }
   };
-  popupToolbarItems: Array<any> = [];
+
   onPopupHiding(e: any) {}
   @HostListener('window:resize', ['$event'])
   public onLookupPopupInitialized(e) {
@@ -113,5 +123,4 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
       this.popupHeight = 'auto';
     }
   }
-
 }

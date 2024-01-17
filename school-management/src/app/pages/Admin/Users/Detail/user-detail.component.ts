@@ -186,11 +186,7 @@ export class UserDetailComponent extends DetailBase implements OnInit {
   };
 
   onBtnSaveClick = () => {
-    super.confirmUnsavedChanges(
-      this.onSave,
-      this.onBtnCancelClick,
-      this.onBtnCancelClick
-    );
+    this.onSave();
   };
 
   onChange(event: any) {
@@ -231,7 +227,8 @@ export class UserDetailComponent extends DetailBase implements OnInit {
   }
 
   OnremoveFile() {
-    this.DocForm.reset();
+    this.DocForm.controls['fileName'].setValue('');
+    this.DocForm.controls['fileData'].setValue('');
   }
 
   onViewLTDocumentClick() {

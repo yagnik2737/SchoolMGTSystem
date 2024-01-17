@@ -7,10 +7,11 @@ import { ServiceBase } from 'src/app/global/base-class/service-base';
 })
 export class SubjectService extends ServiceBase {
   private readonly defaultURL = this.apiUrlDomain;
-  private readonly getAllSubjectURL = this.defaultURL + 'Subject/getAllSubject/';
-  private readonly getStandardURL = this.defaultURL + 'Standard/';
+  private readonly getAllSubjectURL = this.defaultURL + 'Subject/getAllSubject';
+  private readonly getStandardURL = this.defaultURL + 'Standard';
   private readonly getByIdURL = this.defaultURL + 'Subject/getById/';
-  private readonly InsertUpdateSubjectURL = this.defaultURL + 'Subject/InsertUpdate/';
+  private readonly InsertUpdateSubjectURL =
+    this.defaultURL + 'Subject/InsertUpdate';
   constructor(private http: HttpClient) {
     super();
   }
@@ -23,13 +24,11 @@ export class SubjectService extends ServiceBase {
     return this.http.get(this.getStandardURL);
   }
 
-  getSubjectById(id:any){
+  getSubjectById(id: any) {
     return this.http.get(this.getByIdURL + `${id}`);
-
   }
 
-  InsertUpdateSubject(object){
-    return this.http.post(this.InsertUpdateSubjectURL,object);
+  InsertUpdateSubject(object) {
+    return this.http.post(this.InsertUpdateSubjectURL, object);
   }
-
 }
