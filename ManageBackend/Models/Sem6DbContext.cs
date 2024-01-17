@@ -80,13 +80,7 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.CityName)
                 .HasMaxLength(50)
                 .HasColumnName("CITY_NAME");
-            entity.Property(e => e.Remark)
-                .HasMaxLength(512)
-                .HasColumnName("REMARK");
             entity.Property(e => e.StateId).HasColumnName("STATE_ID");
-            entity.Property(e => e.StdCode)
-                .HasMaxLength(50)
-                .HasColumnName("STD_CODE");
         });
 
         modelBuilder.Entity<ExamShedual>(entity =>

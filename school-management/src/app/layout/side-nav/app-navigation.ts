@@ -74,13 +74,12 @@ export const navigation = [
     levelType: 'Admin',
   },
 
-  {
-    text: 'PAY FEES',
-    path: '/fees',
-    icon: 'fas fa-rupee-sign',
-    levelType: 'Admin',
-  },
-
+  // {
+  //   text: 'PAY FEES',
+  //   path: '/fees',
+  //   icon: 'fas fa-rupee-sign',
+  //   levelType: 'Admin',
+  // },
   {
     text: 'FEES REQUESTS',
     path: '/fees-approval',
@@ -101,6 +100,12 @@ export const navigation = [
     levelType: 'Admin',
   },
   {
+    text: 'STUDY MATERIAL',
+    path: '/material',
+    icon: 'fa fa-list',
+    levelType: 'Admin',
+  },
+  {
     text: 'SETTINGS',
     icon: 'fa fa-cog',
     levelType: 'Admin',
@@ -113,12 +118,13 @@ export const navigation = [
         text: 'Fees Amount List',
         path: '/fees-amount-list',
       },
-      {
-        text: 'Lookups',
-        path: '/lookup',
-      },
+      // {
+      //   text: 'Lookups',
+      //   path: '/lookup',
+      // },
     ],
   },
+
   // -------------------------------Clerk-------------------------------------------
 
   {
@@ -146,12 +152,6 @@ export const navigation = [
     text: 'STUDENT',
     path: '/student',
     icon: 'fas fa-user-graduate',
-    levelType: 'Clerk',
-  },
-  {
-    text: 'PAY FEES',
-    path: '/fees',
-    icon: 'fas fa-rupee-sign',
     levelType: 'Clerk',
   },
   {
@@ -200,6 +200,12 @@ export const navigation = [
     text: 'PEON & Cleaner',
     path: '/new-staff',
     icon: 'fas fa-people-carry',
+    levelType: 'Clerk',
+  },
+  {
+    text: 'STUDY MATERIAL',
+    path: '/material',
+    icon: 'fa fa-list',
     levelType: 'Clerk',
   },
 
@@ -251,9 +257,10 @@ export const navigation = [
     icon: 'fas fa-images',
     levelType: 'Teacher',
   },
+
   {
-    text: 'TEACHER LIST',
-    path: '/new-teacher',
+    text: 'STUDY MATERIAL',
+    path: '/material',
     icon: 'fa fa-list',
     levelType: 'Teacher',
   },
@@ -292,6 +299,12 @@ export const navigation = [
     text: 'GALLARY',
     path: '/gallary',
     icon: 'fas fa-images',
+    levelType: 'Student',
+  },
+  {
+    text: 'STUDY MATERIAL',
+    path: '/material',
+    icon: 'fa fa-list',
     levelType: 'Student',
   },
 ];

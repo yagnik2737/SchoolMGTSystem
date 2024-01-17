@@ -233,4 +233,8 @@ export abstract class DetailBase {
         }
       });
   }
+
+  unsaved = () => {
+    this.popupVisible = true;
+  };
 }

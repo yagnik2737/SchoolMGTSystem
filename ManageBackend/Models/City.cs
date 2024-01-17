@@ -10,8 +10,4 @@ public partial class City
     public int? StateId { get; set; }
 
     public string CityName { get; set; }
-
-    public string StdCode { get; set; }
-
-    public string Remark { get; set; }
 }
