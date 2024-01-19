@@ -18,10 +18,15 @@ namespace ManageBackend.Controllers
             _teacherSer = teacherSer;
         }
 
-       
+        [HttpGet]
+        public async Task<IActionResult> getAllTeachers()
+        {
+            var teachers = await _teacherSer.GetAllTeachers();
+            return Ok(teachers);
+        }
 
         [HttpPost]
-        [Route("create")]
+        [Route("InsertUpdate")]
         public async Task<IActionResult> Create([FromBody] TeacherDTO obj_data)
         {
 
@@ -33,7 +38,7 @@ namespace ManageBackend.Controllers
 
                     if (result != null)
                     {
-                        return Ok(new { success = true, message = "User Updated successfully", });
+                        return Ok(new { success = true, message = "Teacher Updated successfully", });
                     }
                     else
                     {
@@ -47,7 +52,7 @@ namespace ManageBackend.Controllers
 
                     if (result != null)
                     {
-                        return Ok(new { success = true, message = "User created successfully", });
+                        return Ok(new { success = true, message = "Teacher created successfully", });
                     }
                     else
                     {
@@ -76,6 +81,19 @@ namespace ManageBackend.Controllers
             if (userObj != null && attechmentobj != null)
             {
                 return Ok(res_obj);
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> DeleteUser([FromQuery]int userId)
+        {
+            if (await _teacherSer.Teacherdelete(userId))
+            {
+                return Ok(new { success = true });
             }
             else
             {

@@ -29,9 +29,13 @@
     {
         public int Id { get; set; }
 
-        public string ShedualName { get; set; }
+        public int ShedualId { get; set; }
+
+        public int StandardId { get; set; }
 
         public string Standard { get; set; }
+
+        public int? CreatedById { get; set; }
 
         public string AttechemetUrl { get; set; }
 

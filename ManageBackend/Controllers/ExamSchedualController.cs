@@ -83,7 +83,7 @@ namespace ManageBackend.Controllers
         {
            if(inputdto.Id == 0)
             {
-              var attechments = _service.CreateExamScedualAttechment(inputdto);
+              var attechments = await _service.CreateExamScedualAttechment(inputdto);
               if(attechments != null)
                 {
                     return Ok(new { success = true, message = "Exam Shedual Attechments Created successfully", });
@@ -95,7 +95,7 @@ namespace ManageBackend.Controllers
             }
             else
             {
-                var attechments = _service.UpdateExamScedualAttechment(inputdto);
+                var attechments = await _service.UpdateExamScedualAttechment(inputdto);
                 if(attechments != null)
                 {
                     return Ok(new { success = true, message = "Exam Shedual Attechments Updated successfully", });

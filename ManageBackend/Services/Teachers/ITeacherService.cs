@@ -13,5 +13,8 @@ namespace ManageBackend.Services.Teachers
         public Task<TeacherAttechment> GetByIdAttachment(int id);
 
         public Task<TeacherBasicDTO> Update(TeacherDTO teacherobj);
+
+        public Task<bool> Teacherdelete(int id);
+        public Task<List<ManageBackend.Models.Teacher>> GetAllTeachers();
     }
 }
