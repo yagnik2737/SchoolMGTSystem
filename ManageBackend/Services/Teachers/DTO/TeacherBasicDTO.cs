@@ -58,4 +58,6 @@ namespace ManageBackend.Services.Teachers.DTO
         public TeacherBasicDTO TeacherObj { get; set; }
         public TeacherAttechment attchmentObj { get; set; }
     }
+
+
 }

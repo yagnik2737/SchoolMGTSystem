@@ -1,4 +1,5 @@
-﻿using ManageBackend.Models;
+﻿using DocumentFormat.OpenXml.Spreadsheet;
+using ManageBackend.Models;
 using ManageBackend.Services.Students;
 using ManageBackend.Services.Students.DTO;
 using ManageBackend.Services.Teachers.DTO;
@@ -16,15 +17,10 @@ namespace ManageBackend.Controllers
         {
             _stuService = stuService;
         }
-             public class StudentDTO
-        {
-            public StudentBasicDTO StudnetObj { get; set; }
-            public StudentAttechment attchmentObj { get; set; }
-        }
+             
 
         [HttpGet]
-        [Route("getByFilter")]
-        public async Task<IActionResult> getByFilter(int? StandId)
+        public async Task<IActionResult> getByFilter([FromQuery] int? StandId)
         {
             var StuObj = await _stuService.getByFilter(StandId);
 
@@ -40,20 +36,44 @@ namespace ManageBackend.Controllers
 
 
         [HttpPost]
-        [Route("create")]
-        public async Task<IActionResult> Create([FromBody] StudentDTO obj_data)
+        [Route("InsertUpdate")]
+        public async Task<IActionResult> InsertUpdate([FromBody] StudentDTO obj_data)
         {
-            var result = await _stuService.Create(obj_data.StudnetObj);
+            try
+            {
+                if (obj_data.StudentObj.Id > 0)
+                {
+                    var result = await _stuService.Update(obj_data);
 
-            var res = await _stuService.createAttechment(obj_data.attchmentObj, result.Id);
-            if (result != null && res != null)
-            {
-                return Ok(new { success = true, message = "Student created successfully", });
+                    if (result != null)
+                    {
+                        return Ok(new { success = true, message = "User Updated successfully", });
+                    }
+                    else
+                    {
+                        return BadRequest();
+                    }
+
+                }
+                else
+                {
+                    var result = await _stuService.Create(obj_data);
+
+                    if (result != null)
+                    {
+                        return Ok(new { success = true, message = "User created successfully", });
+                    }
+                    else
+                    {
+                        return BadRequest();
+                    }
+                }
             }
-            else
+            catch (Exception e)
             {
-                return BadRequest();
+                return BadRequest(e);
             }
+
         }
 
         [HttpGet]
@@ -64,7 +84,7 @@ namespace ManageBackend.Controllers
             var attechmentobj = await _stuService.GetByIdAttachment(Id);
 
             StudentDTO res_obj = new StudentDTO();
-            res_obj.StudnetObj = StuObj;
+            res_obj.StudentObj = StuObj;
             res_obj.attchmentObj = attechmentobj;
 
             if (StuObj != null && attechmentobj != null)
@@ -76,6 +96,26 @@ namespace ManageBackend.Controllers
                 return BadRequest();
             }
         }
+
+
+        [HttpDelete]
+        public async Task<IActionResult> StudentDelete([FromQuery]int StudentId)
+        {
+            if (await _stuService.Studentdelete(StudentId))
+            {
+                return Ok(new { success = true });
+            }
+            else
+            {
+                return BadRequest();
+            }
+
+        }
     }
-    
+
+
 }
+
+    
+    
+

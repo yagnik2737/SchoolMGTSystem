@@ -3,6 +3,8 @@ using ManageBackend.Models;
 using ManageBackend.Services.Teachers.DTO;
 using ManageBackend.Services.Users.DTO;
 using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics.Eventing.Reader;
 
@@ -21,9 +23,9 @@ namespace ManageBackend.Services.Teachers
         public async Task<TeacherBasicDTO> Create(TeacherDTO teacherdata)
         {
             var inputDTO = teacherdata.TeacherObj;
-            //inputDTO.JoiningDate = inputDTO.JoiningDate.Value.Date.AddDays(1);
-            //inputDTO.BirthDate = inputDTO.BirthDate.Value.Date.AddDays(1);
-            inputDTO.Password = inputDTO.FirstName + "123";
+            inputDTO.JoiningDate = inputDTO.JoiningDate.Value.Date.AddDays(1);
+            inputDTO.BirthDate = inputDTO.BirthDate.Value.Date.AddDays(1);
+            inputDTO.Password = "123456";
             inputDTO.Password = BCrypt.Net.BCrypt.HashPassword(inputDTO.Password);
             var entity = _mapper.Map<Teacher>(inputDTO);
             entity.CreatedDate = DateTime.Now;
@@ -118,8 +120,49 @@ namespace ManageBackend.Services.Teachers
         }
 
 
+        public async Task<bool> Teacherdelete(int id)
+        {
+            try
+            {
+                var data = await _context.Teachers.Where(a => a.Id == id).FirstOrDefaultAsync();
+                if (data != null)
+                {
+                    _context.Teachers.Remove(data);
+                    var Attachment = await _context.TeacherAttechments.Where(u => u.TeacherId == id).FirstOrDefaultAsync();
+                    if (Attachment != null)
+                    {
+                        _context.TeacherAttechments.Remove(Attachment);
+                        await _context.SaveChangesAsync();
+                        return true;
+                    }
+                    else
+                    {
+                        throw new Exception("Attechment Not Found");
+                    }
 
 
+                }
+                else
+                {
+                    throw new Exception("User Not Found");
+
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
+
+      
+        public async Task<ManageBackend.Models.Teacher> GetAllTeachers()
+        {
+            var teachers = await _context.Teachers.ToListAsync();
+            return teachers;
+        }
     }
 
 
