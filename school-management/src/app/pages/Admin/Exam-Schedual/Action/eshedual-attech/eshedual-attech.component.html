@@ -34,6 +34,7 @@
             >
               <dx-validator>
                 <dxi-validation-rule
+                  *ngIf="isFormSubmit"
                   type="required"
                   message="Standard is Required"
                 >
@@ -41,10 +42,10 @@
               </dx-validator>
             </dx-select-box>
           </dxi-item>
-          <dxi-item class="mt-2">
+          <dxi-item class="mt-1">
             <dx-button
               *ngIf="rForm.controls['attechemetUrl'].value == null"
-              [disabled]="rForm.controls['standardId'].value == 0"
+              [disabled]="rForm.controls['standardId'].value == null"
               text="Upload Time Table"
               type="default"
               icon="upload"
@@ -92,7 +93,6 @@
                 [remoteOperations]="true"
                 keyExpr="id"
                 (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
-                (onRowClick)="onGrdUsersRowClick($event)"
               >
                 <dxo-search-panel
                   [visible]="true"
@@ -103,32 +103,14 @@
                 <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
                 <dxo-scrolling mode="virtual"></dxo-scrolling>
                 <dxo-export [enabled]="true"> </dxo-export>
-                <dxi-column
-                  caption="Profile"
-                  [allowExporting]="false"
-                  dataField="byteImg"
-                  [width]="80"
-                  [allowFiltering]="false"
-                  [allowSorting]="false"
-                  cellTemplate="cellTemplate"
-                >
+
+                <dxi-column dataField="standard" caption="Standard">
+                </dxi-column>
+                <dxi-column caption="PDF Name" cellTemplate="cellTemplate">
                   <div *dxTemplate="let temp of 'cellTemplate'">
-                    <img class="grd-img" src="{{ temp.data.byteImg }}" />
+                    <span>{{ temp.data.standard }}_Time-Table.pdf</span>
                   </div>
                 </dxi-column>
-                <dxi-column dataField="title" caption="Event Title">
-                </dxi-column>
-                <dxi-column dataField="description" caption="Description">
-                </dxi-column>
-
-                <dxi-column
-                  dataField="date"
-                  [format]="'dd/MM/yyyy'"
-                  dataType="date"
-                  caption="Event Date"
-                >
-                </dxi-column>
-                <dxi-column dataField="isActive" caption="Active"> </dxi-column>
 
                 <dxi-column
                   dataField="id"
@@ -172,8 +154,7 @@
                       icon="eyeopen"
                       type="default"
                       class="grd-btn ms-2"
-                      id="btnMainAction-{{ buttonInfo.data.id }}"
-                      (click)="onBtnEditClick(buttonInfo.data)"
+                      (click)="onViewDOcument(buttonInfo.data)"
                     ></dx-button>
                   </div>
                 </div>

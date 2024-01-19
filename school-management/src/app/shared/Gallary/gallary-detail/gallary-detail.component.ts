@@ -102,8 +102,7 @@ export class GallaryDetailComponent extends DetailBase implements OnInit {
     this.popupVisible = false;
   };
 
-  @ViewChild('targetValidator', { static: false })
-  validator: DxValidatorComponent;
+
   saveGallary(isSaveAndNew: boolean) {
     this.isFormSubmit = true;
     if (super.isFormValid(this.rForm)) {

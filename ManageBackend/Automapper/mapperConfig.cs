@@ -23,7 +23,7 @@ namespace ManageBackend.Automapper
             CreateMap<Subject , SubjectBasicDTO>().ReverseMap();
             CreateMap<Gallary , GallaryBasicDTO>().ReverseMap();
             CreateMap<ExamShedual, ExamSchedualBasicDTO>().ReverseMap();
-            CreateMap<ExamSchedualAttechemntDTO, ExamSchedualAttechemntDTO>().ReverseMap();
+            CreateMap<ExamSchedualAttechemntDTO, ExamShedualAttechement>().ReverseMap();
         }
 
     }

@@ -1,4 +1,7 @@
-﻿namespace ManageBackend.Services.Students.DTO
+﻿using ManageBackend.Models;
+using ManageBackend.Services.Users.DTO;
+
+namespace ManageBackend.Services.Students.DTO
 {
     public class StudentBasicDTO
     {
@@ -56,6 +59,11 @@
         public DateTime? JoiningDate { get; set; }
     }
 
+    public class StudentDTO
+    {
+        public StudentBasicDTO StudentObj { get; set; }
+        public StudentAttechment attchmentObj { get; set; }
+    }
     public class studentOutputDTO
     {
         public int Id { get; set; }

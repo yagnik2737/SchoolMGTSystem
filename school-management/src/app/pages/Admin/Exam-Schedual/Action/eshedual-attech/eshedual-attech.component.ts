@@ -1,4 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  ComponentFactoryResolver,
+  ComponentRef,
+  OnInit,
+  ViewChild,
+  ViewContainerRef,
+} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
@@ -8,6 +15,9 @@ import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 import { UserProfileService } from 'src/app/global/services/user-profile.service';
 import { EShedualService } from '../../services/eshedual.service';
 import { forkJoin } from 'rxjs';
+import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
+import { PdfViewerComponent } from 'src/app/shared/pdf-viwer/pdf-viewer/pdf-viewer.component';
+import { ComponentHelper } from 'src/app/global/helpers/component.helper';
 
 @Component({
   selector: 'app-eshedual-attech',
@@ -15,6 +25,9 @@ import { forkJoin } from 'rxjs';
   styleUrls: ['./eshedual-attech.component.scss'],
 })
 export class EshedualAttechComponent extends DetailBase implements OnInit {
+  public pdfViewerComponentRef: ComponentRef<PdfViewerComponent>;
+  @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
+  componentContainer: ViewContainerRef;
   popupToolbarItems: Array<any> = [];
   attechmentPDFNAme: string;
   rForm: FormGroup;
@@ -23,6 +36,7 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
   dtsStandard: Array<any> = [];
   isFormSubmit: boolean = false;
   constructor(
+    private componentFactoryResolver: ComponentFactoryResolver,
     private spin: NgxSpinnerService,
     private fb: FormBuilder,
     private userProfile: UserProfileService,
@@ -35,7 +49,12 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
 
   ngOnInit(): void {
     this.initPopupToolbarItems();
+  }
+
+  public InitEditors() {
     this.InitForm();
+    this.popupVisible = true;
+    this.InitData();
   }
 
   InitForm() {
@@ -75,13 +94,37 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
 
   onBtnSaveClick = () => {
     this.isFormSubmit = true;
+    this.save(false);
   };
 
   onBtnSaveAndNewClick = () => {
     this.isFormSubmit = true;
+    this.save(true);
   };
 
-  save() {}
+  save(isSaveAndNew) {
+    if (super.isFormValid(this.rForm)) {
+      super.ToggleLoadingPanel(true);
+      this.service
+        .InsertUpdateExamAttechments(this.rForm.value)
+        .subscribe((res: any) => {
+          if (res.success) {
+            this.isFormSubmit = false;
+            this.isDataSaved = true;
+            super.ToggleLoadingPanel(false);
+            CustomDialogHelper.notifySuccessMsg(res.message);
+            if (isSaveAndNew) {
+              this.isFormSubmit = false;
+              this.InitEditors();
+            } else {
+              this.popupVisible = false;
+            }
+          }
+        });
+    } else {
+      CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields');
+    }
+  }
   InitData() {
     var dataSource = [
       this.service.getStandard(),
@@ -91,6 +134,7 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
     forkJoin(dataSource).subscribe((res: any) => {
       this.dtsStandard = res[0];
       this.dtsATtechments = res[1];
+      console.log(res[1]);
       super.ToggleLoadingPanel(false);
     });
     this.popupVisible = true;
@@ -121,7 +165,9 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
 
   getFileName() {}
 
-  onBtnEditClick(data: any) {}
+  onBtnEditClick(data: any) {
+    this.globalclass.set_Value_From_Object_To_rForm(data, this.rForm);
+  }
   onBtnDeleteClick(id: any) {}
 
   public onGrdUsersToolbarPreparing(e: any) {
@@ -138,5 +184,19 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
 
   onGrdUsersRowClick(e: any) {
     this.gridListHelper.onDoubleClick(e);
+  }
+
+  onViewDOcument(data) {
+    super.ToggleLoadingPanel(true);
+    this.pdfViewerComponentRef = ComponentHelper.addComponent(
+      this.componentFactoryResolver,
+      this.componentContainer,
+      PdfViewerComponent
+    );
+    const detailInstance = this.pdfViewerComponentRef.instance;
+    detailInstance.popupTitle =
+      'Document View : ' + data.standard + ' Time-Table';
+    detailInstance.pdfName = data.standard + '_Time-Table.pdf';
+    detailInstance.pdfSrc = data.attechemetUrl;
   }
 }

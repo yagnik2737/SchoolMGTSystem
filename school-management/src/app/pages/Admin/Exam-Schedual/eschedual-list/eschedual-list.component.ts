@@ -108,7 +108,8 @@ export class ESchedualListComponent extends ListBase implements OnInit {
     const detailInstance = this.ExamSchedualAttechmentsComponentRef.instance;
     detailInstance.popupTitle = data.name + ' Attechments';
     detailInstance.ShedualId = data.id;
-    detailInstance.InitData();
+    detailInstance.InitEditors();
+
     detailInstance.popupHiddenEvent.subscribe((response) => {
       this.isDataProcessing = false;
       if (detailInstance.isDataSaved) {

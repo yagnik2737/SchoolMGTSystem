@@ -98,16 +98,19 @@ namespace ManageBackend.Services.ExamShedual
 
             List<ExamSchedualAttechemntBasiDTO> attechment = new List<ExamSchedualAttechemntBasiDTO>();
             attechment = await (from attech in _context.ExamShedualAttechements
-                          join sch in _context.ExamSheduals on attech.ShedualId equals sch.Id
+                        
                           join std in _context.Standards on attech.StandardId equals std.Id
                           join user in _context.Users on attech.CreatedById equals user.Id  
                           where attech.ShedualId == ScedualId
                           select new ExamSchedualAttechemntBasiDTO()
                           {
+                              Id = attech.Id,
+                              StandardId = attech.StandardId,
+                              CreatedById = attech.CreatedById,
                               Standard = "std :" + std.Name,
                               CreatedBy = user.FirstName ,
                               AttechemetUrl = attech.AttechemetUrl,
-                              ShedualName = sch.Name ,
+                              ShedualId = attech.ShedualId,
                               createdDate = attech.CreatedDate
                           }).ToListAsync();
             return attechment;                  

@@ -34,7 +34,6 @@ export class AuthService extends ServiceBase {
   }
 
   storeuserprofile(user) {
-    console.log(user);
     this.systemStateService.loggedIn = true;
     this.systemStateService.Token = user.token;
     this.userprofileService.UserName = user.userName;
