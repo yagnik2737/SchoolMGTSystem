@@ -98,6 +98,10 @@ export class UserDetailComponent extends DetailBase implements OnInit {
     });
   }
 
+  onBlure(e){
+    console.log(e,"event")
+  }
+
   InitForm() {
     this.rForm = this.fb.group({
       id: [0],

@@ -71,6 +71,9 @@ import { ESchedualListComponent } from './pages/Admin/Exam-Schedual/eschedual-li
 import { ESchedualDetailComponent } from './pages/Admin/Exam-Schedual/eschedual-detail/eschedual-detail.component';
 import { EShedualService } from './pages/Admin/Exam-Schedual/services/eshedual.service';
 import { EshedualAttechComponent } from './pages/Admin/Exam-Schedual/Action/eshedual-attech/eshedual-attech.component';
+import { TeacherDetailComponent } from './pages/Admin/Teacher/Detail/teacher-detail.component';
+import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
+import { ResultComponent } from './pages/Admin/result/result.component';
 
 @NgModule({
   declarations: [
@@ -94,6 +97,9 @@ import { EshedualAttechComponent } from './pages/Admin/Exam-Schedual/Action/eshe
     ESchedualListComponent,
     ESchedualDetailComponent,
     EshedualAttechComponent,
+    TeacherDetailComponent,
+    TeacherListComponent,
+    ResultComponent,
   ],
   imports: [
     DevExtremeModule,

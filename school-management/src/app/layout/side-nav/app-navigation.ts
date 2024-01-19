@@ -1,24 +1,24 @@
 export const navigation = [
   // --------------------------------Admin -------------------------------
-  {
-    text: 'DASHBOARD',
-    icon: 'bx bxs-dashboard f-25',
-    levelType: 'Admin',
-    items: [
-      {
-        text: 'Admin',
-        path: '/dashboard',
-      },
-      {
-        text: 'Student',
-        path: '/student-dashboard',
-      },
-      {
-        text: 'Teacher',
-        path: '/teacher-dashboard',
-      },
-    ],
-  },
+  // {
+  //   text: 'DASHBOARD',
+  //   icon: 'bx bxs-dashboard f-25',
+  //   levelType: 'Admin',
+  //   items: [
+  //     {
+  //       text: 'Admin',
+  //       path: '/dashboard',
+  //     },
+  //     {
+  //       text: 'Student',
+  //       path: '/student-dashboard',
+  //     },
+  //     {
+  //       text: 'Teacher',
+  //       path: '/teacher-dashboard',
+  //     },
+  //   ],
+  // },
   {
     text: 'USERS',
     path: '/Users',
@@ -37,42 +37,42 @@ export const navigation = [
     icon: 'fas fa-user-graduate',
     levelType: 'Admin',
   },
-  {
-    text: 'TIME SHEET',
-    path: '/time-sheet',
-    icon: 'far fa-clock',
-    levelType: 'Admin',
-  },
+  // {
+  //   text: 'TIME SHEET',
+  //   path: '/time-sheet',
+  //   icon: 'far fa-clock',
+  //   levelType: 'Admin',
+  // },
   {
     text: 'EXAM SCHEDUAL',
     path: '/exam-schedual',
     icon: 'fas fa-scroll',
     levelType: 'Admin',
   },
-  {
-    text: 'RESULT',
-    path: '/student-result',
-    icon: 'fas fa-chart-bar',
-    levelType: 'Admin',
-  },
-  {
-    text: 'TIME TABLE',
-    path: '/New-time-table',
-    icon: 'fas fa-calendar-alt',
-    levelType: 'Admin',
-  },
-  {
-    text: 'NOTICE BOARD',
-    path: '/notice-board',
-    icon: 'fas fa-clipboard',
-    levelType: 'Admin',
-  },
-  {
-    text: 'HOLIDAY',
-    path: '/holiday',
-    icon: 'fas fa-umbrella-beach',
-    levelType: 'Admin',
-  },
+  // {
+  //   text: 'RESULT',
+  //   path: '/student-result',
+  //   icon: 'fas fa-chart-bar',
+  //   levelType: 'Admin',
+  // },
+  // {
+  //   text: 'TIME TABLE',
+  //   path: '/New-time-table',
+  //   icon: 'fas fa-calendar-alt',
+  //   levelType: 'Admin',
+  // },
+  // {
+  //   text: 'NOTICE BOARD',
+  //   path: '/notice-board',
+  //   icon: 'fas fa-clipboard',
+  //   levelType: 'Admin',
+  // },
+  // {
+  //   text: 'HOLIDAY',
+  //   path: '/holiday',
+  //   icon: 'fas fa-umbrella-beach',
+  //   levelType: 'Admin',
+  // },
 
   // {
   //   text: 'PAY FEES',
@@ -80,12 +80,12 @@ export const navigation = [
   //   icon: 'fas fa-rupee-sign',
   //   levelType: 'Admin',
   // },
-  {
-    text: 'FEES REQUESTS',
-    path: '/fees-approval',
-    icon: 'fa fa-registered',
-    levelType: 'Admin',
-  },
+  // {
+  //   text: 'FEES REQUESTS',
+  //   path: '/fees-approval',
+  //   icon: 'fa fa-registered',
+  //   levelType: 'Admin',
+  // },
   {
     text: 'GALLARY',
     path: '/gallary',
@@ -93,18 +93,18 @@ export const navigation = [
     levelType: 'Admin',
   },
 
-  {
-    text: 'PEON & Cleaner',
-    path: '/new-staff',
-    icon: 'fas fa-people-carry',
-    levelType: 'Admin',
-  },
-  {
-    text: 'STUDY MATERIAL',
-    path: '/material',
-    icon: 'fa fa-list',
-    levelType: 'Admin',
-  },
+  // {
+  //   text: 'PEON & Cleaner',
+  //   path: '/new-staff',
+  //   icon: 'fas fa-people-carry',
+  //   levelType: 'Admin',
+  // },
+  // {
+  //   text: 'STUDY MATERIAL',
+  //   path: '/material',
+  //   icon: 'fa fa-list',
+  //   levelType: 'Admin',
+  // },
   {
     text: 'SETTINGS',
     icon: 'fa fa-cog',
@@ -114,10 +114,10 @@ export const navigation = [
         text: 'Subject',
         path: '/Subjects',
       },
-      {
-        text: 'Fees Amount List',
-        path: '/fees-amount-list',
-      },
+      // {
+      //   text: 'Fees Amount List',
+      //   path: '/fees-amount-list',
+      // },
       // {
       //   text: 'Lookups',
       //   path: '/lookup',
@@ -160,12 +160,12 @@ export const navigation = [
     icon: 'fa fa-registered',
     levelType: 'Clerk',
   },
-  {
-    text: 'TIME SHEET',
-    path: '/new-time-sheet',
-    icon: 'fa fa-calendar-check',
-    levelType: 'Clerk',
-  },
+  // {
+  //   text: 'TIME SHEET',
+  //   path: '/new-time-sheet',
+  //   icon: 'fa fa-calendar-check',
+  //   levelType: 'Clerk',
+  // },
   {
     text: 'RESULT',
     path: '/student-result',
