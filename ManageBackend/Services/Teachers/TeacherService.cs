@@ -158,7 +158,7 @@ namespace ManageBackend.Services.Teachers
 
 
       
-        public async Task<ManageBackend.Models.Teacher> GetAllTeachers()
+        public async Task<List<ManageBackend.Models.Teacher>> GetAllTeachers()
         {
             var teachers = await _context.Teachers.ToListAsync();
             return teachers;
