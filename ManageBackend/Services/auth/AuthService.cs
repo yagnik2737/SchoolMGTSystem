@@ -1,6 +1,8 @@
-﻿using ManageBackend.helpers;
+﻿using DocumentFormat.OpenXml.Spreadsheet;
+using ManageBackend.helpers;
 using ManageBackend.Models;
 using ManageBackend.Services.auth.DTO;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 
@@ -102,6 +104,104 @@ namespace ManageBackend.Services.auth
                 }
             }
             return resObj;
+        }
+
+        public async Task<changePasswordResDTO> ChangePassword(ChangePasswordDTO passwordDetail)
+        {
+            var resObj = new changePasswordResDTO{
+                massage = "There Is No Role Found",
+                success = false
+            };
+            if (passwordDetail.roleId == 1 || passwordDetail.roleId == 2)
+            {
+                var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == passwordDetail.userId);
+                if (user == null)
+                {
+                    resObj.massage = "User Not Found";
+                    resObj.success = false;
+                    return resObj;
+                }
+                else
+                {
+                    var ispassmatched = BCrypt.Net.BCrypt.Verify(passwordDetail.oldPassword, user.Password);
+                    if (ispassmatched)
+                    {
+                        user.Password = BCrypt.Net.BCrypt.HashPassword(passwordDetail.newPassword);
+                        _context.Users.Update(user);
+                        await _context.SaveChangesAsync();
+                        resObj.massage = "Password Changed Successfully";
+                        resObj.success = true;
+                        return resObj;
+                    }
+                    else
+                    {
+                        resObj.massage = "old Password Is Invalid";
+                        resObj.success = false;
+                        return resObj;
+                    }
+
+                }
+            }
+            else if (passwordDetail.roleId == 3)
+            {
+                var student = await _context.Students.FirstOrDefaultAsync(u => u.Id == passwordDetail.userId);
+                if (student == null)
+                {
+                    resObj.massage = "User Not Found";
+                    resObj.success = false;
+                    return resObj;
+                }
+                else
+                {
+                    var ispassmatched = BCrypt.Net.BCrypt.Verify(passwordDetail.oldPassword, student.Password);
+                    if (ispassmatched)
+                    {
+                        student.Password = BCrypt.Net.BCrypt.HashPassword(passwordDetail.newPassword);
+                        _context.Students.Update(student);
+                        await _context.SaveChangesAsync();
+                        resObj.massage = "Password Changed Successfully";
+                        resObj.success = true;
+                        return resObj;
+                    }
+                    else
+                    {
+                        resObj.massage = "old Password Is Invalid";
+                        resObj.success = false;
+                        return resObj;
+                    }
+                }
+            }
+            else if (passwordDetail.roleId == 4)
+            {
+                var teacher = await _context.Teachers.FirstOrDefaultAsync(u => u.Id == passwordDetail.userId);
+                if (teacher == null)
+                {
+                    resObj.massage = "User Not Found";
+                    resObj.success = false;
+                    return resObj;
+                }
+                else
+                {
+                    var ispassmatched = BCrypt.Net.BCrypt.Verify(passwordDetail.oldPassword, teacher.Password);
+                    if (ispassmatched)
+                    {
+                        teacher.Password = BCrypt.Net.BCrypt.HashPassword(passwordDetail.newPassword);
+                        _context.Teachers.Update(teacher);
+                        await _context.SaveChangesAsync();
+                        resObj.massage = "Password Changed Successfully";
+                        resObj.success = true;
+                        return resObj;
+                    }
+                    else
+                    {
+                        resObj.massage = "old Password Is Invalid";
+                        resObj.success = false;
+                        return resObj;
+                    }
+                }
+            }
+           return resObj;
+
         }
     }
 }

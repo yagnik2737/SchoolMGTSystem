@@ -106,7 +106,7 @@ export class LoginComponent {
           this.isDataProcessing = false;
           this.playsound();
           this.authSer.storeuserprofile(res);
-          this.router.navigate(['/dashboard']);
+          this.router.navigate(['/home']);
         }
       },
       (err) => {

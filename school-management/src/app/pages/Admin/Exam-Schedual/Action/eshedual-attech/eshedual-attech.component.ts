@@ -103,28 +103,56 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
   };
 
   save(isSaveAndNew) {
-    if (super.isFormValid(this.rForm)) {
-      super.ToggleLoadingPanel(true);
-      this.service
-        .InsertUpdateExamAttechments(this.rForm.value)
-        .subscribe((res: any) => {
-          if (res.success) {
-            this.isFormSubmit = false;
-            this.isDataSaved = true;
-            super.ToggleLoadingPanel(false);
-            CustomDialogHelper.notifySuccessMsg(res.message);
-            if (isSaveAndNew) {
+    if (this.isAttechExist()) {
+      if (super.isFormValid(this.rForm)) {
+        this.service
+          .InsertUpdateExamAttechments(this.rForm.value)
+          .subscribe((res: any) => {
+            if (res.success) {
               this.isFormSubmit = false;
-              this.InitEditors();
-            } else {
-              this.popupVisible = false;
+              this.isDataSaved = true;
+              CustomDialogHelper.notifySuccessMsg(res.message);
+              if (isSaveAndNew) {
+                this.isFormSubmit = false;
+                this.isEditMode = false;
+                setTimeout(() => {
+                  this.InitEditors();
+                }, 100);
+              } else {
+                this.popupVisible = false;
+              }
             }
-          }
-        });
-    } else {
-      CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields');
+          });
+      } else {
+        if (this.rForm.controls['attechemetUrl'].invalid) {
+          CustomDialogHelper.notifyErrorMsg(
+            'Please Upload Time Table Attechments !!'
+          );
+        } else {
+          CustomDialogHelper.notifyErrorMsg(
+            'Please Fill all Required Fields !!'
+          );
+        }
+      }
     }
   }
+
+  isAttechExist(): boolean {
+    if (this.isEditMode) {
+      return true;
+    } else {
+      var data = this.dtsATtechments.filter(
+        (e) => e.standardId == this.rForm.controls['standardId'].value
+      );
+      if (data.length >= 1) {
+        CustomDialogHelper.notifyErrorMsg('Attechement Alreday Created !!');
+        return false;
+      } else {
+        return true;
+      }
+    }
+  }
+
   InitData() {
     var dataSource = [
       this.service.getStandard(),
@@ -132,13 +160,23 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
     ];
     super.ToggleLoadingPanel(true);
     forkJoin(dataSource).subscribe((res: any) => {
-      this.dtsStandard = res[0];
-      this.dtsATtechments = res[1];
-      console.log(res[1]);
       super.ToggleLoadingPanel(false);
+      this.dtsATtechments = res[1];
+      console.log(this.dtsATtechments);
+      this.dtsStandard = res[0];
     });
     this.popupVisible = true;
   }
+
+  // private setValidStandards() {
+  //   this.dtsATtechments.forEach((ele: any) => {
+  //     this.dtsStandard.forEach((std, idx) => {
+  //       if (ele.standardId == std.id) {
+  //         this.dtsStandard.splice(idx, 1);
+  //       }
+  //     });
+  //   });
+  // }
 
   onDocumentChange(event: any) {
     if (event.target.files.length > 0) {
@@ -166,9 +204,26 @@ export class EshedualAttechComponent extends DetailBase implements OnInit {
   getFileName() {}
 
   onBtnEditClick(data: any) {
+    this.isEditMode = true;
     this.globalclass.set_Value_From_Object_To_rForm(data, this.rForm);
   }
-  onBtnDeleteClick(id: any) {}
+
+  onBtnDeleteClick(id: any) {
+    CustomDialogHelper.confirm('Are you sure you want to delete ?')
+      .show()
+      .done((popupResult) => {
+        if (popupResult) {
+          this.service.DeleteEScedualAttechments(id).subscribe((res: any) => {
+            if (res.success) {
+              CustomDialogHelper.notifySuccessMsg(res.message);
+              setTimeout(() => {
+                this.InitData();
+              }, 100);
+            }
+          });
+        }
+      });
+  }
 
   public onGrdUsersToolbarPreparing(e: any) {
     this.gridListHelper.getListGrdToolbarItems(

@@ -1,0 +1,79 @@
+.center {
+  height: 100%;
+  margin-top: 10%;
+  text-align: center;
+}
+
+.bg-comman .db-icon {
+  background-color: #edf4ff;
+  border-radius: 8px;
+  font-size: 25px;
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  color: #fff;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  justify-content: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+}
+.flex-right {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sm-box {
+  padding: 11px;
+  box-shadow: 0px 0px 31px 3px rgba(44, 50, 63, 0.02);
+  border-radius: 10px;
+  flex-direction: inherit;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.sm-box .fab {
+  font-size: 80px;
+  position: absolute;
+  right: 15px;
+  bottom: 0px;
+}
+
+.sm-box h6 {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.sm-box p {
+  color: #fff;
+  font-size: 12px;
+  margin: 0px;
+  margin-bottom: 5px;
+}
+
+.social-boxs {
+  border-radius: 10px;
+  background-color: white;
+}
+.social-boxs img {
+  width: 50px;
+
+  padding: 5px;
+  border-radius: 11px;
+}
+.scrow {
+  height: 250; /* set a fixed height */
+  overflow-y: scroll; /* add vertical scrolling */
+}
+
+.H3 {
+  font-family: fantasy;
+  color: cadetblue;
+}

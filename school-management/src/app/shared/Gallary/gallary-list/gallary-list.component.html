@@ -11,7 +11,7 @@
         <h2 class="page-info-title">Events Celebration</h2>
       </div>
     </dxi-item>
-    <dxi-item *ngIf="user?.RoleId != '3'">
+    <dxi-item *ngIf="user?.RoleId == '1' || user?.RoleId == '2'">
       <div *dxTemplate>
         <div class="pull-right">
           <dx-button

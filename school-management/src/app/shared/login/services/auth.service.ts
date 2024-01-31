@@ -21,6 +21,8 @@ export class AuthService extends ServiceBase {
   }
 
   private readonly LoginURL = this.apiUrlDomain + 'auth/login';
+  private readonly changePasswordURL =
+    this.apiUrlDomain + 'auth/changePassword';
   constructor(
     private http: HttpClient,
     private systemStateService: SystemStateService,
@@ -31,6 +33,10 @@ export class AuthService extends ServiceBase {
 
   loginuser(payload: any) {
     return this.http.post(this.LoginURL, payload);
+  }
+
+  ChangePassword(payload: any) {
+    return this.http.post(this.changePasswordURL, payload);
   }
 
   storeuserprofile(user) {

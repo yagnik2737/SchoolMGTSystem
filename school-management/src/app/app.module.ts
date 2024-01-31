@@ -38,7 +38,6 @@ import {
 } from 'devextreme-angular';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SideNavComponent } from './layout/side-nav/side-nav.component';
-import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-table.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -71,12 +70,16 @@ import { ESchedualListComponent } from './pages/Admin/Exam-Schedual/eschedual-li
 import { ESchedualDetailComponent } from './pages/Admin/Exam-Schedual/eschedual-detail/eschedual-detail.component';
 import { EShedualService } from './pages/Admin/Exam-Schedual/services/eshedual.service';
 import { EshedualAttechComponent } from './pages/Admin/Exam-Schedual/Action/eshedual-attech/eshedual-attech.component';
+import { ChangePasswordComponent } from './shared/change-password/change-password.component';
+import { ProfileComponent } from './pages/Admin/Profile/profile.component';
+import { NgxTypedJsModule } from 'ngx-typed-js';
+import { HomeComponent } from './shared/home/home.component';
+import { DashboardComponent } from './shared/dashboard/dashboard.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     SideNavComponent,
-    DashboardComponent,
     ManageTimeTableComponent,
     UserPanelComponent,
     UserHomeComponent,
@@ -94,6 +97,10 @@ import { EshedualAttechComponent } from './pages/Admin/Exam-Schedual/Action/eshe
     ESchedualListComponent,
     ESchedualDetailComponent,
     EshedualAttechComponent,
+    ProfileComponent,
+    ChangePasswordComponent,
+    HomeComponent,
+    DashboardComponent,
   ],
   imports: [
     DevExtremeModule,
@@ -146,6 +153,7 @@ import { EshedualAttechComponent } from './pages/Admin/Exam-Schedual/Action/eshe
     PdfJsViewerModule,
     // NgxDropzoneModule,
     // NgxQRCodeModule,
+    NgxTypedJsModule,
   ],
   providers: [
     AuthService,

@@ -28,6 +28,7 @@
     "jspdf": "^2.5.1",
     "ng2-pdfjs-viewer": "^16.0.4",
     "ngx-spinner": "^16.0.2",
+    "ngx-typed-js": "^2.1.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.13.0"

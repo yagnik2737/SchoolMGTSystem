@@ -15,6 +15,9 @@ export class EShedualService extends ServiceBase {
     this.DefaultURL + '/GetAllAttechmentsBySchedualID/';
   private readonly InsertUpdateExamAttechmentsURL =
     this.DefaultURL + '/InsertUpdateAttechments';
+  private readonly DeleteEScedualAttechmentsURL =
+    this.DefaultURL + '/Attechmets?attechId=';
+  private readonly DeleteExamSchedualURL = this.DefaultURL + '?SchedualId=';
 
   private readonly getSigleSchedualURL = this.DefaultURL + '/getById/';
   constructor(private http: HttpClient) {
@@ -43,5 +46,13 @@ export class EShedualService extends ServiceBase {
 
   InsertUpdateExamAttechments(payload: any) {
     return this.http.post(this.InsertUpdateExamAttechmentsURL, payload);
+  }
+
+  DeleteEScedualAttechments(Id: any) {
+    return this.http.delete(this.DeleteEScedualAttechmentsURL + Id);
+  }
+
+  DeleteExamSchedual(SchedualId: any) {
+    return this.http.delete(this.DeleteExamSchedualURL + SchedualId);
   }
 }

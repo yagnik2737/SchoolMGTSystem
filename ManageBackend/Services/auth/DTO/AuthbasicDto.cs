@@ -1,4 +1,6 @@
-﻿namespace ManageBackend.Services.auth.DTO
+﻿using System.Globalization;
+
+namespace ManageBackend.Services.auth.DTO
 {
     public class AuthbasicDto
     {
@@ -19,6 +21,22 @@
         public string imageurl { get; set; }
 
         public Boolean success { get; set; }
+    }
+
+    public class ChangePasswordDTO
+    {
+        public int roleId { get; set; }
+        public int userId { get; set; }
+
+        public string oldPassword { get; set; }
+
+        public string newPassword { get; set; }
+    }
+
+    public class changePasswordResDTO
+    {
+        public bool success { get; set; }
+        public string massage { get; set; }
     }
 
 }
