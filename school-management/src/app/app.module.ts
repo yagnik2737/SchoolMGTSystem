@@ -75,6 +75,7 @@ import { ProfileComponent } from './pages/Admin/Profile/profile.component';
 import { NgxTypedJsModule } from 'ngx-typed-js';
 import { HomeComponent } from './shared/home/home.component';
 import { DashboardComponent } from './shared/dashboard/dashboard.component';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 @NgModule({
   declarations: [
@@ -133,9 +134,7 @@ import { DashboardComponent } from './shared/dashboard/dashboard.component';
     DxColorBoxModule,
     DxSwitchModule,
     BrowserAnimationsModule,
-
-    // DxChartModule,
-    // DxGalleryModule,
+    NgxChartsModule,
     DxToolbarModule,
     // DxFileUploaderModule,
     DxTabPanelModule,

@@ -1,19 +1,19 @@
 <div class="d-con-page-tiles">
   <div class="row">
     <div class="col-xl-3 col-sm-6 col-12 d-flex">
-      <div class="card bg-comman w-100" style="background-color: #5ebbf4">
+      <div class="card bg-new w-100">
         <div class="card-body">
           <div
             class="db-widgets d-flex justify-content-between align-items-center"
           >
             <div class="db-info">
-              <h5 class="card-title text-uppercase text-muted">Students</h5>
-              <h3 class="H3">500</h3>
+              <h5 class="card-title">admin</h5>
+              <h3 class="H3">{{ AdminCount }}</h3>
             </div>
             <div class="db-icon">
               <img
-                style="width: 83px; margin-right: 8px"
-                src="assets/images/icon-student.jpg"
+                style="width: 56px"
+                src="../../../assets/images/icons_admin.png"
                 alt="Dashboard Icon"
               />
             </div>
@@ -22,40 +22,19 @@
       </div>
     </div>
     <div class="col-xl-3 col-sm-6 col-12 d-flex">
-      <div class="card bg-comman w-100">
+      <div class="card bg-cancelled w-100">
         <div class="card-body">
           <div
             class="db-widgets d-flex justify-content-between align-items-center"
           >
             <div class="db-info">
-              <h6 class="card-title text-uppercase text-muted">Awards</h6>
-              <h3 class="H3">{{ 30 }}</h3>
-            </div>
-            <div class="db-icon">
-              <img
-                style="width: 60px"
-                src="assets/images/icons-award.png"
-                alt="Dashboard Icon"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="col-xl-3 col-sm-6 col-12 d-flex">
-      <div class="card bg-comman w-100">
-        <div class="card-body">
-          <div
-            class="db-widgets d-flex justify-content-between align-items-center"
-          >
-            <div class="db-info">
-              <h6 class="card-title text-uppercase text-muted">Teacher</h6>
-              <h3 class="H3">{{ 20 }}</h3>
+              <h5 class="card-title">teachers</h5>
+              <h3 class="H3">{{ TeacherCount }}</h3>
             </div>
             <div class="db-icon">
               <img
                 style="width: 51px"
-                src="assets/images/icon-teacher.png"
+                src="../../../assets/images/icon-teacher.png"
                 alt="Dashboard Icon"
               />
             </div>
@@ -64,19 +43,40 @@
       </div>
     </div>
     <div class="col-xl-3 col-sm-6 col-12 d-flex">
-      <div class="card bg-comman w-100">
+      <div class="card bg-sent w-100">
         <div class="card-body">
           <div
             class="db-widgets d-flex justify-content-between align-items-center"
           >
             <div class="db-info">
-              <h6 class="card-title text-uppercase text-muted">Revenue</h6>
-              <h3 class="H3">{{ 30 }}</h3>
+              <h5 class="card-title">students</h5>
+              <h3 class="H3">{{ StudentCount }}</h3>
             </div>
             <div class="db-icon">
               <img
-                style="width: 60px"
-                src="assets/images/icon-revenue.png"
+                style="width: 83px; margin-right: 8px"
+                src="../../../assets/images/icon-student.jpg"
+                alt="Dashboard Icon"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12 d-flex">
+      <div class="card bg-inprogress w-100" style="background-color: #3b556e">
+        <div class="card-body">
+          <div
+            class="db-widgets d-flex justify-content-between align-items-center"
+          >
+            <div class="db-info">
+              <h5 class="card-title">Total Staff</h5>
+              <h3 class="H3">{{ StaffCount }}</h3>
+            </div>
+            <div class="db-icon">
+              <img
+                style="width: 50px"
+                src="../../../assets/images/icons_staff.png"
                 alt="Dashboard Icon"
               />
             </div>
@@ -89,19 +89,52 @@
     <div class="col-lg-6">
       <div class="card card-chart">
         <div class="card-header">
-          <h2 class="card-category">User Report</h2>
+          <h2 class="card-category">Student Detail</h2>
         </div>
         <div class="card-body">
-          <div class="chart-area"><canvas id="CountryChart"> </canvas></div>
+          <div class="chart-area">
+            <ngx-charts-bar-horizontal
+              [scheme]="colorSchema"
+              legendTitle="Classes"
+              [customColors]="customColors"
+              [showDataLabel]="true"
+              [results]="single"
+              [gradient]="false"
+              [showGridLines]="false"
+              [xAxis]="true"
+              [yAxis]="true"
+              [legend]="true"
+              [animations]="true"
+              [showXAxisLabel]="true"
+              [showYAxisLabel]="true"
+              [xAxisLabel]="xAxisLabel"
+              [yAxisLabel]="yAxisLabel"
+            >
+              <ng-template #tooltipTemplate let-model="model">
+                <div style="color: white; padding: 5px; font-weight: 500">
+                  Students :{{ model.value }}
+                </div>
+              </ng-template>
+            </ngx-charts-bar-horizontal>
+          </div>
         </div>
       </div>
     </div>
     <div class="col-lg-6">
       <div class="card card-chart" style="height: 310px">
         <div class="card-header pb-0">
-          <!-- <h5 style="font-family: ui-serif;color: darkblue"><img src="assets/images/noticeBoard_icon.png" alt=""> &nbsp;
-            School Updates & Alerts.<span style="float: right; margin: 3px;margin-top: 5px;font-size: 13px;">Date: {{todayDate | date: 'MMM d' }} to  {{FourdayagoDate | date: 'MMM d'}}</span></h5>
-          <hr> -->
+          <h5 style="font-family: ui-serif; color: darkblue">
+            <img src="assets/images/noticeBoard_icon.png" alt="" /> &nbsp;
+            School Updates & Alerts.<span
+              style="
+                float: right;
+                margin: 3px;
+                margin-top: 5px;
+                font-size: 13px;
+              "
+            ></span>
+          </h5>
+          <hr />
         </div>
         <div class="scrow">
           <!-- <div  *ngFor="let card of NoticeList;">

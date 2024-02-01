@@ -162,6 +162,9 @@ namespace ManageBackend.Services.Users
             userSummaryDTO.AllUser =await  _context.Users.Select(a => a.Id).CountAsync();
             userSummaryDTO.AdminUser = await _context.Users.Where(a => a.RoleId == 1).Select(a => a.Id).CountAsync();
             userSummaryDTO.ClerkCount = await _context.Users.Where(a => a.RoleId == 2 ).Select(a => a.Id).CountAsync();
+            userSummaryDTO.StudentCount = await _context.Students.CountAsync();
+            userSummaryDTO.TeacherCount = await _context.Teachers.CountAsync();
+            userSummaryDTO.AllStaffCount = userSummaryDTO.AllUser + userSummaryDTO.TeacherCount + userSummaryDTO.StudentCount;
             //userSummaryDTO.PeonCount = _context.Staff.Where(a => a.RoleId == 5).Select(a => a.Id).Count();
             //userSummaryDTO.CleanerCount = _context.Staff.Where(a => a.RoleId == 6).Select(a => a.Id).Count();
             //userSummaryDTO.AllStaffCount = _context.Staff.Select(a => a.Id).Count();

@@ -4,7 +4,7 @@
   text-align: center;
 }
 
-.bg-comman .db-icon {
+.card .db-icon {
   background-color: #edf4ff;
   border-radius: 8px;
   font-size: 25px;
@@ -75,5 +75,131 @@
 
 .H3 {
   font-family: fantasy;
-  color: cadetblue;
+  color: paleturquoise;
+}
+
+.card-title {
+  color: #edf4ff;
+  text-transform: uppercase;
+}
+
+.card-chart {
+  overflow: hidden;
+}
+
+.card-chart .card-header {
+  background-color: transparent !important;
+}
+
+.card-stats .card-title {
+  font-size: 15px !important;
+  margin: 0 0 7px 0 !important;
+  font-weight: 600 !important;
+}
+
+.card-header .card-title,
+.card-header .card-category {
+  font-size: 20px !important;
+}
+
+.card-stats .h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.card-chart .card-header .card-title i {
+  font-size: 16px;
+  margin-right: 5px;
+  margin-bottom: 3px;
+}
+
+.card-chart .card-header .card-category {
+  margin-bottom: 5px;
+}
+
+.card-chart .card-body {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.card-chart .card-body .tab-space {
+  padding: 0;
+}
+
+.card-chart .table {
+  margin-bottom: 0;
+}
+
+.card-chart .table td {
+  border-top: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-chart .card-progress {
+  margin-top: 30px;
+  padding: 0 10px;
+}
+
+.card-chart .chart-area {
+  height: 230px;
+  width: 100%;
+}
+
+.card-chart .card-footer {
+  margin-top: 15px;
+}
+
+.card-chart .card-footer .stats {
+  color: #9a9a9a;
+}
+
+.card-chart .dropdown {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
+.card-chart .dropdown .btn {
+  margin: 0;
+}
+
+.card-chart.card-chart-pie .chart-area {
+  padding: 10px 0 25px;
+  height: auto;
+}
+
+.card-chart.card-chart-pie .card-title {
+  margin-bottom: 10px;
+}
+
+.card-chart.card-chart-pie .card-title i {
+  font-size: 1rem;
+}
+
+.icon-shape {
+  display: inline-flex;
+  padding: 12px;
+  text-align: center;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+}
+.icon-shape i,
+.icon-shape svg {
+  font-size: 1.25rem;
+}
+.icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.text-white {
+  color: #fff !important;
+}
+
+.dashboard-content {
+  font-family: "Robotto", sans-serif !important;
+}
+
+.d-image-gallery {
+  border: 1px solid #ddd;
+  border-radius: 4px;
 }
