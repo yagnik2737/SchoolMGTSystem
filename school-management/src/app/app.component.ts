@@ -1,4 +1,10 @@
-import { Component, HostBinding, Input, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  HostBinding,
+  Input,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { AuthService } from './shared/login/services/auth.service';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxPopup from 'devextreme/ui/popup';
@@ -12,9 +18,11 @@ import { ScreenService } from './global/services/screen.service';
 })
 export class AppComponent {
   @HostBinding('class') get getClass() {
-    return Object.keys(this.screen.sizes).filter(cl => this.screen.sizes[cl]).join(' ');
+    return Object.keys(this.screen.sizes)
+      .filter((cl) => this.screen.sizes[cl])
+      .join(' ');
   }
-  constructor(private authSer: AuthService , private screen : ScreenService) {
+  constructor(private authSer: AuthService, private screen: ScreenService) {
     dxDataGrid.defaultOptions({
       options: {
         loadPanel: null,
@@ -40,9 +48,9 @@ export class AppComponent {
         headerFilter: {
           visible: true,
         },
-        paging: {
-          pageSize: 100,
-        },
+        // paging: {
+        //   pageSize: 100,
+        // },
         // pager: {
         //   visible:true,
         //   showPageSizeSelector: true,

@@ -48,6 +48,20 @@ namespace ManageBackend.Controllers
            
         }
 
+        [HttpDelete]
+        public async Task<IActionResult> DeleteExamSchedual([FromQuery]int SchedualId)
+        {
+            var IsDeletedExamScedual = await _service.DeleteExamSchedual(SchedualId);
+            if (IsDeletedExamScedual)
+            {
+                return Ok(new { success = true, message = "Exam Shedual Deleted successfully", });
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
+
         [HttpGet]
         public async Task<IActionResult> getAllSchedual()
         {
@@ -104,6 +118,22 @@ namespace ManageBackend.Controllers
                 {
                     return BadRequest("Exam Schedual Attechment Updated");
                 }
+            }
+        }
+
+        [HttpDelete]
+        [Route("Attechmets")]
+        public async Task<IActionResult> DeleteExamSchedualAttechments(int attechId)
+        {
+            var attechmets = await _service.DeleteExamSchedualAttechments(attechId);
+            if(attechmets != null)
+            {
+                return Ok(new { success = true, message = "Exam Shedual Attechments Deleted successfully" });
+
+            }
+            else
+            {
+                return BadRequest();
             }
         }
     }

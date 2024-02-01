@@ -3,8 +3,6 @@
     position: relative;
   }
 
- 
-
   .card-stats .card-title {
     font-size: 15px !important;
     margin: 0 0 7px 0 !important;
@@ -28,9 +26,18 @@
 }
 
 .responsive-paddings {
-  height: calc(100vh - 240px);
+  height: calc(100vh - 200px);
   padding-left: 25px;
   padding-top: 25px;
   padding-right: 25px;
   padding-bottom: 0px;
+}
+
+.d-con-no-filter-grid-flex-row {
+  display: flex;
+  flex-direction: row;
+  height: calc(100vh - 238px);
+  .screen-x-small & {
+    height: calc(100vh - 245px);
+  }
 }

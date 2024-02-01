@@ -5,5 +5,6 @@ namespace ManageBackend.Services.auth
     public interface IAuthService
     {
         public Task<AuthResDto> verifyUser(AuthbasicDto authDetail);
+        public Task<changePasswordResDTO> ChangePassword(ChangePasswordDTO passwordDetail);
     }
 }

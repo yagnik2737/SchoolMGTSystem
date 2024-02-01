@@ -38,7 +38,6 @@ import {
 } from 'devextreme-angular';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SideNavComponent } from './layout/side-nav/side-nav.component';
-import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-table.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -71,6 +70,12 @@ import { ESchedualListComponent } from './pages/Admin/Exam-Schedual/eschedual-li
 import { ESchedualDetailComponent } from './pages/Admin/Exam-Schedual/eschedual-detail/eschedual-detail.component';
 import { EShedualService } from './pages/Admin/Exam-Schedual/services/eshedual.service';
 import { EshedualAttechComponent } from './pages/Admin/Exam-Schedual/Action/eshedual-attech/eshedual-attech.component';
+import { ChangePasswordComponent } from './shared/change-password/change-password.component';
+import { ProfileComponent } from './pages/Admin/Profile/profile.component';
+import { NgxTypedJsModule } from 'ngx-typed-js';
+import { HomeComponent } from './shared/home/home.component';
+import { DashboardComponent } from './shared/dashboard/dashboard.component';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { TeacherDetailComponent } from './pages/Admin/Teacher/Detail/teacher-detail.component';
 import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
 import { ResultComponent } from './pages/Admin/result/result.component';
@@ -79,7 +84,6 @@ import { ResultComponent } from './pages/Admin/result/result.component';
   declarations: [
     AppComponent,
     SideNavComponent,
-    DashboardComponent,
     ManageTimeTableComponent,
     UserPanelComponent,
     UserHomeComponent,
@@ -100,6 +104,10 @@ import { ResultComponent } from './pages/Admin/result/result.component';
     TeacherDetailComponent,
     TeacherListComponent,
     ResultComponent,
+    ProfileComponent,
+    ChangePasswordComponent,
+    HomeComponent,
+    DashboardComponent,
   ],
   imports: [
     DevExtremeModule,
@@ -132,9 +140,7 @@ import { ResultComponent } from './pages/Admin/result/result.component';
     DxColorBoxModule,
     DxSwitchModule,
     BrowserAnimationsModule,
-
-    // DxChartModule,
-    // DxGalleryModule,
+    NgxChartsModule,
     DxToolbarModule,
     // DxFileUploaderModule,
     DxTabPanelModule,
@@ -152,6 +158,7 @@ import { ResultComponent } from './pages/Admin/result/result.component';
     PdfJsViewerModule,
     // NgxDropzoneModule,
     // NgxQRCodeModule,
+    NgxTypedJsModule,
   ],
   providers: [
     AuthService,

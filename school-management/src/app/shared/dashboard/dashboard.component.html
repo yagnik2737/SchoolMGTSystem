@@ -1,0 +1,236 @@
+<div class="d-con-page-tiles">
+  <div class="row">
+    <div class="col-xl-3 col-sm-6 col-12 d-flex">
+      <div class="card bg-new w-100">
+        <div class="card-body">
+          <div
+            class="db-widgets d-flex justify-content-between align-items-center"
+          >
+            <div class="db-info">
+              <h5 class="card-title">admin</h5>
+              <h3 class="H3">{{ AdminCount }}</h3>
+            </div>
+            <div class="db-icon">
+              <img
+                style="width: 56px"
+                src="../../../assets/images/icons_admin.png"
+                alt="Dashboard Icon"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12 d-flex">
+      <div class="card bg-cancelled w-100">
+        <div class="card-body">
+          <div
+            class="db-widgets d-flex justify-content-between align-items-center"
+          >
+            <div class="db-info">
+              <h5 class="card-title">teachers</h5>
+              <h3 class="H3">{{ TeacherCount }}</h3>
+            </div>
+            <div class="db-icon">
+              <img
+                style="width: 51px"
+                src="../../../assets/images/icon-teacher.png"
+                alt="Dashboard Icon"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12 d-flex">
+      <div class="card bg-sent w-100">
+        <div class="card-body">
+          <div
+            class="db-widgets d-flex justify-content-between align-items-center"
+          >
+            <div class="db-info">
+              <h5 class="card-title">students</h5>
+              <h3 class="H3">{{ StudentCount }}</h3>
+            </div>
+            <div class="db-icon">
+              <img
+                style="width: 83px; margin-right: 8px"
+                src="../../../assets/images/icon-student.jpg"
+                alt="Dashboard Icon"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12 d-flex">
+      <div class="card bg-inprogress w-100" style="background-color: #3b556e">
+        <div class="card-body">
+          <div
+            class="db-widgets d-flex justify-content-between align-items-center"
+          >
+            <div class="db-info">
+              <h5 class="card-title">Total Staff</h5>
+              <h3 class="H3">{{ StaffCount }}</h3>
+            </div>
+            <div class="db-icon">
+              <img
+                style="width: 50px"
+                src="../../../assets/images/icons_staff.png"
+                alt="Dashboard Icon"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-2">
+    <div class="col-lg-6">
+      <div class="card card-chart">
+        <div class="card-header">
+          <h2 class="card-category">Student Detail</h2>
+        </div>
+        <div class="card-body">
+          <div class="chart-area">
+            <ngx-charts-bar-horizontal
+              [scheme]="colorSchema"
+              legendTitle="Classes"
+              [customColors]="customColors"
+              [showDataLabel]="true"
+              [results]="single"
+              [gradient]="false"
+              [showGridLines]="false"
+              [xAxis]="true"
+              [yAxis]="true"
+              [legend]="true"
+              [animations]="true"
+              [showXAxisLabel]="true"
+              [showYAxisLabel]="true"
+              [xAxisLabel]="xAxisLabel"
+              [yAxisLabel]="yAxisLabel"
+            >
+              <ng-template #tooltipTemplate let-model="model">
+                <div style="color: white; padding: 5px; font-weight: 500">
+                  Students :{{ model.value }}
+                </div>
+              </ng-template>
+            </ngx-charts-bar-horizontal>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card card-chart" style="height: 310px">
+        <div class="card-header pb-0">
+          <h5 style="font-family: ui-serif; color: darkblue">
+            <img src="assets/images/noticeBoard_icon.png" alt="" /> &nbsp;
+            School Updates & Alerts.<span
+              style="
+                float: right;
+                margin: 3px;
+                margin-top: 5px;
+                font-size: 13px;
+              "
+            ></span>
+          </h5>
+          <hr />
+        </div>
+        <div class="scrow">
+          <!-- <div  *ngFor="let card of NoticeList;">
+            <div style="margin-left: 10px;">
+              <h5><img src="assets/images/pin_icon.png" alt=""> &nbsp;
+                 {{card.caption}} <span style="float: right;">Date: {{card.noticeDate | date: 'd/M/y' }}</span></h5>
+                 <p>{{card.notice}}</p>
+              <hr>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-6">
+      <div class="card card-chart">
+        <div class="card-header">
+          <h2 class="card-category">Gender-wise Student count Chart</h2>
+        </div>
+        <div class="card-body">
+          <!-- <apx-chart [series]="priorityOptions.series" [chart]="priorityOptions.chart" [labels]="priorityOptions.labels"
+            [responsive]="priorityOptions.responsive"></apx-chart> -->
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card card-chart" style="height: 310px">
+        <div class="card-header pb-0">
+          <h5 style="font-family: ui-serif; color: darkblue">
+            <img src="assets/images/holidays_icon.png" alt="" /> &nbsp; Holiday
+            Calendar
+          </h5>
+          <hr />
+        </div>
+        <div class="scrow">
+          <!-- <div  *ngFor="let card of HolidayList;">
+            <div class="d-flex flex-row">
+              <div class="d-flex flex-row "style="margin-left: 17px;padding-top: 6px;padding-bottom: 14px;">
+                <img src="assets/images/right-arrow.png" alt=""> &nbsp;
+              </div>
+              <div style="margin-left: 8px;">
+                <h5>{{card.holidayName}}</h5>
+                <h5> {{card.startDate | date: 'd/M/y' }}</h5>
+              </div>
+            </div>
+            <hr>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="row">
+    <div class="col-xl-3 col-sm-6 col-12">
+      <div class="card flex-fill fb sm-box flex-right">
+        <div class="social-likes">
+          <p>Like us on facebook</p>
+          <h6>50,095</h6>
+        </div>
+        <div class="social-boxs fbbox">
+          <img class="fbboximg"  src="../../../assets/images/icon-facebook.png" alt="Social Icon">
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12">
+      <div class="card flex-fill twitter sm-box flex-right">
+        <div class="social-likes">
+          <p>Follow us on twitter</p>
+          <h6>48,596</h6>
+        </div>
+        <div class="social-boxs">
+          <img src="../../../assets/images/icon-twitter.png" alt="Social Icon">
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12">
+      <div class="card flex-fill insta sm-box flex-right">
+        <div class="social-likes">
+          <p>Follow us on instagram</p>
+          <h6>52,085</h6>
+        </div>
+        <div class="social-boxs">
+          <img src="../../../assets/images/icon-instagram.png" alt="Social Icon">
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12">
+      <div class="card flex-fill linkedin sm-box flex-right">
+        <div class="social-likes">
+          <p>Follow us on linkedin</p>
+          <h6>69,050</h6>
+        </div>
+        <div class="social-boxs">
+          <img src="../../../assets/images/icon-linkedIn.png" alt="Social Icon">
+        </div>
+      </div>
+    </div>
+  </div> -->
+</div>

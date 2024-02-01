@@ -18,5 +18,9 @@ namespace ManageBackend.Services.ExamShedual
         public Task<ExamSchedualAttechemntDTO> UpdateExamScedualAttechment(ExamSchedualAttechemntDTO inputdto);
 
         public Task<List<ExamSchedualAttechemntBasiDTO>> getAllExamSchedualAttechments(int ScedualId);
+
+        public Task<ExamSchedualAttechemntDTO> DeleteExamSchedualAttechments(int Id);
+
+        public Task<bool> DeleteExamSchedual(int SchedualId);
     }
 }

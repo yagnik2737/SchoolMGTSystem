@@ -31,5 +31,13 @@ namespace ManageBackend.Controllers
                 return BadRequest(ex.Message);
             }
           }
+
+        [HttpPost]
+        [Route("changePassword")]
+        public async Task<IActionResult> ChangePassword([FromBody]ChangePasswordDTO passwordDetail)
+        {
+            var resObj = await _authSer.ChangePassword(passwordDetail);
+            return Ok(resObj);
+        }
     }
 }

@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-table.component';
 import { LoginComponent } from './shared/login/login.component';
 import { AuthGuardService } from './global/services/auth-guard.service';
@@ -10,10 +9,18 @@ import { StudentListComponent } from './pages/Admin/Students/List/student-list.c
 import { GallaryListComponent } from './shared/Gallary/gallary-list/gallary-list.component';
 import { ESchedualListComponent } from './pages/Admin/Exam-Schedual/eschedual-list/eschedual-list.component';
 import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
+import { ProfileComponent } from './pages/Admin/Profile/profile.component';
+import { HomeComponent } from './shared/home/home.component';
+import { DashboardComponent } from './shared/dashboard/dashboard.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
   { path: 'login', component: LoginComponent, canActivate: [AuthGuardService] },
+  {
+    path: 'home',
+    component: HomeComponent,
+    canActivate: [AuthGuardService],
+  },
   {
     path: 'dashboard',
     component: DashboardComponent,
@@ -52,6 +59,11 @@ const routes: Routes = [
   {
     path: 'exam-schedual',
     component: ESchedualListComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'Clerk-profile',
+    component: ProfileComponent,
     canActivate: [AuthGuardService],
   },
 ];

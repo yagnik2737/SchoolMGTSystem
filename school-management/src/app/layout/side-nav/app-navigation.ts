@@ -20,6 +20,25 @@ export const navigation = [
   //   ],
   // },
   {
+    text: 'DASHBOARD',
+    icon: 'bx bxs-dashboard f-25',
+    levelType: 'Admin',
+    items: [
+      {
+        text: 'Admin',
+        path: '/dashboard',
+      },
+      // {
+      //   text: 'Student',
+      //   path: '/student-dashboard',
+      // },
+      // {
+      //   text: 'Teacher',
+      //   path: '/teacher-dashboard',
+      // },
+    ],
+  },
+  {
     text: 'USERS',
     path: '/Users',
     icon: 'bx bxs-user f-25',
@@ -133,14 +152,20 @@ export const navigation = [
     levelType: 'Clerk',
     items: [
       {
-        text: 'Student',
-        path: '/student-dashboard',
+        text: 'Clerk',
+        path: '/dashboard',
       },
       {
         text: 'Teacher',
         path: '/teacher-dashboard',
       },
     ],
+  },
+  {
+    text: 'PROFILE',
+    path: '/Clerk-profile',
+    icon: 'fas fa-address-card',
+    levelType: 'Clerk',
   },
   {
     text: 'TEACHER',
@@ -160,6 +185,7 @@ export const navigation = [
     icon: 'fa fa-registered',
     levelType: 'Clerk',
   },
+
   // {
   //   text: 'TIME SHEET',
   //   path: '/new-time-sheet',
@@ -233,12 +259,12 @@ export const navigation = [
     icon: 'fas fa-user-graduate',
     levelType: 'Teacher',
   },
-  {
-    text: 'TIME SHEET',
-    path: '/new-time-sheet',
-    icon: 'fa fa-calendar-check',
-    levelType: 'Teacher',
-  },
+  // {
+  //   text: 'TIME SHEET',
+  //   path: '/new-time-sheet',
+  //   icon: 'fa fa-calendar-check',
+  //   levelType: 'Teacher',
+  // },
   {
     text: 'RESULT',
     path: '/student-result',

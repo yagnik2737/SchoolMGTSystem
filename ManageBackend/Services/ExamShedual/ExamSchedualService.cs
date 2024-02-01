@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-
+using DocumentFormat.OpenXml.Office2010.Excel;
 using ManageBackend.Models;
 using ManageBackend.Services.ExamShedual.DTO;
 using Microsoft.EntityFrameworkCore;
@@ -49,9 +49,57 @@ namespace ManageBackend.Services.ExamShedual
         {
          var scheduals = await _context.ExamSheduals.ToListAsync();   
       
-                return scheduals;
-            
+          return scheduals;
         }
+
+
+        public async Task<bool> DeleteExamSchedual(int SchedualId)
+        {
+            var isDeleteSubAttechmets = await DeleteAllExamSchedualAttechments(SchedualId);
+            if(isDeleteSubAttechmets)
+            {
+                var examSchedual = await _context.ExamSheduals.Where(e => e.Id == SchedualId).FirstOrDefaultAsync();
+                if(examSchedual != null)
+                {
+                    _context.ExamSheduals.Remove(examSchedual);
+                    await _context.SaveChangesAsync();
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+             
+            }else
+            {
+                return false;
+            }
+
+        }
+
+
+
+        public async Task<bool> DeleteAllExamSchedualAttechments(int SchedualId)
+        {
+            var attechments = await _context.ExamShedualAttechements.Where(e => e.Id == SchedualId).ToListAsync();
+            if(attechments != null && attechments.Any())
+            {
+                foreach (var item in attechments)
+                {
+                    _context.ExamShedualAttechements.Remove(item);
+                    await _context.SaveChangesAsync();
+                }
+                return true;
+            }else if (attechments.Count == 0 && attechments != null)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
 
         public async Task<ManageBackend.Models.ExamShedual> getSingleSChedual(int SchedualID)
         {
@@ -93,33 +141,41 @@ namespace ManageBackend.Services.ExamShedual
 
         public async Task<List<ExamSchedualAttechemntBasiDTO>> getAllExamSchedualAttechments(int ScedualId)
         {
-            //var attechments = await _context.ExamShedualAttechements.Where(e => e.ShedualId == ScedualId).OrderBy(e => e.StandardId).ToListAsync();
-            //return _mapper.Map<List<ExamSchedualAttechemntDTO>>(attechments);
-
+           
             List<ExamSchedualAttechemntBasiDTO> attechment = new List<ExamSchedualAttechemntBasiDTO>();
             attechment = await (from attech in _context.ExamShedualAttechements
-                        
-                          join std in _context.Standards on attech.StandardId equals std.Id
-                          join user in _context.Users on attech.CreatedById equals user.Id  
-                          where attech.ShedualId == ScedualId
-                          select new ExamSchedualAttechemntBasiDTO()
-                          {
-                              Id = attech.Id,
-                              StandardId = attech.StandardId,
-                              CreatedById = attech.CreatedById,
-                              Standard = "std :" + std.Name,
-                              CreatedBy = user.FirstName ,
-                              AttechemetUrl = attech.AttechemetUrl,
-                              ShedualId = attech.ShedualId,
-                              createdDate = attech.CreatedDate
-                          }).ToListAsync();
+
+                                join std in _context.Standards on attech.StandardId equals std.Id
+                                join user in _context.Users on attech.CreatedById equals user.Id
+                                where attech.ShedualId == ScedualId
+                                select new ExamSchedualAttechemntBasiDTO()
+                                {
+                                    Id = attech.Id,
+                                    StandardId = attech.StandardId,
+                                    CreatedById = attech.CreatedById,
+                                    Standard = "std :" + std.Name,
+                                    CreatedBy = user.FirstName + ' ' + user.LastName,
+                                    AttechemetUrl = attech.AttechemetUrl,
+                                    ShedualId = attech.ShedualId,
+                                    createdDate = attech.CreatedDate
+                                }).OrderBy(e => e.StandardId).ToListAsync();
             return attechment;                  
-
-
-
-
         }
 
+
+        public async Task<ExamSchedualAttechemntDTO> DeleteExamSchedualAttechments(int Id)
+        {
+            var entity = await _context.ExamShedualAttechements.Where(x => x.Id == Id).FirstOrDefaultAsync(); 
+            if(entity != null) {
+                _context.ExamShedualAttechements.Remove(entity);
+                await _context.SaveChangesAsync();
+                return _mapper.Map<ExamSchedualAttechemntDTO>(entity);
+            }
+            else
+            {
+                return null;
+            }
+        }
 
 
     }

@@ -1,29 +1,4 @@
-<div class="page-title">
-  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
-    <dxo-col-count-by-screen
-      [xs]="2"
-      [sm]="2"
-      [md]="2"
-      [lg]="2"
-    ></dxo-col-count-by-screen>
-    <dxi-item>
-      <div *dxTemplate>
-        <h2 class="page-info-title">Users</h2>
-      </div>
-    </dxi-item>
-    <dxi-item>
-      <div class="pull-right">
-        <dx-button
-          text="Add Admin"
-          type="default"
-          (onClick)="onBtnAddUserClicked()"
-          [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
-        >
-        </dx-button>
-      </div>
-    </dxi-item>
-  </dx-form>
-</div>
+
 
 <div class="d-con-page-tiles">
   <div class="dashboard-content">
@@ -101,13 +76,12 @@
       ></dxo-search-panel>
       <dxo-header-filter [visible]="true"></dxo-header-filter>
       <dxo-filter-row [visible]="true"></dxo-filter-row>
-
+      <dxo-scrolling mode="virtual">
+        <!-- or "virtual" | "infinite" -->
+      </dxo-scrolling>
       <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
       <dxo-scrolling mode="virtual"></dxo-scrolling>
-      <dxo-export
-        [enabled]="true"
-      >
-      </dxo-export>
+      <dxo-export [enabled]="true"> </dxo-export>
       <dxi-column
         caption="Profile"
         [allowExporting]="false"

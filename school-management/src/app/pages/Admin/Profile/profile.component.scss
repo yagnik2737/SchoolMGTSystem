@@ -1,0 +1,47 @@
+::ng-deep .first-group,
+::ng-deep .second-group {
+  padding: 20px;
+}
+
+::ng-deep .second-group {
+  background-color: rgba(191, 191, 191, 0.15);
+}
+
+::ng-deep .form-avatar {
+  height: 128px;
+  width: 128px;
+  margin-right: 10px;
+  border: 1px solid #d2d3d5;
+  border-radius: 50%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+
+::ng-deep {
+  .dx-editor-outlined.dx-texteditor-with-floating-label,
+  .dx-editor-outlined.dx-texteditor-with-label {
+    border: 0;
+    outline: 0;
+    position: relative;
+    margin-top: 0px;
+  }
+}
+
+.mt-3 {
+  box-shadow: 3px 3px 12px 3px #302b2bba;
+  transition: 0.5s all;
+  transform: scale(1);
+}
+
+.mt-3:hover {
+  transform: scale(1.01);
+  transition: 0.5s all;
+}

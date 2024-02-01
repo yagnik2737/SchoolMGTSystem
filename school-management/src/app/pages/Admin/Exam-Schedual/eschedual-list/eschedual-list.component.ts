@@ -14,6 +14,7 @@ import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 import { ESchedualDetailComponent } from '../eschedual-detail/eschedual-detail.component';
 import { EShedualService } from '../services/eshedual.service';
 import { EshedualAttechComponent } from '../Action/eshedual-attech/eshedual-attech.component';
+import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
 
 @Component({
   selector: 'app-eschedual-list',
@@ -122,7 +123,22 @@ export class ESchedualListComponent extends ListBase implements OnInit {
     });
   }
 
-  onBtnDeleteClick(id: any) {}
+  onBtnDeleteClick(id: any) {
+    CustomDialogHelper.confirm(
+      '<span style="display: flex;justify-content: center;align-items: center; flex-direction: column;">Are you sure you want to Delete ? All Attechments Will Be Delete !! <b class="mt-2"> Data will not be recovered </b> <img class="mt-2" src="../../../../../assets/images/delete.gif" height="130px" alt=""> </span>'
+    )
+      .show()
+      .done((popupResult) => {
+        if (popupResult) {
+          this.ser.DeleteExamSchedual(id).subscribe((res: any) => {
+            if (res.success) {
+              CustomDialogHelper.notifySuccessMsg(res.message);
+              this.getAllSchedualData();
+            }
+          });
+        }
+      });
+  }
 
   onBtnRefreshClick = () => {
     this.getAllSchedualData();
