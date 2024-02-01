@@ -283,3 +283,6 @@ D:\FinalProject\ManageBackend\obj\Debug\net8.0\ref\ManageBackend.dll
 D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
 D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
 D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\System.IO.Packaging.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\System.IO.Packaging.dll

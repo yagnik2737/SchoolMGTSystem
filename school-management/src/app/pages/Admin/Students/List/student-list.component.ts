@@ -79,6 +79,12 @@ export class StudentListComponent extends ListBase implements OnInit {
     this.getStudent();
   };
 
+  onBtnAddStudentClicked =()=>{
+    super.ToggleLoadingPanel(true);
+    this.isDataProcessing = true;
+    this.showStudentDetail(null, null);
+  }
+
   onBtnRefreshClick = () => {
     this.getStudent();
   };
@@ -105,20 +111,20 @@ export class StudentListComponent extends ListBase implements OnInit {
       StudentDetailComponent
     );
      const detailInstance = this.editUserComponentRef.instance;
-    // if (entity == null) {
-    //   detailInstance.popupTitle = 'New Admin';
-    // } else {
-    //   detailInstance.popupTitle = 'Admin - ' + Username;
-    // }
+    if (entity == null) {
+      detailInstance.popupTitle = 'New Student';
+    } else {
+      detailInstance.popupTitle = 'Student - ' + Username;
+    }
 
-    // detailInstance.userID = entity == null ? 0 : entity;
-    // detailInstance.InitEditors();
+    detailInstance.StudentId = entity == null ? 0 : entity;
+    detailInstance.InitEditors();
 
     detailInstance.popupHiddenEvent.subscribe((response) => {
       this.isDataProcessing = false;
       super.ToggleLoadingPanel(false);
       if (detailInstance.isDataSaved) {
-        // this.InitEditor();
+        this.getStudent();
       }
       ComponentHelper.removeComponent(
         this.componentContainer,

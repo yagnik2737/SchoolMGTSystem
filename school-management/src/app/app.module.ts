@@ -76,6 +76,9 @@ import { NgxTypedJsModule } from 'ngx-typed-js';
 import { HomeComponent } from './shared/home/home.component';
 import { DashboardComponent } from './shared/dashboard/dashboard.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { TeacherDetailComponent } from './pages/Admin/Teacher/Detail/teacher-detail.component';
+import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
+import { ResultComponent } from './pages/Admin/result/result.component';
 
 @NgModule({
   declarations: [
@@ -98,6 +101,9 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
     ESchedualListComponent,
     ESchedualDetailComponent,
     EshedualAttechComponent,
+    TeacherDetailComponent,
+    TeacherListComponent,
+    ResultComponent,
     ProfileComponent,
     ChangePasswordComponent,
     HomeComponent,

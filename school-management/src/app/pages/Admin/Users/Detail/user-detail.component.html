@@ -67,7 +67,7 @@
           [colSpan]="2"
         >
           <dxi-item>
-            <dx-text-box label="First Name *" formControlName="firstName">
+            <dx-text-box label="First Name *" formControlName="firstName" (onChange)="onBlure($event)">
               <dx-validator>
                 <dxi-validation-rule
                   type="required"
