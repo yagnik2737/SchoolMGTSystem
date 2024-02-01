@@ -48,6 +48,10 @@
   }
 }
 
+.dx-datagrid .dx-header-filter:before{
+  content: "\f050";
+}
+
 /* half-popup btn */
 .dx-overlay-wrapper
   .dx-overlay-content.dx-popup-flex-height

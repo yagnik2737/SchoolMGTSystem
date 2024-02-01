@@ -8,14 +8,15 @@
       ></dxo-col-count-by-screen>
       <dxi-item>
         <div *dxTemplate>
-          <h2 class="page-info-title">Student</h2>
+          <h2 class="page-info-title">Teacher</h2>
         </div>
       </dxi-item>
       <dxi-item>
         <div class="pull-right">
           <dx-button
-            text="Add Student"
+            text="Add Teacher"
             type="default"
+            (onClick)="onBtnAddStudentClicked()"
             [elementAttr]="{ class: 'd-login-button mt-0 m-0 bg-primary' }"
           >
           </dx-button>
@@ -24,12 +25,12 @@
     </dx-form>
   </div>
   
-  <!-- <div class="content-block pb-0 dx-card responsive-paddings">
+  <div class="content-block pb-0 dx-card responsive-paddings">
     <div class="d-con-grid-flex-row">
       <dx-data-grid
-        #grdUsers
+        #gridTeacher
         class="d-grid-no-bacth-actions-filter"
-        [dataSource]="Students"
+        [dataSource]="Teacher"
         (onSelectionChanged)="onGrdUsersToolbarPreparing($event)"
         (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
         (onRowClick)="onGrdUsersRowClick($event)"
@@ -44,19 +45,19 @@
         <dxi-column
           caption="Picture"
           [allowExporting]="false"
-          dataField="img"
+          dataField="byteImg"
           [width]="80"
           [allowFiltering]="false"
           [allowSorting]="false"
           cellTemplate="cellTemplate"
         >
           <div *dxTemplate="let data of 'cellTemplate'">
-            <img class="rounded" [src]="data.value" />
+            <img class="grd-img" [src]="data.value" />
           </div>
         </dxi-column>
         <dxi-column
           dataField="firstName"
-          caption="Student Name"
+          caption="Teacher Name"
           [allowHeaderFiltering]="false"
           [allowFiltering]="true"
         >
@@ -74,24 +75,6 @@
           caption="Standard"
           alignment="center"
           [width]="80"
-          [allowHeaderFiltering]="false"
-          [allowFiltering]="true"
-        >
-        </dxi-column>
-        <dxi-column
-          dataField="div"
-          caption="Div"
-          [width]="80"
-          alignment="center"
-          [allowHeaderFiltering]="false"
-          [allowFiltering]="true"
-        >
-        </dxi-column>
-        <dxi-column
-          dataField="rollNo"
-          caption="Roll No"
-          [width]="80"
-          alignment="center"
           [allowHeaderFiltering]="false"
           [allowFiltering]="true"
         >
@@ -156,4 +139,4 @@
     </div>
   </div>
   <ng-template #componentContainer></ng-template>
-   -->
+  

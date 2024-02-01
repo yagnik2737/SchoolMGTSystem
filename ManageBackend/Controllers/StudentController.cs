@@ -26,7 +26,7 @@ namespace ManageBackend.Controllers
 
             if (StuObj != null)
             {
-                return Ok(StuObj);
+                return Ok(StuObj);  
             }
             else
             {

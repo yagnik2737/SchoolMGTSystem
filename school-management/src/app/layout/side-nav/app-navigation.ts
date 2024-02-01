@@ -27,7 +27,7 @@ export const navigation = [
   },
   {
     text: 'TEACHER',
-    path: '/new-teacher',
+    path: '/Teacher',
     icon: 'fas fa-chalkboard-teacher',
     levelType: 'Admin',
   },

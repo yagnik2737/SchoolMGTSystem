@@ -16,6 +16,7 @@
         <dx-button
           text="Add Student"
           type="default"
+          (onClick)="onBtnAddStudentClicked()"
           [elementAttr]="{ class: 'd-login-button mt-0 m-0 bg-primary' }"
         >
         </dx-button>
@@ -51,7 +52,7 @@
         cellTemplate="cellTemplate"
       >
         <div *dxTemplate="let data of 'cellTemplate'">
-          <img class="rounded" [src]="data.value" />
+          <img class="grd-img" [src]="data.value" />
         </div>
       </dxi-column>
       <dxi-column

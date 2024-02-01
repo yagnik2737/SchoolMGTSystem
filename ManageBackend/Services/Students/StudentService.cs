@@ -22,7 +22,7 @@ namespace ManageBackend.Services.Students
         {
             
             List<studentOutputDTO> OutPutDTO = new List<studentOutputDTO>();
-            OutPutDTO = await (from Stu in _context.Students.Where(a => (standID == 0 || a.StandardId == standID))
+            OutPutDTO = await (from Stu in _context.Students.Where(a => (standID == null || a.StandardId == standID))
                                join stnd in _context.Standards on Stu.StandardId equals stnd.Id
 
                                select new studentOutputDTO()

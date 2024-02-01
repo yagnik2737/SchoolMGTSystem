@@ -9,6 +9,7 @@ import { SubjectListComponent } from './pages/Admin/subject/subject-list/subject
 import { StudentListComponent } from './pages/Admin/Students/List/student-list.component';
 import { GallaryListComponent } from './shared/Gallary/gallary-list/gallary-list.component';
 import { ESchedualListComponent } from './pages/Admin/Exam-Schedual/eschedual-list/eschedual-list.component';
+import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -26,6 +27,11 @@ const routes: Routes = [
   {
     path: 'Student',
     component: StudentListComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'Teacher',
+    component: TeacherListComponent,
     canActivate: [AuthGuardService],
   },
   {
