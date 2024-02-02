@@ -11,6 +11,8 @@ export class StudentService extends ServiceBase {
   private readonly getAllStudentURL = this.defaultURL + 'Student/';
   private readonly getByIdURL = this.defaultURL + 'Student/getById/';
   private readonly InsertUpdateStudentURL = this.defaultURL + 'Student/InsertUpdate/';
+  private readonly DeleteStudentURL = this.defaultURL + "Student?studentId="
+
   constructor(private http: HttpClient) {
     super();
   }
@@ -28,6 +30,10 @@ export class StudentService extends ServiceBase {
 
   InsertUpdateStudent(object: any) {
     return this.http.post(this.InsertUpdateStudentURL, object);
+  }
+
+  deletestudent(id : any){
+    return this.http.delete(this.DeleteStudentURL + id);
   }
 
 }
