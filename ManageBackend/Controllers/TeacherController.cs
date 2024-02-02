@@ -19,10 +19,18 @@ namespace ManageBackend.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> getAllTeachers()
+        public async Task<IActionResult> getAllTeachers([FromQuery] int? StandId)
         {
-            var teachers = await _teacherSer.GetAllTeachers();
-            return Ok(teachers);
+            var teachers = await _teacherSer.GetAllTeachers(StandId);
+
+            if (teachers != null)
+            {
+                return Ok(teachers);
+            }
+            else
+            {
+                return BadRequest();
+            }
         }
 
         [HttpPost]
@@ -89,9 +97,9 @@ namespace ManageBackend.Controllers
         }
 
         [HttpDelete]
-        public async Task<IActionResult> DeleteUser([FromQuery]int userId)
+        public async Task<IActionResult> DeleteTeacher([FromQuery]int teacherId)
         {
-            if (await _teacherSer.Teacherdelete(userId))
+            if (await _teacherSer.Teacherdelete(teacherId))
             {
                 return Ok(new { success = true });
             }
