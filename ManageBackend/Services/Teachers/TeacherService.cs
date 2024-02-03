@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using ManageBackend.Enums;
 using ManageBackend.Models;
+using ManageBackend.Services.Students.DTO;
 using ManageBackend.Services.Teachers.DTO;
 using ManageBackend.Services.Users.DTO;
 using Microsoft.AspNetCore.Components.Forms;
@@ -158,10 +160,26 @@ namespace ManageBackend.Services.Teachers
 
 
       
-        public async Task<List<ManageBackend.Models.Teacher>> GetAllTeachers()
+        public async Task<List<teacherOutputDTO>> GetAllTeachers(int? standID)
         {
-            var teachers = await _context.Teachers.ToListAsync();
-            return teachers;
+
+            List<teacherOutputDTO> OutPutDTO = new List<teacherOutputDTO>();
+            OutPutDTO = await (from tea in _context.Students.Where(a => (standID == null || a.StandardId == standID))
+                               join stnd in _context.Standards on tea.StandardId equals stnd.Id
+
+                               select new teacherOutputDTO()
+                               {
+                                   Id = tea.Id,
+                                   FirstName = tea.FirstName + "    " + tea.LastName + "    " + tea.FatherName,
+                                   EmailAddress = tea.EmailAddress,
+                                   PhoneNo = tea.PhoneNo,
+                                   standardId = tea.StandardId,
+                                   IsActive = (bool)tea.IsActive ? tea.IsActive : false,
+                                   Img = tea.ByteImg != null ? tea.ByteImg : Defautimg.Teacher,
+
+                               }).OrderBy(a => a.standardId).ToListAsync();
+
+            return OutPutDTO;
         }
     }
 

@@ -38,7 +38,6 @@ export class TeacherListComponent extends ListBase implements OnInit{
       data.forEach(ele => {
         this.dtsStandList.push({ text: ele.name, value: ele.id })
       });
-      console.log(this.dtsStandList,"stander")
     });
     this.TogglegridLoadingPanel(false);
     this.initData();
@@ -88,8 +87,8 @@ export class TeacherListComponent extends ListBase implements OnInit{
   };
 
   getTeacher(callbackFn: any = null){
-
-    this.service.getAllTeacher().subscribe(res => {
+    let selectedStandID = this.selectedStand;
+    this.service.getAllTeacher(selectedStandID).subscribe(res => {
       this.Teacher = res;
       this.TogglegridLoadingPanel(false);
       this.ToggleLoadingPanel(false);
@@ -131,7 +130,6 @@ export class TeacherListComponent extends ListBase implements OnInit{
 
 
   onBtnEditClick(data: any) {
-    console.log(data);
     super.ToggleLoadingPanel(true);
     this.showStudentDetail(data.id, data.firstName);
   }
@@ -143,13 +141,13 @@ export class TeacherListComponent extends ListBase implements OnInit{
       .done((popupResult) => {
         if (popupResult) {
           this.TogglegridLoadingPanel(true);
-          // this.userser.deleteUser(id).subscribe((res: any) => {
-          //   if (res.success) {
-          //     this.TogglegridLoadingPanel(false);
-          //     CustomDialogHelper.notifySuccessMsg('User Deleted Successfully');
-          //     this.InitEditor();
-          //   }
-          // });
+          this.service.DeleteTeacher(id).subscribe((res: any) => {
+            if (res.success) {
+              this.TogglegridLoadingPanel(false);
+              CustomDialogHelper.notifySuccessMsg('Teacher Deleted Successfully');
+              this.getTeacher();
+            }
+          });
         }
       });
   }

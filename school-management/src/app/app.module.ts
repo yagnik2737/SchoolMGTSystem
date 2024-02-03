@@ -72,13 +72,13 @@ import { EShedualService } from './pages/Admin/Exam-Schedual/services/eshedual.s
 import { EshedualAttechComponent } from './pages/Admin/Exam-Schedual/Action/eshedual-attech/eshedual-attech.component';
 import { ChangePasswordComponent } from './shared/change-password/change-password.component';
 import { ProfileComponent } from './pages/Admin/Profile/profile.component';
-import { NgxTypedJsModule } from 'ngx-typed-js';
 import { HomeComponent } from './shared/home/home.component';
 import { DashboardComponent } from './shared/dashboard/dashboard.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { TeacherDetailComponent } from './pages/Admin/Teacher/Detail/teacher-detail.component';
 import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
 import { ResultComponent } from './pages/Admin/result/result.component';
+import { NgxTypedJsModule } from 'ngx-typed-js';
 import { StandardComponent } from './pages/Admin/standard/standard.component';
 
 @NgModule({
