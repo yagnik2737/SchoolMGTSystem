@@ -135,7 +135,6 @@ export class StudentListComponent extends ListBase implements OnInit {
 
 
   onBtnEditClick(data: any) {
-    console.log(data);
     super.ToggleLoadingPanel(true);
     this.showStudentDetail(data.id, data.firstName);
   }
@@ -147,13 +146,13 @@ export class StudentListComponent extends ListBase implements OnInit {
       .done((popupResult) => {
         if (popupResult) {
           this.TogglegridLoadingPanel(true);
-          // this.userser.deleteUser(id).subscribe((res: any) => {
-          //   if (res.success) {
-          //     this.TogglegridLoadingPanel(false);
-          //     CustomDialogHelper.notifySuccessMsg('User Deleted Successfully');
-          //     this.InitEditor();
-          //   }
-          // });
+          this.service.deletestudent(id).subscribe((res: any) => {
+            if (res.success) {
+              this.TogglegridLoadingPanel(false);
+              CustomDialogHelper.notifySuccessMsg('Student Deleted Successfully');
+              this.getStudent();
+            }
+          });
         }
       });
   }
