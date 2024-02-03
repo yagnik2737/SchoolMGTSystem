@@ -79,6 +79,7 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { TeacherDetailComponent } from './pages/Admin/Teacher/Detail/teacher-detail.component';
 import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
 import { ResultComponent } from './pages/Admin/result/result.component';
+import { StandardComponent } from './pages/Admin/standard/standard.component';
 
 @NgModule({
   declarations: [
@@ -108,6 +109,7 @@ import { ResultComponent } from './pages/Admin/result/result.component';
     ChangePasswordComponent,
     HomeComponent,
     DashboardComponent,
+    StandardComponent,
   ],
   imports: [
     DevExtremeModule,

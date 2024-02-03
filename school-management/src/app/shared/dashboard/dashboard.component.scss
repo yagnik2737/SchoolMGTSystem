@@ -98,8 +98,9 @@
 }
 
 .card-header .card-title,
-.card-header .card-category {
-  font-size: 20px !important;
+.card-category {
+  font-size: 17px !important;
+  font-weight: 500;
 }
 
 .card-stats .h2 {
@@ -112,13 +113,16 @@
   margin-bottom: 3px;
 }
 
-.card-chart .card-header .card-category {
+.card-chart .card-category {
   margin-bottom: 5px;
+  font-family: ui-serif;
+  color: darkblue !important;
 }
 
 .card-chart .card-body {
   padding-left: 5px;
   padding-right: 5px;
+  padding-bottom: 0px;
 }
 
 .card-chart .card-body .tab-space {
@@ -140,7 +144,7 @@
 }
 
 .card-chart .chart-area {
-  height: 230px;
+  height: 260px;
   width: 100%;
 }
 
@@ -202,4 +206,13 @@
 .d-image-gallery {
   border: 1px solid #ddd;
   border-radius: 4px;
+}
+
+::ng-deep {
+  .chart-legend .legend-labels {
+    background-color: #e8f4ff !important;
+  }
+  .chart-legend .legend-wrap {
+    width: calc(100% - -8px) !important;
+  }
 }

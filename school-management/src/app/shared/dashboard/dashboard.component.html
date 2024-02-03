@@ -88,17 +88,19 @@
   <div class="row mt-2">
     <div class="col-lg-6">
       <div class="card card-chart">
-        <div class="card-header">
-          <h2 class="card-category">Student Detail</h2>
-        </div>
         <div class="card-body">
+          <h2 class="card-category ms-2">
+            <i class="fas fa-university"></i>&nbsp;&nbsp;
+            <span>Student Detail</span>
+          </h2>
+
           <div class="chart-area">
             <ngx-charts-bar-horizontal
               [scheme]="colorSchema"
               legendTitle="Classes"
               [customColors]="customColors"
               [showDataLabel]="true"
-              [results]="single"
+              [results]="StudentChartDatasorce"
               [gradient]="false"
               [showGridLines]="false"
               [xAxis]="true"
@@ -117,27 +119,21 @@
               </ng-template>
             </ngx-charts-bar-horizontal>
           </div>
+          <span style="float: right">@2024-25</span>
         </div>
       </div>
     </div>
     <div class="col-lg-6">
       <div class="card card-chart" style="height: 310px">
-        <div class="card-header pb-0">
-          <h5 style="font-family: ui-serif; color: darkblue">
+        <div class="card-body">
+          <h2 class="card-category">
             <img src="assets/images/noticeBoard_icon.png" alt="" /> &nbsp;
-            School Updates & Alerts.<span
-              style="
-                float: right;
-                margin: 3px;
-                margin-top: 5px;
-                font-size: 13px;
-              "
-            ></span>
-          </h5>
+            School Updates & Alerts.
+          </h2>
           <hr />
-        </div>
-        <div class="scrow">
-          <!-- <div  *ngFor="let card of NoticeList;">
+
+          <div class="scrow">
+            <!-- <div  *ngFor="let card of NoticeList;">
             <div style="margin-left: 10px;">
               <h5><img src="assets/images/pin_icon.png" alt=""> &nbsp;
                  {{card.caption}} <span style="float: right;">Date: {{card.noticeDate | date: 'd/M/y' }}</span></h5>
@@ -145,6 +141,7 @@
               <hr>
             </div>
           </div> -->
+          </div>
         </div>
       </div>
     </div>
