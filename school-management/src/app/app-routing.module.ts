@@ -12,6 +12,8 @@ import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.co
 import { ProfileComponent } from './pages/Admin/Profile/profile.component';
 import { HomeComponent } from './shared/home/home.component';
 import { DashboardComponent } from './shared/dashboard/dashboard.component';
+import { StudentProfileComponent } from './pages/Admin/Students/student-profile/student-profile.component';
+import { TeacherProfileComponent } from './pages/Admin/Teacher/teacher-profile/teacher-profile.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -65,7 +67,16 @@ const routes: Routes = [
     path: 'Clerk-profile',
     component: ProfileComponent,
     canActivate: [AuthGuardService],
+  },{
+    path:'student-profile',
+    component:StudentProfileComponent,
+    canActivate:[AuthGuardService]
   },
+  {
+    path:'teacher-profile',
+    component:TeacherProfileComponent,
+    canActivate:[AuthGuardService]
+  }
 ];
 
 @NgModule({

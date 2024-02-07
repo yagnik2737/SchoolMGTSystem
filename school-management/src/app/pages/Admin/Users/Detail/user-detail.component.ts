@@ -29,7 +29,8 @@ export class UserDetailComponent extends DetailBase implements OnInit {
   public pdfViewerComponentRef: ComponentRef<PdfViewerComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;
-
+  now: Date = new Date();
+  min: Date = new Date(1980, 0, 1);
   public dtsRole: any = [
     {
       id: 1,

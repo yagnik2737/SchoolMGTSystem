@@ -103,7 +103,6 @@ export class TeacherDetailComponent extends DetailBase implements OnInit {
     return this.DocForm.controls['fileName'].value;
   }
   get imgUrl() {
-    console.log(this.rForm.controls['byteImg'].value)
     return this.rForm.controls['byteImg'].value;
   }
 

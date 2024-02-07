@@ -79,6 +79,8 @@ import { TeacherDetailComponent } from './pages/Admin/Teacher/Detail/teacher-det
 import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
 import { ResultComponent } from './pages/Admin/result/result.component';
 import { NgxTypedJsModule } from 'ngx-typed-js';
+import { StudentProfileComponent } from './pages/Admin/Students/student-profile/student-profile.component';
+import { TeacherProfileComponent } from './pages/Admin/Teacher/teacher-profile/teacher-profile.component';
 
 @NgModule({
   declarations: [
@@ -108,6 +110,8 @@ import { NgxTypedJsModule } from 'ngx-typed-js';
     ChangePasswordComponent,
     HomeComponent,
     DashboardComponent,
+    StudentProfileComponent,
+    TeacherProfileComponent,
   ],
   imports: [
     DevExtremeModule,

@@ -124,6 +124,7 @@
               <dx-date-box
                 type="date"
                 label="Joining Date *"
+                [max]="now"
                 formControlName="joiningDate"
                 displayFormat="dd/MM/yyyy"
                 ><dx-validator>
@@ -179,6 +180,7 @@
                 type="date"
                 displayFormat="dd/MM/yyyy"
                 label="Birth Date"
+                [min]="min" [max]="now"
                 formControlName="birthDate"
                 (onValueChanged)="SetAgebybirthdate($event)"
               >

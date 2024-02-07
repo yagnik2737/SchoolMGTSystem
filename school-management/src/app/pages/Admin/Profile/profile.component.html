@@ -1,282 +1,149 @@
-<div
-  style="
-    background-color: rgb(217 217 217 / 23%);
-    padding: 14px;
-    border-radius: 7px;
-  "
-  class="mt-3"
->
-  <form [formGroup]="rForm">
-    <dx-form
-      #frmUserDetails
-      labelMode="floatingMode"
-      [colCount]="3"
-      class="d-profile-setting"
-    >
-      <dxi-item itemType="group" cssClass="first-group ">
+<div class="page-title">
+    <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+        <dxo-col-count-by-screen [xs]="1" [sm]="1" [md]="1" [lg]="1"></dxo-col-count-by-screen>
         <dxi-item>
-          <div class="text-center m-0 mt-5">
-            <div class="d-flex justify-content-center">
-              <div class="card-body imgDiv">
-                <img
-                  [src]="imgUrl"
-                  style="
-                    height: 187px;
-                    width: 203px;
-                    border-radius: 20px;
-                    box-shadow: -3px 5px 18px -3px;
-                    padding: 4px;
-                  "
-                />
-              </div>
+            <div *dxTemplate>
+                <h2 class="page-info-title">Student Profile</h2>
             </div>
-          </div>
         </dxi-item>
-      </dxi-item>
-
-      <dxi-item
-        itemType="group"
-        caption="Profile Details"
-        [colCount]="3"
-        [colSpan]="2"
-      >
-        <dxi-item>
-          <dx-text-box
-            label="First Name *"
-            [readOnly]="true"
-            formControlName="firstName"
-          >
-            <dx-validator>
-              <dxi-validation-rule
-                type="required"
-                message="First Name is required."
-              >
-              </dxi-validation-rule>
-            </dx-validator>
-          </dx-text-box>
-        </dxi-item>
-        <dxi-item>
-          <dx-text-box
-            label="Last Name *"
-            [readOnly]="true"
-            formControlName="lastName"
-          >
-            <dx-validator>
-              <dxi-validation-rule
-                type="required"
-                message="Last Name is required."
-              >
-              </dxi-validation-rule
-            ></dx-validator>
-          </dx-text-box>
-        </dxi-item>
-
-        <dxi-item>
-          <dx-text-box
-            label="Middle Name "
-            formControlName="middleName"
-            [readOnly]="true"
-          ></dx-text-box>
-        </dxi-item>
-
-        <dxi-item>
-          <dx-select-box
-            formControlName="roleId"
-            [readOnly]="true"
-            valueExpr="id"
-            displayExpr="name"
-            label="Role *"
-            [items]="dtsRole"
-            ><dx-validator>
-              <dxi-validation-rule type="required" message="Role is required.">
-              </dxi-validation-rule></dx-validator
-          ></dx-select-box>
-        </dxi-item>
-
-        <dxi-item>
-          <dx-text-box
-            label="Employee Code "
-            [readOnly]="true"
-            formControlName="empCode"
-          ></dx-text-box>
-        </dxi-item>
-
-        <dxi-item>
-          <dx-text-box
-            mask="+91 (000) 000-0000"
-            label="Phone Number*"
-            formControlName="phoneNo"
-            [readOnly]="true"
-            ><dx-validator>
-              <dxi-validation-rule
-                type="required"
-                message="Phone Number is required."
-              >
-              </dxi-validation-rule
-            ></dx-validator>
-          </dx-text-box>
-        </dxi-item>
-        <dxi-item itemType="group" [colCount]="2">
-          <dxi-item>
-            <dx-date-box
-              type="date"
-              displayFormat="dd/MM/yyyy"
-              label="Birth Date"
-              formControlName="birthDate"
-              [readOnly]="true"
-              (onValueChanged)="SetAgebybirthdate($event)"
-            >
-              <dx-validator>
-                <dxi-validation-rule
-                  type="required"
-                  message="birth Date is required."
-                >
-                </dxi-validation-rule
-              ></dx-validator>
-            </dx-date-box>
-          </dxi-item>
-          <dxi-item>
-            <dx-text-box
-              [readOnly]="true"
-              label="Age"
-              formControlName="age"
-              [readOnly]="true"
-            ></dx-text-box>
-          </dxi-item>
-        </dxi-item>
-
-        <dxi-item itemType="group" [colCount]="2">
-          <dxi-item>
-            <dx-select-box
-              label="Blood Group"
-              formControlName="bloodGroupId"
-              [readOnly]="true"
-              valueExpr="id"
-              displayExpr="name"
-              [searchEnabled]="true"
-              [items]="dtsStudBloodGp"
-            >
-            </dx-select-box>
-          </dxi-item>
-          <dxi-item>
-            <dx-select-box
-              label="Gender *"
-              formControlName="genderId"
-              [readOnly]="true"
-              valueExpr="id"
-              displayExpr="name"
-              [items]="dtsGender"
-              ><dx-validator>
-                <dxi-validation-rule
-                  type="required"
-                  message="Gender is required."
-                >
-                </dxi-validation-rule
-              ></dx-validator>
-            </dx-select-box>
-          </dxi-item>
-        </dxi-item>
-
-        <dxi-item>
-          <dx-select-box
-            label="State *"
-            formControlName="stateId"
-            [readOnly]="true"
-            searchMode="contains"
-            searchExpr="stateName"
-            [searchEnabled]="true"
-            [showDataBeforeSearch]="true"
-            [items]="dtsStates"
-            displayExpr="stateName"
-            valueExpr="stateId"
-            placeholder="Select State"
-            width="100%"
-            ><dx-validator>
-              <dxi-validation-rule type="required" message="State is required.">
-              </dxi-validation-rule
-            ></dx-validator>
-          </dx-select-box>
-        </dxi-item>
-
-        <dxi-item itemType="group" [colSpan]="2">
-          <dxi-item>
-            <dx-text-area
-              height="85"
-              maxLength="85"
-              label="Address *"
-              formControlName="address"
-              [readOnly]="true"
-              [autoResizeEnabled]="false"
-              ><dx-validator>
-                <dxi-validation-rule
-                  type="required"
-                  message="Address is required."
-                >
-                </dxi-validation-rule
-              ></dx-validator>
-            </dx-text-area>
-          </dxi-item>
-        </dxi-item>
-        <dxi-item itemType="group" [ariaRowSpan]="2">
-          <dxi-item>
-            <dx-select-box
-              label="City *"
-              formControlName="cityId"
-              [readOnly]="true"
-              searchMode="contains"
-              searchExpr="cityName"
-              [minSearchLength]="0"
-              [searchEnabled]="true"
-              [showDataBeforeSearch]="true"
-              [items]="dtsCitys"
-              [searchEnabled]="true"
-              displayExpr="cityName"
-              valueExpr="cityId"
-              placeholder="Select City"
-              width="100%"
-              ><dx-validator>
-                <dxi-validation-rule
-                  type="required"
-                  message="City is required."
-                >
-                </dxi-validation-rule
-              ></dx-validator>
-            </dx-select-box>
-          </dxi-item>
-          <dxi-item>
-            <dx-text-box
-              label="Pin code"
-              type="number"
-              [maxLength]="6"
-              formControlName="pinCode"
-              [readOnly]="true"
-              ><dx-validator>
-                <dxi-validation-rule
-                  type="required"
-                  message="Pin code is required."
-                >
-                </dxi-validation-rule
-              ></dx-validator>
-            </dx-text-box>
-          </dxi-item>
-        </dxi-item>
-      </dxi-item>
-
-      <dxi-item itemType="group"></dxi-item>
-
-      <dxi-item itemType="group" caption="Documents Detail">
-        <dxi-item>
-          <dx-button
-            [disabled]="fileName == ''"
-            text="View Document"
-            icon="eyeopen"
-            (click)="onViewLTDocumentClick()"
-            isVisible="true"
-            type="success"
-          >
-          </dx-button>
-        </dxi-item>
-      </dxi-item>
     </dx-form>
-  </form>
+</div>
+<div class="d-con-form">
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card mb-3">
+                <div class="card-body text-center">
+                    <img [src]="imgUrl" class="img-fluid"
+                    style="width: 200px; height: 220px; border-radius: 20px;box-shadow: -3px 5px 18px -3px;"/>
+                  <h4 class="my-3">{{rForm.value.firstName}} {{rForm.value.lastName}}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div style="margin-bottom: 20px; margin-left: 5px;">
+                        <i class="fas fa-user"></i> &nbsp; Personal Details
+                    </div>
+                    <hr>
+
+                    <form [formGroup]="rForm">
+                        <dx-form #frmUserDetails labelMode="floatingMode" [colCount]="3" class="d-profile-setting">
+                            <dxi-item itemType="group" [colCount]="3" [colSpan]="2">
+                                <dxi-item>
+                                    <dx-text-box label="First Name *" [readOnly]="true" formControlName="firstName">
+                                    </dx-text-box>
+                                </dxi-item>
+                                <dxi-item>
+                                    <dx-text-box label="Last Name *" [readOnly]="true" formControlName="lastName">
+                                    </dx-text-box>
+                                </dxi-item>
+    
+                                <dxi-item>
+                                    <dx-text-box label="Middle Name " formControlName="middleName"
+                                        [readOnly]="true"></dx-text-box>
+                                </dxi-item>
+                            </dxi-item>
+                            <dxi-item>
+                              <dx-select-box
+                                formControlName="roleId"
+                                [readOnly]="true"
+                                valueExpr="id"
+                                displayExpr="name"
+                                label="Role *"
+                                [items]="dtsRole"
+                                ></dx-select-box>
+                            </dxi-item>
+                            <dxi-item>
+                              <dx-text-box
+                                label="Employee Code "
+                                [readOnly]="true"
+                                formControlName="empCode"
+                              ></dx-text-box>
+                            </dxi-item>
+                            <dxi-item>
+                              <dx-text-box
+                                mask="+91 (000) 000-0000"
+                                label="Phone Number*"
+                                formControlName="phoneNo"
+                                [readOnly]="true"
+                                >
+                              </dx-text-box>
+                            </dxi-item>
+                            <dxi-item>
+                              <dx-date-box
+                                type="date"
+                                displayFormat="dd/MM/yyyy"
+                                label="Birth Date"
+                                formControlName="birthDate"
+                                [min]="min" [max]="now"
+                                [readOnly]="true"
+                                (onValueChanged)="SetAgebybirthdate($event)"
+                              >
+                              </dx-date-box>
+                            </dxi-item>
+                            <dxi-item itemType="group" [colCount]="2">
+                                <dxi-item>
+                                    <dx-text-box label="Age " formControlName="age" [readOnly]="true"></dx-text-box>
+                                </dxi-item>
+                                <dxi-item style="justify-content:center;">
+                                    <dx-check-box text="Is Active"  [readOnly]="true" formControlName="isActive">
+                                    </dx-check-box>
+                                </dxi-item>
+                            </dxi-item>
+                            <dxi-item>
+                                <dx-text-box label="Email Address" formControlName="emailAddress"
+                                    [readOnly]="true"></dx-text-box>
+                            </dxi-item>
+                            <dxi-item>
+                                <dx-select-box label="Blood Group" formControlName="bloodGroupId" valueExpr="id"
+                                    displayExpr="name" [searchEnabled]="true" [items]="dtsStudBloodGp"  [readOnly]="true">
+                                </dx-select-box>
+                            </dxi-item>
+                            <dxi-item>
+                                <dx-select-box label="Gender *" formControlName="genderId" valueExpr="id" displayExpr="name"
+                                    [items]="dtsGender"  [readOnly]="true">
+                                </dx-select-box>
+                            </dxi-item>
+                        </dx-form>
+                    </form>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div style="margin-bottom: 20px; margin-left: 5px;">
+                        <i class="fa fa-phone-alt"></i> &nbsp; Contact Details
+                    </div>
+                    <hr>
+                    <form [formGroup]="rForm">
+                        <dx-form #frmUserDetails labelMode="floatingMode" [colCount]="2" class="d-profile-setting">
+                            <dxi-item [colSpan]="2">
+                                <dx-text-area height="85"  [readOnly]="true" maxLength="85" label="Address *" formControlName="address"
+                                    [autoResizeEnabled]="false">
+                                </dx-text-area>
+                            </dxi-item>
+                            <dxi-item>
+                                <dx-select-box label="State *"  [readOnly]="true" formControlName="stateId" searchMode="contains"
+                                    searchExpr="stateName" [searchEnabled]="true" [showDataBeforeSearch]="true"
+                                    [items]="dtsStates" [searchEnabled]="true" displayExpr="stateName" valueExpr="stateId"
+                                    placeholder="Select State" width="100%">
+                                </dx-select-box>
+                            </dxi-item>
+                            <dxi-item>
+                                <dx-select-box label="City *"  [readOnly]="true" formControlName="cityId" searchMode="contains"
+                                    searchExpr="cityName" [minSearchLength]="0" [searchEnabled]="true"
+                                    [showDataBeforeSearch]="true" [items]="dtsCitys" [searchEnabled]="true"
+                                    displayExpr="cityName" valueExpr="cityId" placeholder="Select City" width="100%">
+    
+                                </dx-select-box>
+                            </dxi-item>
+                            <dxi-item>
+                                <dx-text-box label="Pin Code"  [readOnly]="true" formControlName="pinCode" [readOnly]="true"></dx-text-box>
+                            </dxi-item>
+                        </dx-form>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
