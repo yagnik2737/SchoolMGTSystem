@@ -119,7 +119,11 @@
           </dxi-item>
 
           <dxi-item>
-            <dx-text-box label="Roll No" formControlName="rollNo"></dx-text-box>
+            <dx-text-box
+              [readOnly]="true"
+              label="Roll No"
+              formControlName="rollNo"
+            ></dx-text-box>
           </dxi-item>
           <dxi-item itemType="group" [colCount]="2">
             <dxi-item>

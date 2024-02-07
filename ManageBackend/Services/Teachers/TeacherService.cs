@@ -141,8 +141,6 @@ namespace ManageBackend.Services.Teachers
                     {
                         throw new Exception("Attechment Not Found");
                     }
-
-
                 }
                 else
                 {
@@ -160,26 +158,14 @@ namespace ManageBackend.Services.Teachers
 
 
       
-        public async Task<List<teacherOutputDTO>> GetAllTeachers(int? standID)
+        public async Task<List<ManageBackend.Models.Teacher>> GetAllTeachers(int? standID)
         {
 
-            List<teacherOutputDTO> OutPutDTO = new List<teacherOutputDTO>();
-            OutPutDTO = await (from tea in _context.Students.Where(a => (standID == null || a.StandardId == standID))
-                               join stnd in _context.Standards on tea.StandardId equals stnd.Id
 
-                               select new teacherOutputDTO()
-                               {
-                                   Id = tea.Id,
-                                   FirstName = tea.FirstName + "    " + tea.LastName + "    " + tea.FatherName,
-                                   EmailAddress = tea.EmailAddress,
-                                   PhoneNo = tea.PhoneNo,
-                                   standardId = tea.StandardId,
-                                   IsActive = (bool)tea.IsActive ? tea.IsActive : false,
-                                   Img = tea.ByteImg != null ? tea.ByteImg : Defautimg.Teacher,
+            var teachers = await _context.Teachers.ToListAsync();
 
-                               }).OrderBy(a => a.standardId).ToListAsync();
 
-            return OutPutDTO;
+            return teachers;
         }
     }
 

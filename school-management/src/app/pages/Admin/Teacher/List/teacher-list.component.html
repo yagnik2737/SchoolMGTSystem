@@ -1,142 +1,143 @@
 <div class="page-title">
-    <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
-      <dxo-col-count-by-screen
-        [xs]="2"
-        [sm]="2"
-        [md]="2"
-        [lg]="2"
-      ></dxo-col-count-by-screen>
-      <dxi-item>
-        <div *dxTemplate>
-          <h2 class="page-info-title">Teacher</h2>
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Teacher</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div class="pull-right">
+        <dx-button
+          text="Add Teacher"
+          type="default"
+          (onClick)="onBtnAddStudentClicked()"
+          [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+        >
+        </dx-button>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+<div class="content-block pb-0 dx-card responsive-paddings">
+  <system-spinner [grdspin]="true"></system-spinner>
+
+  <div class="d-con-grid-flex-row">
+    <dx-data-grid
+      #gridTeacher
+      class="d-grid-no-bacth-actions-filter"
+      [dataSource]="Teacher"
+      (onSelectionChanged)="onGrdUsersToolbarPreparing($event)"
+      (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
+      (onRowClick)="onGrdUsersRowClick($event)"
+    >
+      <dxo-export
+        [enabled]="true"
+        [fileName]="'Ticket'"
+        [allowExportSelectedData]="false"
+      >
+        <dxo-texts exportAll="Export to Excel"></dxo-texts>
+      </dxo-export>
+      <dxi-column
+        caption="Picture"
+        [allowExporting]="false"
+        dataField="byteImg"
+        [width]="80"
+        [allowFiltering]="false"
+        [allowSorting]="false"
+        cellTemplate="cellTemplate"
+      >
+        <div *dxTemplate="let data of 'cellTemplate'">
+          <img class="grd-img" [src]="data.value" />
         </div>
-      </dxi-item>
-      <dxi-item>
-        <div class="pull-right">
+      </dxi-column>
+      <dxi-column
+        dataField="firstName"
+        caption="Teacher Name"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="emailAddress"
+        caption="Email"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+
+      <dxi-column
+        dataField="standardId"
+        caption="Standard"
+        alignment="center"
+        [width]="80"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="phoneNo"
+        caption="Phone"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="isActive"
+        caption="Active"
+        [showInColumnChooser]="true"
+        [allowHeaderFiltering]="true"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column [hidingPriority]="0"></dxi-column>
+      <dxi-column
+        dataField="id"
+        [width]="85"
+        alignment="center"
+        caption="Action"
+        [allowEditing]="false"
+        [fixed]="true"
+        fixedPosition="right"
+        [allowExporting]="false"
+        [allowFiltering]="false"
+        [allowFixing]="false"
+        [allowGrouping]="false"
+        [allowHeaderFiltering]="false"
+        [allowHiding]="false"
+        [allowReordering]="false"
+        [allowResizing]="false"
+        [allowSearch]="false"
+        [allowSorting]="false"
+        cellTemplate="buttonTemplate"
+      ></dxi-column>
+      <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+        <div class="d-con-cell-action">
           <dx-button
-            text="Add Teacher"
-            type="default"
-            (onClick)="onBtnAddStudentClicked()"
-            [elementAttr]="{ class: 'd-login-button mt-0 m-0 bg-primary' }"
+            icon="edit"
+            type="success"
+            class="grd-btn"
+            id="btnMainAction-{{ buttonInfo.data.id }}"
+            (click)="onBtnEditClick(buttonInfo.data)"
+          >
+          </dx-button>
+          <dx-button
+            icon="trash"
+            type="danger"
+            class="grd-btn ms-2"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="onBtnDeleteClick(buttonInfo.data.id)"
           >
           </dx-button>
         </div>
-      </dxi-item>
-    </dx-form>
+      </div>
+    </dx-data-grid>
   </div>
-  
-  <div class="content-block pb-0 dx-card responsive-paddings">
-    <div class="d-con-grid-flex-row">
-      <dx-data-grid
-        #gridTeacher
-        class="d-grid-no-bacth-actions-filter"
-        [dataSource]="Teacher"
-        (onSelectionChanged)="onGrdUsersToolbarPreparing($event)"
-        (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
-        (onRowClick)="onGrdUsersRowClick($event)"
-      >
-        <dxo-export
-          [enabled]="true"
-          [fileName]="'Ticket'"
-          [allowExportSelectedData]="false"
-        >
-          <dxo-texts exportAll="Export to Excel"></dxo-texts>
-        </dxo-export>
-        <dxi-column
-          caption="Picture"
-          [allowExporting]="false"
-          dataField="byteImg"
-          [width]="80"
-          [allowFiltering]="false"
-          [allowSorting]="false"
-          cellTemplate="cellTemplate"
-        >
-          <div *dxTemplate="let data of 'cellTemplate'">
-            <img class="grd-img" [src]="data.value" />
-          </div>
-        </dxi-column>
-        <dxi-column
-          dataField="firstName"
-          caption="Teacher Name"
-          [allowHeaderFiltering]="false"
-          [allowFiltering]="true"
-        >
-        </dxi-column>
-        <dxi-column
-          dataField="emailAddress"
-          caption="Email"
-          [allowHeaderFiltering]="false"
-          [allowFiltering]="true"
-        >
-        </dxi-column>
-  
-        <dxi-column
-          dataField="standardId"
-          caption="Standard"
-          alignment="center"
-          [width]="80"
-          [allowHeaderFiltering]="false"
-          [allowFiltering]="true"
-        >
-        </dxi-column>
-        <dxi-column
-          dataField="phoneNo"
-          caption="Phone"
-          [allowHeaderFiltering]="false"
-          [allowFiltering]="true"
-        >
-        </dxi-column>
-        <dxi-column
-          dataField="isActive"
-          caption="Active"
-          [showInColumnChooser]="true"
-          [allowHeaderFiltering]="true"
-          [allowFiltering]="true"
-        >
-        </dxi-column>
-        <dxi-column [hidingPriority]="0"></dxi-column>
-        <dxi-column
-          dataField="id"
-          [width]="85"
-          alignment="center"
-          caption="Action"
-          [allowEditing]="false"
-          [fixed]="true"
-          fixedPosition="right"
-          [allowExporting]="false"
-          [allowFiltering]="false"
-          [allowFixing]="false"
-          [allowGrouping]="false"
-          [allowHeaderFiltering]="false"
-          [allowHiding]="false"
-          [allowReordering]="false"
-          [allowResizing]="false"
-          [allowSearch]="false"
-          [allowSorting]="false"
-          cellTemplate="buttonTemplate"
-        ></dxi-column>
-        <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
-          <div class="d-con-cell-action">
-            <dx-button
-              icon="edit"
-              type="success"
-              class="grd-btn"
-              id="btnMainAction-{{ buttonInfo.data.id }}"
-              (click)="onBtnEditClick(buttonInfo.data)"
-            >
-            </dx-button>
-            <dx-button
-              icon="trash"
-              type="danger"
-              class="grd-btn ms-2"
-              id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
-              (click)="onBtnDeleteClick(buttonInfo.data.id)"
-            >
-            </dx-button>
-          </div>
-        </div>
-      </dx-data-grid>
-    </div>
-  </div>
-  <ng-template #componentContainer></ng-template>
-  
+</div>
+<ng-template #componentContainer></ng-template>

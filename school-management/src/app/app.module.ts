@@ -80,6 +80,8 @@ import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.co
 import { ResultComponent } from './pages/Admin/result/result.component';
 import { NgxTypedJsModule } from 'ngx-typed-js';
 import { StandardComponent } from './pages/Admin/standard/standard.component';
+import { NoticeBoardComponent } from './pages/Admin/notice-board/notice-board.component';
+import { HolidayComponent } from './pages/Admin/holiday/holiday.component';
 
 @NgModule({
   declarations: [
@@ -110,6 +112,8 @@ import { StandardComponent } from './pages/Admin/standard/standard.component';
     HomeComponent,
     DashboardComponent,
     StandardComponent,
+    NoticeBoardComponent,
+    HolidayComponent,
   ],
   imports: [
     DevExtremeModule,

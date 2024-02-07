@@ -1,24 +1,6 @@
 export const navigation = [
   // --------------------------------Admin -------------------------------
-  // {
-  //   text: 'DASHBOARD',
-  //   icon: 'bx bxs-dashboard f-25',
-  //   levelType: 'Admin',
-  //   items: [
-  //     {
-  //       text: 'Admin',
-  //       path: '/dashboard',
-  //     },
-  //     {
-  //       text: 'Student',
-  //       path: '/student-dashboard',
-  //     },
-  //     {
-  //       text: 'Teacher',
-  //       path: '/teacher-dashboard',
-  //     },
-  //   ],
-  // },
+
   {
     text: 'DASHBOARD',
     icon: 'bx bxs-dashboard f-25',
@@ -80,18 +62,18 @@ export const navigation = [
   //   icon: 'fas fa-calendar-alt',
   //   levelType: 'Admin',
   // },
-  // {
-  //   text: 'NOTICE BOARD',
-  //   path: '/notice-board',
-  //   icon: 'fas fa-clipboard',
-  //   levelType: 'Admin',
-  // },
-  // {
-  //   text: 'HOLIDAY',
-  //   path: '/holiday',
-  //   icon: 'fas fa-umbrella-beach',
-  //   levelType: 'Admin',
-  // },
+  {
+    text: 'NOTICE BOARD',
+    path: '/notice-board',
+    icon: 'fas fa-clipboard',
+    levelType: 'Admin',
+  },
+  {
+    text: 'HOLIDAY',
+    path: '/holiday',
+    icon: 'fas fa-umbrella-beach',
+    levelType: 'Admin',
+  },
 
   // {
   //   text: 'PAY FEES',

@@ -1,4 +1,11 @@
-import { Component, ComponentFactoryResolver, ComponentRef, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import {
+  Component,
+  ComponentFactoryResolver,
+  ComponentRef,
+  OnInit,
+  ViewChild,
+  ViewContainerRef,
+} from '@angular/core';
 import { ListBase } from 'src/app/global/base-class/List-base';
 import { TeacherService } from '../teacherService';
 import { SubjectService } from '../../subject/service/subject.service';
@@ -6,48 +13,51 @@ import { GridListHelper } from 'src/app/global/helpers/GridListHelper';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
 import { ComponentHelper } from 'src/app/global/helpers/component.helper';
-import { ButtonOptions, DropDownListOptions } from 'src/app/global/helpers/utility-classes';
+import {
+  ButtonOptions,
+  DropDownListOptions,
+} from 'src/app/global/helpers/utility-classes';
 import { TeacherDetailComponent } from '../Detail/teacher-detail.component';
 
 @Component({
   selector: 'app-teacher-list',
   templateUrl: './teacher-list.component.html',
-  styleUrls: ['./teacher-list.component.scss']
+  styleUrls: ['./teacher-list.component.scss'],
 })
-export class TeacherListComponent extends ListBase implements OnInit{
-  public dtsStandList:any[]=[];
-  public Teacher:any;
-  public selectedStand:any = null;
+export class TeacherListComponent extends ListBase implements OnInit {
+  public dtsStandList: any[] = [];
+  public Teacher: any;
+  public selectedStand: any = null;
 
   public editUserComponentRef: ComponentRef<TeacherDetailComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;
-  constructor(private service:TeacherService,
-    private Standard:SubjectService,
+  constructor(
+    private service: TeacherService,
+    private Standard: SubjectService,
     public gridListHelper: GridListHelper,
     public spin: NgxSpinnerService,
-    private componentFactoryResolver: ComponentFactoryResolver) {
+    private componentFactoryResolver: ComponentFactoryResolver
+  ) {
     super(spin);
   }
   ngOnInit(): void {
     this.initPageData();
   }
+
   private initPageData = () => {
-    this.dtsStandList.push({ text: "All", value: null })
-    this.Standard.getStandard().subscribe((data:any) => {
-      data.forEach(ele => {
-        this.dtsStandList.push({ text: ele.name, value: ele.id })
+    this.TogglegridLoadingPanel(true);
+    this.dtsStandList.push({ text: 'All', value: null });
+    this.Standard.getStandard().subscribe((data: any) => {
+      data.forEach((ele) => {
+        this.dtsStandList.push({ text: ele.name, value: ele.id });
       });
     });
-    this.TogglegridLoadingPanel(false);
     this.initData();
-  }
-  private initData() {
-    this.ToggleLoadingPanel(true);
+  };
 
-    this.getTeacher(() => {
-      this.ToggleLoadingPanel(false);
-    });
+  private initData() {
+    this.getTeacher();
   }
 
   public onGrdUsersToolbarPreparing(e: any) {
@@ -56,16 +66,7 @@ export class TeacherListComponent extends ListBase implements OnInit{
       e,
       new ButtonOptions('', true, this.onBtnRefreshClick),
       null,
-      new DropDownListOptions(
-        180,
-        this.dtsStandList,
-        'value',
-        'text',
-        this.selectedStand,
-        this.onDropValueChange,
-        this.ondropInit,
-        true
-      )
+      null
     );
   }
 
@@ -76,24 +77,25 @@ export class TeacherListComponent extends ListBase implements OnInit{
     this.getTeacher();
   };
 
-  onBtnAddStudentClicked =()=>{
+  onBtnAddStudentClicked = () => {
     super.ToggleLoadingPanel(true);
     this.isDataProcessing = true;
     this.showStudentDetail(null, null);
-  }
+  };
 
   onBtnRefreshClick = () => {
     this.getTeacher();
   };
 
-  getTeacher(callbackFn: any = null){
+  getTeacher() {
+    this.TogglegridLoadingPanel(true);
     let selectedStandID = this.selectedStand;
-    this.service.getAllTeacher(selectedStandID).subscribe(res => {
+    this.service.getAllTeacher(selectedStandID).subscribe((res) => {
       this.Teacher = res;
+
       this.TogglegridLoadingPanel(false);
-      this.ToggleLoadingPanel(false);
-    })
-  } 
+    });
+  }
 
   public onGrdUsersRowClick(e) {
     this.gridListHelper.onDoubleClick(e);
@@ -105,11 +107,11 @@ export class TeacherListComponent extends ListBase implements OnInit{
       this.componentContainer,
       TeacherDetailComponent
     );
-     const detailInstance = this.editUserComponentRef.instance;
+    const detailInstance = this.editUserComponentRef.instance;
     if (entity == null) {
-      detailInstance.popupTitle = 'New Student';
+      detailInstance.popupTitle = 'New Teacher';
     } else {
-      detailInstance.popupTitle = 'Student - ' + Username;
+      detailInstance.popupTitle = 'Teacher - ' + Username;
     }
 
     detailInstance.TeacherId = entity == null ? 0 : entity;
@@ -125,15 +127,13 @@ export class TeacherListComponent extends ListBase implements OnInit{
         this.componentContainer,
         this.editUserComponentRef
       );
-   });
+    });
   }
-
 
   onBtnEditClick(data: any) {
     super.ToggleLoadingPanel(true);
     this.showStudentDetail(data.id, data.firstName);
   }
-
 
   onBtnDeleteClick(id: any) {
     CustomDialogHelper.confirm('Are you sure you want to delete ?')
@@ -144,7 +144,9 @@ export class TeacherListComponent extends ListBase implements OnInit{
           this.service.DeleteTeacher(id).subscribe((res: any) => {
             if (res.success) {
               this.TogglegridLoadingPanel(false);
-              CustomDialogHelper.notifySuccessMsg('Teacher Deleted Successfully');
+              CustomDialogHelper.notifySuccessMsg(
+                'Teacher Deleted Successfully'
+              );
               this.getTeacher();
             }
           });
