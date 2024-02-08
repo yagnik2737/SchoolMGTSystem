@@ -25,6 +25,10 @@ public partial class Sem6DbContext : DbContext
 
     public virtual DbSet<Gallary> Gallaries { get; set; }
 
+    public virtual DbSet<Holiday> Holidays { get; set; }
+
+    public virtual DbSet<NoticeBoard> NoticeBoards { get; set; }
+
     public virtual DbSet<Role> Roles { get; set; }
 
     public virtual DbSet<Standard> Standards { get; set; }
@@ -47,7 +51,7 @@ public partial class Sem6DbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("server=DESKTOP-52VK86S;database=SEM-6-DB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=True;");
+        => optionsBuilder.UseSqlServer("server=DESKTOP-6O86VQ0\\MSSQLSERVER01;database=SEM-6-DB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -110,6 +114,23 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
             entity.Property(e => e.Date).HasColumnType("smalldatetime");
             entity.Property(e => e.Title).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<Holiday>(entity =>
+        {
+            entity.ToTable("Holiday");
+
+            entity.Property(e => e.HolidayName)
+                .HasMaxLength(100)
+                .HasColumnName("holidayName");
+        });
+
+        modelBuilder.Entity<NoticeBoard>(entity =>
+        {
+            entity.ToTable("NoticeBoard");
+
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.EndDate).HasColumnType("smalldatetime");
         });
 
         modelBuilder.Entity<Role>(entity =>

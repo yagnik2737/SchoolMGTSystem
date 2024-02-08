@@ -1,5 +1,17 @@
-import { Component, ComponentFactoryResolver, ComponentRef, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  Component,
+  ComponentFactoryResolver,
+  ComponentRef,
+  OnInit,
+  ViewChild,
+  ViewContainerRef,
+} from '@angular/core';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { ComponentHelper } from 'src/app/global/helpers/component.helper';
@@ -17,21 +29,21 @@ import { StudentService } from '../../Students/studentService';
 @Component({
   selector: 'app-teacher-detail',
   templateUrl: './teacher-detail.component.html',
-  styleUrls: ['./teacher-detail.component.scss']
+  styleUrls: ['./teacher-detail.component.scss'],
 })
 export class TeacherDetailComponent extends DetailBase implements OnInit {
   public pdfViewerComponentRef: ComponentRef<PdfViewerComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;
   public popupToolbarItems: any[];
-  public rForm:FormGroup;
-  public DocForm:FormGroup;
+  public rForm: FormGroup;
+  public DocForm: FormGroup;
   public dtsStates: any = [];
   public dtsCitys: any = [];
   public dtsSubject: any = [];
-  
+
   standards: any = [];
-  TeacherId:number = 0;
+  TeacherId: number = 0;
   now: Date = new Date();
   min: Date = new Date(1980, 0, 1);
 
@@ -45,51 +57,48 @@ export class TeacherDetailComponent extends DetailBase implements OnInit {
     public userprofileser: UserProfileService,
     public service: TeacherService,
     public standerd: SubjectService,
-    public global: GlobalClass,
-
-
+    public global: GlobalClass
   ) {
     super(spinnerser);
   }
+  
   ngOnInit(): void {
     this.rForm = this.fb.group({
-      id:new FormControl(0),
-      firstName:new FormControl(null,Validators.required),
-      lastName:new FormControl(null,Validators.required),
-      middleName:new FormControl(null),
-      emailAddress:new FormControl(null,Validators.required),
-      phoneNo:new FormControl(null,Validators.required),
-      standardId:new FormControl(null,Validators.required),
-      stateId:new FormControl(null,Validators.required),
-      cityId:new FormControl(null,Validators.required),
-      bloodGroupId:new FormControl(null),
-      genderId:new FormControl(null,Validators.required),
-      age:new FormControl(null),
-      password:new FormControl(null),
-      birthDate:new FormControl(null,Validators.required),
-      isActive:new FormControl(true),
-      createdById:new FormControl(null),
-      address:new FormControl(null,Validators.required),
-      pinCode:new FormControl(null),
-      notes:new FormControl(null),
-      img:new FormControl(null),
-      byteImg:new FormControl(null),
-      joiningDate:new FormControl(null),
-      teacherId:new FormControl(null),
-      subId:new FormControl(null,Validators.required)
+      id: new FormControl(0),
+      firstName: new FormControl(null, Validators.required),
+      lastName: new FormControl(null, Validators.required),
+      middleName: new FormControl(null),
+      emailAddress: new FormControl(null, Validators.required),
+      phoneNo: new FormControl(null, Validators.required),
+      standardId: new FormControl(null, Validators.required),
+      stateId: new FormControl(null, Validators.required),
+      cityId: new FormControl(null, Validators.required),
+      bloodGroupId: new FormControl(null),
+      genderId: new FormControl(null, Validators.required),
+      age: new FormControl(null),
+      password: new FormControl(null),
+      birthDate: new FormControl(null, Validators.required),
+      isActive: new FormControl(true),
+      createdById: new FormControl(null),
+      address: new FormControl(null, Validators.required),
+      pinCode: new FormControl(null),
+      notes: new FormControl(null),
+      img: new FormControl(null),
+      byteImg: new FormControl(null),
+      joiningDate: new FormControl(null),
+      teacherId: new FormControl(null),
+      subId: new FormControl(null, Validators.required),
     });
 
-    this.DocForm = this.fb.group(
-      {
-        id: new FormControl(0),
-        studId: new FormControl(null),
-        fileName: new FormControl(null),
-        fileData: new FormControl(null),
-        createdDate: new FormControl(null)
-      }
-    ) 
+    this.DocForm = this.fb.group({
+      id: new FormControl(0),
+      studId: new FormControl(null),
+      fileName: new FormControl(''),
+      fileData: new FormControl(''),
+      createdDate: new FormControl(null),
+    });
     this.initPopupToolbarItems();
-    this.popupVisible =true;
+    this.popupVisible = true;
     this.ToggleLoadingPanel(false);
 
     this.rForm.controls['stateId'].valueChanges.subscribe((res) => {
@@ -106,14 +115,13 @@ export class TeacherDetailComponent extends DetailBase implements OnInit {
     return this.rForm.controls['byteImg'].value;
   }
 
-
   InitEditors() {
     this.popupVisible = true;
 
-    const datasource :any[]=[]; [];
-    datasource.push(this.standerd.getStandard())
-    datasource.push(this.AddressSer.GetAllState())
-    datasource.push(this.standerd.getAllSubject())
+    const datasource: any[] = [];
+    datasource.push(this.standerd.getStandard());
+    datasource.push(this.AddressSer.GetAllState());
+    datasource.push(this.standerd.getAllSubject());
 
     if (this.TeacherId > 0) {
       datasource.push(this.service.getTeacherById(this.TeacherId));
@@ -121,30 +129,32 @@ export class TeacherDetailComponent extends DetailBase implements OnInit {
 
     forkJoin(datasource).subscribe((res: any) => {
       if (res != null) {
-        console.log(res)
+        console.log(res);
         this.standards = res[0];
         this.dtsStates = res[1];
-        this.dtsSubject = res[2]
+        this.dtsSubject = res[2];
         if (this.TeacherId > 0) {
-          this.global.set_Value_From_Object_To_rForm(res[3].teacherObj, this.rForm);
-          this.global.set_Value_From_Object_To_rForm(res[3].attchmentObj, this.DocForm);
+          this.global.set_Value_From_Object_To_rForm(
+            res[3].teacherObj,
+            this.rForm
+          );
+          this.global.set_Value_From_Object_To_rForm(
+            res[3].attchmentObj,
+            this.DocForm
+          );
           let arrStandards = this.global.GetArrayFromCSV(
             this.rForm.value.standardId
           );
           this.rForm.controls['standardId'].setValue(arrStandards);
 
-          let arrsubject = this.global.GetArrayFromCSV(
-            this.rForm.value.subId
-          );
+          let arrsubject = this.global.GetArrayFromCSV(this.rForm.value.subId);
           this.rForm.controls['subId'].setValue(arrsubject);
         }
       }
     });
     this.ToggleLoadingPanel(false);
-
   }
 
-  
   public SetAgebybirthdate(event) {
     let timeDiff = Math.abs(Date.now() - new Date(event.value).getTime());
     let age = Math.floor(timeDiff / (1000 * 3600 * 24) / 365.25);
@@ -189,12 +199,12 @@ export class TeacherDetailComponent extends DetailBase implements OnInit {
   };
 
   onBtnSaveClick = () => {
-      this.onSave();
-      // this.onBtnCancelClick,
-      // this.onBtnCancelClick
+    this.onSave();
+    // this.onBtnCancelClick,
+    // this.onBtnCancelClick
   };
 
-onChange(event: any) {
+  onChange(event: any) {
     if (event.target.files.length > 0) {
       var reader = new FileReader();
       reader.readAsDataURL(event.target.files[0]);
@@ -206,47 +216,52 @@ onChange(event: any) {
   }
 
   onSave = () => {
-    if(super.isFormValid(this.rForm)){
+    if (super.isFormValid(this.rForm)) {
       this.ToggleLoadingPanel(true);
 
-      let obj= this.fb.group({
-        id:new FormControl(0),
-        firstName:new FormControl(null),
-        lastName:new FormControl(null),
-        middleName:new FormControl(null),
-        emailAddress:new FormControl(null),
-        phoneNo:new FormControl(null),
-        standardId:new FormControl(null),
-        stateId:new FormControl(null),
-        cityId:new FormControl(null),
-        bloodGroupId:new FormControl(null),
-        genderId:new FormControl(null),
-        age:new FormControl(null),
-        password:new FormControl(null),
-        birthDate:new FormControl(null),
-        isActive:new FormControl(true),
-        createdById:new FormControl(null),
-        address:new FormControl(null),
-        pinCode:new FormControl(null),
-        notes:new FormControl(null),
-        img:new FormControl(null),
-        byteImg:new FormControl(null),
-        joiningDate:new FormControl(null),
-        teacherId:new FormControl(null),
-        subId:new FormControl(null)
-      });      
+      let obj = this.fb.group({
+        id: new FormControl(0),
+        firstName: new FormControl(null),
+        lastName: new FormControl(null),
+        middleName: new FormControl(null),
+        emailAddress: new FormControl(null),
+        phoneNo: new FormControl(null),
+        standardId: new FormControl(null),
+        stateId: new FormControl(null),
+        cityId: new FormControl(null),
+        bloodGroupId: new FormControl(null),
+        genderId: new FormControl(null),
+        age: new FormControl(null),
+        password: new FormControl(null),
+        birthDate: new FormControl(null),
+        isActive: new FormControl(true),
+        createdById: new FormControl(null),
+        address: new FormControl(null),
+        pinCode: new FormControl(null),
+        notes: new FormControl(null),
+        img: new FormControl(null),
+        byteImg: new FormControl(null),
+        joiningDate: new FormControl(null),
+        teacherId: new FormControl(null),
+        subId: new FormControl(null),
+      });
       this.isDataProcessing = true;
-      this.global.set_Value_From_Object_To_rForm(this.rForm.value,obj)
-      obj.controls["standardId"].setValue(this.global.getCSVFromStringArray(obj.value.standardId));
-      
-      obj.controls["subId"].setValue(this.global.getCSVFromStringArray(obj.value.subId));
+      this.global.set_Value_From_Object_To_rForm(this.rForm.value, obj);
+      obj.controls['standardId'].setValue(
+        this.global.getCSVFromStringArray(obj.value.standardId)
+      );
+
+      obj.controls['subId'].setValue(
+        this.global.getCSVFromStringArray(obj.value.subId)
+      );
 
       let object = {
-        teacherObj : obj.value,
-        attchmentObj:this.DocForm.value
+        teacherObj: obj.value,
+        attchmentObj: this.DocForm.value,
       };
 
-      this.service.InsertUpdateTracher(object).subscribe((res:any) => {
+      this.service.InsertUpdateTracher(object).subscribe(
+        (res: any) => {
           if (res.success) {
             this.isDataProcessing = false;
             super.ToggleLoadingPanel(false);
@@ -254,11 +269,13 @@ onChange(event: any) {
             this.popupVisible = false;
             CustomDialogHelper.notifySuccessMsg(res.message);
           }
-        },error => {
+        },
+        (error) => {
           this.ToggleLoadingPanel(false);
           CustomDialogHelper.notifyErrorMsg(error);
-        })
-    }else {
+        }
+      );
+    } else {
       CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields');
       this.ToggleLoadingPanel(false);
     }

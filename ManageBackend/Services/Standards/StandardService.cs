@@ -1,4 +1,5 @@
 ﻿using ManageBackend.Models;
+using ManageBackend.Services.Standards.DTO;
 using ManageBackend.Utility;
 using Microsoft.EntityFrameworkCore;
 
@@ -35,6 +36,19 @@ namespace ManageBackend.Services.Standards
         {
             var Output = await _context.Students.Where(a => a.StandardId == standId && a.RollNo == RollNo).Select(a => a.FirstName + ' ' + a.LastName + ' ' + a.FatherName).ToListAsync();
             return Output;
+        }
+
+        public async Task<List<DashboardStandardDTO>> getStandardforCharts()
+        {
+            var standards = await _context.Standards.ToListAsync();
+            List<DashboardStandardDTO> stands = new List<DashboardStandardDTO>();
+            foreach (var item in standards)
+            {
+              var count = await _context.Students.Where(s => s.StandardId == item.Id).CountAsync();
+              var obj = new DashboardStandardDTO { name = "Std :" + item.Name, value = count };
+              stands.Add(obj);
+            }
+            return stands;
         }
 
     }

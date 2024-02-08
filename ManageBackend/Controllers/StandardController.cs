@@ -14,12 +14,18 @@ namespace ManageBackend.Controllers
             _standardSer = standardSer;
         }
 
-         [HttpGet]
-
-         public async Task<IActionResult> GetStandards()
-         {
+        [HttpGet]
+        public async Task<IActionResult> GetStandards()
+        {
             var standards = await _standardSer.GetStandards();
             return Ok(standards);
-         }
+        }
+
+        [HttpGet("GetStandardForCharts")]
+        public async Task<IActionResult> GetStandardForCharts()
+        {
+            var standards = await _standardSer.getStandardforCharts();
+            return Ok(standards);
+        }
     }
 }
