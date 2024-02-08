@@ -1,5 +1,17 @@
-import { Component, ComponentFactoryResolver, ComponentRef, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import {
+  Component,
+  ComponentFactoryResolver,
+  ComponentRef,
+  OnInit,
+  ViewChild,
+  ViewContainerRef,
+} from '@angular/core';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { ComponentHelper } from 'src/app/global/helpers/component.helper';
@@ -13,19 +25,18 @@ import { SubjectService } from '../../subject/service/subject.service';
 import { StudentService } from '../studentService';
 import { forkJoin } from 'rxjs';
 
-
 @Component({
   selector: 'app-student-detail',
   templateUrl: './student-detail.component.html',
-  styleUrls: ['./student-detail.component.scss']
+  styleUrls: ['./student-detail.component.scss'],
 })
 export class StudentDetailComponent extends DetailBase implements OnInit {
   public pdfViewerComponentRef: ComponentRef<PdfViewerComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;
   public popupToolbarItems: any[];
-  public rForm:FormGroup;
-  public DocForm:FormGroup;
+  public rForm: FormGroup;
+  public DocForm: FormGroup;
   public dtsStates: any = [];
   public StudentId: number = 0;
   public dtsCitys: any = [];
@@ -39,8 +50,8 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
     public AddressSer: AdreessService,
     public global: GlobalClass,
     public dialoghelper: CustomDialogHelper,
-    public standerd:SubjectService,
-    public service:StudentService,
+    public standerd: SubjectService,
+    public service: StudentService,
     public userprofileser: UserProfileService
   ) {
     super(spinnerser);
@@ -48,47 +59,45 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
 
   ngOnInit(): void {
     this.rForm = this.fb.group({
-        id: new FormControl(0),
-        firstName: new FormControl(null,Validators.required),
-        lastName: new FormControl(null,Validators.required),
-        middleName: new FormControl(null),
-        emailAddress: new FormControl(null,Validators.required),
-        phoneNo: new FormControl(null,Validators.required),
-        standardId: new FormControl(null,Validators.required),
-        rollNo: new FormControl(null),
-        stateId: new FormControl(null,Validators.required),
-        cityId: new FormControl(null,Validators.required),
-        bloodGroupId: new FormControl(null),
-        genderId: new FormControl(null,Validators.required),
-        age: new FormControl(null),
-        div: new FormControl(null),
-        password: new FormControl(null),
-        birthDate: new FormControl(null,Validators.required),
-        isActive: new FormControl(true),
-        createdById: new FormControl(null),
-        address: new FormControl(null,Validators.required),
-        pinCode: new FormControl(null),
-        notes: new FormControl(null),
-        img: new FormControl(null),
-        byteImg: new FormControl(null),
-        fatherName: new FormControl(null),
-        motherName: new FormControl(null),
-        fatherphoneNo: new FormControl(null),
-        joiningDate: new FormControl(null,Validators.required)
-      });
+      id: new FormControl(0),
+      firstName: new FormControl(null, Validators.required),
+      lastName: new FormControl(null, Validators.required),
+      middleName: new FormControl(null),
+      emailAddress: new FormControl(null, Validators.required),
+      phoneNo: new FormControl(null, Validators.required),
+      standardId: new FormControl(null, Validators.required),
+      rollNo: new FormControl(null),
+      stateId: new FormControl(null, Validators.required),
+      cityId: new FormControl(null, Validators.required),
+      bloodGroupId: new FormControl(null),
+      genderId: new FormControl(null, Validators.required),
+      age: new FormControl(null),
+      div: new FormControl(null),
+      password: new FormControl(null),
+      birthDate: new FormControl(null, Validators.required),
+      isActive: new FormControl(true),
+      createdById: new FormControl(null),
+      address: new FormControl(null, Validators.required),
+      pinCode: new FormControl(null),
+      notes: new FormControl(null),
+      img: new FormControl(null),
+      byteImg: new FormControl(null),
+      fatherName: new FormControl(null),
+      motherName: new FormControl(null),
+      fatherphoneNo: new FormControl(null),
+      joiningDate: new FormControl(null, Validators.required),
+    });
 
-      this.DocForm = this.fb.group(
-        {
-          id: new FormControl(0),
-          studId: new FormControl(null),
-          fileName: new FormControl(null),
-          fileData: new FormControl(null),
-          createdDate: new FormControl(null)
-        }
-      ) 
-    
+    this.DocForm = this.fb.group({
+      id: new FormControl(0),
+      studId: new FormControl(null),
+      fileName: new FormControl(''),
+      fileData: new FormControl(''),
+      createdDate: new FormControl(null),
+    });
+
     this.initPopupToolbarItems();
-    this.popupVisible =true;
+    this.popupVisible = true;
 
     this.rForm.controls['stateId'].valueChanges.subscribe((res) => {
       this.AddressSer.GetAllCitiesBySID(res).subscribe((res) => {
@@ -107,7 +116,7 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
     this.popupVisible = true;
 
     const datasource = [this.standerd.getStandard()];
-    datasource.push(this.AddressSer.GetAllState())
+    datasource.push(this.AddressSer.GetAllState());
 
     if (this.StudentId > 0) {
       datasource.push(this.service.getStudentById(this.StudentId));
@@ -116,15 +125,20 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
     forkJoin(datasource).subscribe((res: any) => {
       if (res != null) {
         this.standards = res[0];
-        this.dtsStates = res[1]
+        this.dtsStates = res[1];
         if (this.StudentId > 0) {
-          this.global.set_Value_From_Object_To_rForm(res[2].studentObj, this.rForm);
-          this.global.set_Value_From_Object_To_rForm(res[2].attchmentObj, this.DocForm);
+          this.global.set_Value_From_Object_To_rForm(
+            res[2].studentObj,
+            this.rForm
+          );
+          this.global.set_Value_From_Object_To_rForm(
+            res[2].attchmentObj,
+            this.DocForm
+          );
         }
       }
     });
     this.ToggleLoadingPanel(false);
-
   }
 
   public SetAgebybirthdate(event) {
@@ -172,12 +186,12 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
   };
 
   onBtnSaveClick = () => {
-      this.onSave();
-      // this.onBtnCancelClick,
-      // this.onBtnCancelClick
+    this.onSave();
+    // this.onBtnCancelClick,
+    // this.onBtnCancelClick
   };
 
-onChange(event: any) {
+  onChange(event: any) {
     if (event.target.files.length > 0) {
       var reader = new FileReader();
       reader.readAsDataURL(event.target.files[0]);
@@ -189,16 +203,17 @@ onChange(event: any) {
   }
 
   onSave = () => {
-    if(super.isFormValid(this.rForm)){
+    if (super.isFormValid(this.rForm)) {
       this.ToggleLoadingPanel(true);
       this.isDataProcessing = true;
 
       let object = {
-        studentObj : this.rForm.value,
-        attchmentObj:this.DocForm.value
+        studentObj: this.rForm.value,
+        attchmentObj: this.DocForm.value,
       };
 
-      this.service.InsertUpdateStudent(object).subscribe((res:any) => {
+      this.service.InsertUpdateStudent(object).subscribe(
+        (res: any) => {
           if (res.success) {
             this.isDataProcessing = false;
             super.ToggleLoadingPanel(false);
@@ -206,11 +221,13 @@ onChange(event: any) {
             this.popupVisible = false;
             CustomDialogHelper.notifySuccessMsg(res.message);
           }
-        },error => {
+        },
+        (error) => {
           this.ToggleLoadingPanel(false);
           CustomDialogHelper.notifyErrorMsg(error);
-        })
-    }else {
+        }
+      );
+    } else {
       CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields');
     }
   };

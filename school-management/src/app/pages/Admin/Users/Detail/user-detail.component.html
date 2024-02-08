@@ -67,7 +67,11 @@
           [colSpan]="2"
         >
           <dxi-item>
-            <dx-text-box label="First Name *" formControlName="firstName" (onChange)="onBlure($event)">
+            <dx-text-box
+              label="First Name *"
+              formControlName="firstName"
+              (onChange)="onBlure($event)"
+            >
               <dx-validator>
                 <dxi-validation-rule
                   type="required"
@@ -179,6 +183,8 @@
               <dx-date-box
                 type="date"
                 displayFormat="dd/MM/yyyy"
+                [max]="now"
+                [min]="min"
                 label="Birth Date"
                 [min]="min" [max]="now"
                 formControlName="birthDate"

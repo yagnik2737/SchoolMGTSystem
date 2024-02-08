@@ -47,6 +47,8 @@ export class UserDetailComponent extends DetailBase implements OnInit {
   public dtsStates: any = [];
 
   public dtsCitys: any = [];
+  now: Date = new Date();
+  min: Date = new Date(1980, 0, 1);
 
   userID: any;
   public popupToolbarItems: any[];
@@ -99,8 +101,8 @@ export class UserDetailComponent extends DetailBase implements OnInit {
     });
   }
 
-  onBlure(e){
-    console.log(e,"event")
+  onBlure(e) {
+    console.log(e, 'event');
   }
 
   InitForm() {

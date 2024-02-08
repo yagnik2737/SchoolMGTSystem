@@ -17,7 +17,7 @@
           text="Add Student"
           type="default"
           (onClick)="onBtnAddStudentClicked()"
-          [elementAttr]="{ class: 'd-login-button mt-0 m-0 bg-primary' }"
+          [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
         >
         </dx-button>
       </div>
@@ -26,6 +26,7 @@
 </div>
 
 <div class="content-block pb-0 dx-card responsive-paddings">
+  <system-spinner [grdspin]="true"></system-spinner>
   <div class="d-con-grid-flex-row">
     <dx-data-grid
       #grdUsers
