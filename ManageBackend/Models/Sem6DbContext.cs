@@ -25,6 +25,10 @@ public partial class Sem6DbContext : DbContext
 
     public virtual DbSet<Gallary> Gallaries { get; set; }
 
+    public virtual DbSet<Holiday> Holidays { get; set; }
+
+    public virtual DbSet<NoticeBoard> NoticeBoards { get; set; }
+
     public virtual DbSet<Role> Roles { get; set; }
 
     public virtual DbSet<Standard> Standards { get; set; }
@@ -110,6 +114,23 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
             entity.Property(e => e.Date).HasColumnType("smalldatetime");
             entity.Property(e => e.Title).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<Holiday>(entity =>
+        {
+            entity.ToTable("Holiday");
+
+            entity.Property(e => e.HolidayName)
+                .HasMaxLength(100)
+                .HasColumnName("holidayName");
+        });
+
+        modelBuilder.Entity<NoticeBoard>(entity =>
+        {
+            entity.ToTable("NoticeBoard");
+
+            entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+            entity.Property(e => e.EndDate).HasColumnType("smalldatetime");
         });
 
         modelBuilder.Entity<Role>(entity =>
