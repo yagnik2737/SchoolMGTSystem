@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.InkML;
 using ManageBackend.Models;
 using ManageBackend.Services.NoticeBoard.DTO;
 using Microsoft.EntityFrameworkCore;
@@ -31,10 +32,38 @@ namespace ManageBackend.Services.NoticeBoard
         {
             inputdto.CreatedDate = DateTime.Now;
             await _context.NoticeBoards.AddAsync(inputdto);
+            _context.SaveChangesAsync();
             return inputdto;
         }
 
-        //public async Task<ManageBackend.Models.NoticeBoard> updateNotice(NoticeboardBasicDTO inputdto);
+        public async Task<ManageBackend.Models.NoticeBoard> updateNotice(ManageBackend.Models.NoticeBoard inputdto)
+        {
+          var notice = await _context.NoticeBoards.Where(n => n.Id == inputdto.Id).FirstOrDefaultAsync();
+          if(notice != null) {
+                _context.Update(inputdto);
+                _context.SaveChangesAsync();
+                 return inputdto;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public async Task<bool>  DeleteNotice(int noticeId)
+        {
+            var notice = await _context.NoticeBoards.Where(n => n.Id == noticeId).FirstOrDefaultAsync();
+            if (notice != null)
+            {
+                _context.Remove(notice);
+                _context.SaveChangesAsync();
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
 
 
     }

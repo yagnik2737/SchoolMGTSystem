@@ -13,7 +13,7 @@ public partial class NoticeBoard
 
     public DateOnly? NoticeDate { get; set; }
 
-    public DateTime? EndDate { get; set; }
+    public DateOnly? EndDate { get; set; }
 
     public DateTime? CreatedDate { get; set; }
 
