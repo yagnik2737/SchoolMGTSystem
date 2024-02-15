@@ -1,0 +1,140 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Holiday</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div *dxTemplate>
+        <div class="pull-right">
+          <dx-button
+            text="Add Holiday"
+            type="default"
+            (onClick)="onAddHoliday()"
+            [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+          >
+          </dx-button>
+        </div>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+<div class="content-block dx-card responsive-paddings">
+  <system-spinner style="z-index: 8000" [grdspin]="true"></system-spinner>
+  <div class="d-con-no-filter-grid-flex-row">
+    <dx-data-grid
+      class="d-grid-no-bacth-actions-filter"
+      [dataSource]="dtsHoliday"
+      [remoteOperations]="true"
+      keyExpr="id"
+      (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
+      (onRowClick)="onGrdUsersRowClick($event)"
+      (onExporting)="onExporting($event)"
+    >
+      <dxo-search-panel
+        [visible]="true"
+        [highlightCaseSensitive]="true"
+      ></dxo-search-panel>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
+      <dxo-filter-row [visible]="true"></dxo-filter-row>
+      <dxo-scrolling mode="virtual">
+        <!-- or "virtual" | "infinite" -->
+      </dxo-scrolling>
+      <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+      <dxo-scrolling mode="virtual"></dxo-scrolling>
+      <dxo-export [enabled]="true"> </dxo-export>
+
+      <dxi-column
+        dataField="holidayName"
+        caption="Holiday Name"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="startDate"
+        format="dd/MM/yyyy"
+        caption="Start Date"
+        dataType="date"
+        [allowHeaderFiltering]="true"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="endDate"
+        format="dd/MM/yyyy"
+        caption="End Date"
+        dataType="date"
+        [allowHeaderFiltering]="true"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+
+      <dxi-column
+        dataField="createdDate"
+        format="dd/MM/yyyy"
+        caption="Created Date"
+        dataType="date"
+        [allowHeaderFiltering]="true"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+
+      <dxi-column
+        dataField="id"
+        [width]="130"
+        alignment="center"
+        caption="Action"
+        [allowEditing]="false"
+        [fixed]="true"
+        fixedPosition="right"
+        [allowExporting]="false"
+        [allowFiltering]="false"
+        [allowFixing]="false"
+        [allowGrouping]="false"
+        [allowHeaderFiltering]="false"
+        [allowHiding]="false"
+        [allowReordering]="false"
+        [allowResizing]="false"
+        [allowSearch]="false"
+        [allowSorting]="false"
+        cellTemplate="buttonTemplate"
+      >
+      </dxi-column>
+      <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+        <div class="d-con-cell-action">
+          <dx-button
+            icon="edit"
+            type="success"
+            class="grd-btn"
+            id="btnMainAction-{{ buttonInfo.data.id }}"
+            (click)="onBtnEditClick(buttonInfo.data)"
+          >
+          </dx-button>
+
+          <dx-button
+            icon="trash"
+            type="danger"
+            class="grd-btn ms-2"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="onBtnDeleteClick(buttonInfo.data.id)"
+          >
+          </dx-button>
+        </div>
+      </div>
+      <!-- <dxo-summary>
+        <dxi-total-item column="firstName" summaryType="count" [customizeText]="count">
+        </dxi-total-item>
+      </dxo-summary> -->
+    </dx-data-grid>
+  </div>
+</div>
+<ng-template #componentContainer></ng-template>
