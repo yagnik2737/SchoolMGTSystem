@@ -14,8 +14,8 @@ import { HomeComponent } from './shared/home/home.component';
 import { DashboardComponent } from './shared/dashboard/dashboard.component';
 import { StudentProfileComponent } from './pages/Admin/Students/student-profile/student-profile.component';
 import { TeacherProfileComponent } from './pages/Admin/Teacher/teacher-profile/teacher-profile.component';
-import { HolidayComponent } from './pages/Admin/holiday/holiday.component';
-import { NoticeBoardComponent } from './pages/Admin/notice-board/notice-board.component';
+import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/notice-list.component';
+import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -62,12 +62,12 @@ const routes: Routes = [
   },
   {
     path: 'holiday',
-    component: HolidayComponent,
+    component: HolidayListComponent,
     canActivate: [AuthGuardService],
   },
   {
     path: 'notice-board',
-    component: NoticeBoardComponent,
+    component: NoticeListComponent,
     canActivate: [AuthGuardService],
   },
   {
@@ -79,16 +79,17 @@ const routes: Routes = [
     path: 'Clerk-profile',
     component: ProfileComponent,
     canActivate: [AuthGuardService],
-  },{
-    path:'student-profile',
-    component:StudentProfileComponent,
-    canActivate:[AuthGuardService]
   },
   {
-    path:'teacher-profile',
-    component:TeacherProfileComponent,
-    canActivate:[AuthGuardService]
-  }
+    path: 'student-profile',
+    component: StudentProfileComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'teacher-profile',
+    component: TeacherProfileComponent,
+    canActivate: [AuthGuardService],
+  },
 ];
 
 @NgModule({

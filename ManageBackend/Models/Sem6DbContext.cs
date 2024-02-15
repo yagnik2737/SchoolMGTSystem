@@ -120,6 +120,7 @@ public partial class Sem6DbContext : DbContext
         {
             entity.ToTable("Holiday");
 
+            entity.Property(e => e.CreatedDate).HasColumnType("datetime");
             entity.Property(e => e.HolidayName)
                 .HasMaxLength(100)
                 .HasColumnName("holidayName");
