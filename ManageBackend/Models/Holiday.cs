@@ -15,5 +15,5 @@ public partial class Holiday
 
     public bool? IsActive { get; set; }
 
-    public DateOnly? CreatedDate { get; set; }
+    public DateTime? CreatedDate { get; set; }
 }

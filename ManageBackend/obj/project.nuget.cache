@@ -1,8 +1,14 @@
 {
   "version": 2,
+<<<<<<< HEAD
   "dgSpecHash": "ychjG9CD8WPsRNJMy+wjIXm2a9lriOxIgv2D0biTA7IO1bYiijDCKb4GAynJIh7o6syinUWzqk2PgTh6l5xqGA==",
   "success": true,
   "projectFilePath": "D:\\FinalProject\\ManageBackend\\ManageBackend.csproj",
+=======
+  "dgSpecHash": "qmrdqz646jSIv2IQDxRlgbFmv06zjPjm5t8jwY4Uj0oQX+5BFNOzLlvABXXh6AlmFcIGP9juRaas0Hl3UYzCRg==",
+  "success": true,
+  "projectFilePath": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj",
+>>>>>>> Devlopment
   "expectedPackageFiles": [
     "C:\\Users\\DELL\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\DELL\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",

@@ -82,8 +82,8 @@ import { NgxTypedJsModule } from 'ngx-typed-js';
 import { StudentProfileComponent } from './pages/Admin/Students/student-profile/student-profile.component';
 import { TeacherProfileComponent } from './pages/Admin/Teacher/teacher-profile/teacher-profile.component';
 import { StandardComponent } from './pages/Admin/standard/standard.component';
-import { NoticeBoardComponent } from './pages/Admin/notice-board/notice-board.component';
-import { HolidayComponent } from './pages/Admin/holiday/holiday.component';
+import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/notice-list.component';
+import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
 
 @NgModule({
   declarations: [
@@ -116,8 +116,8 @@ import { HolidayComponent } from './pages/Admin/holiday/holiday.component';
     StudentProfileComponent,
     TeacherProfileComponent,
     StandardComponent,
-    NoticeBoardComponent,
-    HolidayComponent,
+    NoticeListComponent,
+    HolidayListComponent,
   ],
   imports: [
     DevExtremeModule,
