@@ -16,9 +16,29 @@ namespace ManageBackend.Services.NoticeBoard
             _mapper = mapper;   
         }
 
-        public async Task<List<ManageBackend.Models.NoticeBoard>> GetAllNotice()
+        public async Task<List<NoticeboardBasicDTO>> GetAllNotice()
         {
-            var Notice = await _context.NoticeBoards.ToListAsync();
+            var Notice = await (from notice in _context.NoticeBoards
+                                join users in _context.Users on notice.CreatedById equals users.Id
+                                select new NoticeboardBasicDTO()
+                                {
+                                  Id = notice.Id,
+
+                                  NoticeTitle = notice.NoticeTitle,
+
+                                  Notice = notice.Notice,
+
+                                  NoticeDate = notice.NoticeDate,
+
+                                  EndDate = notice.EndDate,
+
+                                  CreatedDate = notice.CreatedDate,
+
+                                  CreatedBy = users.FirstName + " " + users.LastName,
+
+                                  IsActive = notice.IsActive
+                                }
+                ).ToListAsync();
             return Notice;
         }
 

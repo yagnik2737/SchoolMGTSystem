@@ -84,6 +84,7 @@ import { TeacherProfileComponent } from './pages/Admin/Teacher/teacher-profile/t
 import { StandardComponent } from './pages/Admin/standard/standard.component';
 import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/notice-list.component';
 import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
+import { HolidayDetailComponent } from './pages/Admin/Holiday/holiday-detail/holiday-detail.component';
 
 @NgModule({
   declarations: [
@@ -118,6 +119,7 @@ import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday
     StandardComponent,
     NoticeListComponent,
     HolidayListComponent,
+    HolidayDetailComponent,
   ],
   imports: [
     DevExtremeModule,

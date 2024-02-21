@@ -14,11 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ManageBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-<<<<<<< HEAD
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+66284a61ea2bab69adbb793a4d8d43f61f0eff4f")]
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+517d08164a8765545cdf98f6cdb0fe4e474a0424")]
->>>>>>> Devlopment
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff67ed5d355918a0e2503f78013890ede1ebb8f3")]
 [assembly: System.Reflection.AssemblyProductAttribute("ManageBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ManageBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

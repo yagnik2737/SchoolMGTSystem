@@ -1,1 +1,51 @@
-<p>notice-list works!</p>
+<dx-accordion [dataSource]="AccordianTitle" [collapsible]="true" [multiple]="true" [animationDuration]="300"
+  (onSelectionChanged)="onAccordionClick($event)" [selectedItems]="[AccordianTitle[0]]" id="accordion-container">
+  <div *dxTemplate="let title of 'title'">
+    <h4>{{ title.name }}</h4>
+  </div>
+  <div *dxTemplate="let item of 'item'">
+    <div class="widget">
+      <div class="widget-content">
+        <div class="column-wrap">
+          <div class="coloumn">
+            <div class="activity">
+              <div class="activity-items">
+                <div *ngFor="let log of DtsNotice" class="activity-item-wrap activity-call">
+                  <div 
+                    class="activity-item-badge">{{log.createdDate |date:'MMM, dd'}}
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-item-meta">
+                      <div class="activity-user activity-ismember">
+                        <strong>{{log.actionBy|slice:0:1}}</strong>
+                      </div>
+
+                      <div class="activity-summary">
+                        <!-- <strong>{{log.actionBy}}</strong> {{log.actionTitle}} -->
+                        <!-- [style.color]="this.global.TypetoBackgroundColor(log.actionType)" -->
+                        <div>
+                            <span style="color: #004085; font-weight: bold;">{{log.noticeTitle}}</span>&nbsp;
+                            Created by<strong>
+                                {{log.createdBy}}</strong>
+                        </div>
+                        <div>
+                            
+                        <strong><span style="color: coral;">{{log.createdDate |
+                                date:'MM/dd/yyyy hh:mm a'}}</span></strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="activity-item-details">
+                      {{log.notice}}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dx-accordion>

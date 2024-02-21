@@ -1,7 +1,6 @@
 {
   "format": 1,
   "restore": {
-<<<<<<< HEAD
     "D:\\FinalProject\\ManageBackend\\ManageBackend.csproj": {}
   },
   "projects": {
@@ -13,19 +12,6 @@
         "projectPath": "D:\\FinalProject\\ManageBackend\\ManageBackend.csproj",
         "packagesPath": "C:\\Users\\DELL\\.nuget\\packages\\",
         "outputPath": "D:\\FinalProject\\ManageBackend\\obj\\",
-=======
-    "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj": {}
-  },
-  "projects": {
-    "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj": {
-      "version": "1.0.0",
-      "restore": {
-        "projectUniqueName": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj",
-        "projectName": "ManageBackend",
-        "projectPath": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\ManageBackend.csproj",
-        "packagesPath": "C:\\Users\\Windows 10 Pro\\.nuget\\packages\\",
-        "outputPath": "D:\\angular\\BCA SEM-6 Project\\Managebackend\\obj\\",
->>>>>>> Devlopment
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
