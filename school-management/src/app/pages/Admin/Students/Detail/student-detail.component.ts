@@ -72,7 +72,7 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
       bloodGroupId: new FormControl(null),
       genderId: new FormControl(null, Validators.required),
       age: new FormControl(null),
-      div: new FormControl(null),
+      div: new FormControl('A'),
       password: new FormControl(null),
       birthDate: new FormControl(null, Validators.required),
       isActive: new FormControl(true),

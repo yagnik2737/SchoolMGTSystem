@@ -79,10 +79,9 @@
       </dxi-column>
 
       <dxi-column
-        dataField="createdDate"
-        format="dd/MM/yyyy"
-        caption="Created Date"
-        dataType="date"
+        dataField="isActive"
+        caption="IS Active"
+        dataType="boolean"
         [allowHeaderFiltering]="true"
         [allowFiltering]="true"
       >
@@ -90,7 +89,7 @@
 
       <dxi-column
         dataField="id"
-        [width]="130"
+        [width]="90"
         alignment="center"
         caption="Action"
         [allowEditing]="false"
