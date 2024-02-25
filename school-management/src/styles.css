@@ -3,13 +3,11 @@
   border: none;
 }
 
-.dx-popup-content {
-  padding: 0px;
-}
-
 .dx-formdialog .dx-popup-content {
   padding: 20px;
 }
+
+
 
 .dx-popup-fullscreen .dx-popup-content {
   background-color: #f4f5f8;
@@ -48,7 +46,7 @@
   }
 }
 
-.dx-datagrid .dx-header-filter:before{
+.dx-datagrid .dx-header-filter:before {
   content: "\f050";
 }
 

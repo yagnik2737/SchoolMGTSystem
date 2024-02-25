@@ -1,0 +1,102 @@
+h1 {
+  color: #fff;
+  font-size: 3.625em;
+  text-align: center;
+  margin-top: 20%;
+}
+
+.whats-float {
+  position: fixed;
+  transform: translate(108px, 0px);
+  bottom: 5%;
+  cursor: pointer;
+  right: 0;
+  width: 150px;
+  overflow: hidden;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: 4px 0 0 4px;
+  z-index: 10;
+  transition: all 0.5s ease-in-out;
+  vertical-align: middle;
+}
+
+.whats-float a span {
+  color: white;
+  font-size: 16px;
+  padding-top: 15px;
+  position: absolute;
+  line-height: 16px;
+  font-weight: bolder;
+}
+
+.whats-float i {
+  font-size: 30px;
+  color: white;
+  line-height: 30px;
+  padding: 10px;
+  transform: rotate(0deg);
+  transition: all 0.5s ease-in-out;
+  text-align: center;
+}
+
+::ng-deep {
+  .whats-float:hover {
+    transform: translate(0px, 0px);
+  }
+
+  .dx-popover-arrow {
+    position: absolute;
+    z-index: 2000;
+    overflow: hidden;
+    margin-left: 96px !important;
+  }
+
+  .dx-popover-wrapper .dx-overlay-content {
+    overflow: visible;
+    position: relative;
+    top: -20px !important;
+  }
+
+  .dx-popup-content {
+    padding: 0px;
+  }
+  .dx-pop-content {
+    padding: 19px 19px 3px 19px;
+  }
+}
+
+.hover {
+  transform: translate(0px, 0px);
+}
+
+.whats-float:hover i {
+  transform: rotate(360deg);
+}
+
+// contact up popover
+.wphead {
+  background-color: #2aa632;
+  color: #fff;
+  height: 60px;
+  padding: 6px 10px;
+  display: flex;
+}
+
+.wp-body {
+  height: 120px;
+  padding: 10px;
+}
+
+.msg {
+  width: 245px;
+  font-weight: 500;
+  font-size: 14px;
+  border: 1px solid grey;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.msg:hover {
+  box-shadow: -2px 3px 19px gray;
+}

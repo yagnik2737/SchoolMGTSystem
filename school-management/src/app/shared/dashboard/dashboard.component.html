@@ -192,47 +192,47 @@
             </dx-calendar>
           </div>
 
-
           <div>
             <dx-scroll-view>
-            <ng-container *ngFor="let card of dtsHoliday">
-              <div
-                class="d-flex flex-row align-items-center my-2"
-                style="min-width: 300px"
-              >
+              <ng-container *ngFor="let card of dtsHoliday">
                 <div
-                  class="d-flex flex-row"
-                  style="
-                    margin-left: 17px;
-                    padding-top: 6px;
-                    padding-bottom: 14px;
-                  "
+                  class="d-flex flex-row align-items-center my-2"
+                  style="min-width: 300px"
                 >
-                  <img src="assets/images/right-arrow.png" alt="" /> &nbsp;
+                  <div
+                    class="d-flex flex-row"
+                    style="
+                      margin-left: 17px;
+                      padding-top: 6px;
+                      padding-bottom: 14px;
+                    "
+                  >
+                    <img src="assets/images/right-arrow.png" alt="" /> &nbsp;
+                  </div>
+                  <div style="margin-left: 8px">
+                    <h5>{{ card.holidayName }}</h5>
+                    <h6>
+                      {{ card.startDate | date : "d/M/y" }}
+                      <span
+                        *ngIf="
+                          card.endDate != null &&
+                          isDateMatch(card.startDate, card.endDate)
+                        "
+                        >To {{ card.endDate | date : "d/M/y" }}
+                      </span>
+                    </h6>
+                  </div>
                 </div>
-                <div style="margin-left: 8px">
-                  <h5>{{ card.holidayName }}</h5>
-                  <h6>
-                    {{ card.startDate | date : "d/M/y" }}
-                    <span
-                      *ngIf="
-                        card.endDate != null &&
-                        isDateMatch(card.startDate, card.endDate)
-                      "
-                      >To {{ card.endDate | date : "d/M/y" }}
-                    </span>
-                  </h6>
-                </div>
-              </div>
-              <hr style="margin: 0px" />
-            </ng-container>
-          </dx-scroll-view>
+                <hr style="margin: 0px" />
+              </ng-container>
+            </dx-scroll-view>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <!-- <div class="row">
+
+  <div class="row mt-2">
     <div class="col-xl-3 col-sm-6 col-12">
       <div class="card flex-fill fb sm-box flex-right">
         <div class="social-likes">
@@ -240,7 +240,11 @@
           <h6>50,095</h6>
         </div>
         <div class="social-boxs fbbox">
-          <img class="fbboximg"  src="../../../assets/images/icon-facebook.png" alt="Social Icon">
+          <img
+            class="fbboximg"
+            src="../../../assets/images/icon-facebook.png"
+            alt="Social Icon"
+          />
         </div>
       </div>
     </div>
@@ -251,7 +255,10 @@
           <h6>48,596</h6>
         </div>
         <div class="social-boxs">
-          <img src="../../../assets/images/icon-twitter.png" alt="Social Icon">
+          <img
+            src="../../../assets/images/icon-twitter.png"
+            alt="Social Icon"
+          />
         </div>
       </div>
     </div>
@@ -262,7 +269,10 @@
           <h6>52,085</h6>
         </div>
         <div class="social-boxs">
-          <img src="../../../assets/images/icon-instagram.png" alt="Social Icon">
+          <img
+            src="../../../assets/images/icon-instagram.png"
+            alt="Social Icon"
+          />
         </div>
       </div>
     </div>
@@ -273,9 +283,12 @@
           <h6>69,050</h6>
         </div>
         <div class="social-boxs">
-          <img src="../../../assets/images/icon-linkedIn.png" alt="Social Icon">
+          <img
+            src="../../../assets/images/icon-linkedIn.png"
+            alt="Social Icon"
+          />
         </div>
       </div>
     </div>
-  </div> -->
+  </div>
 </div>

@@ -60,7 +60,8 @@ namespace ManageBackend.Services.Subjects
                          {
                              Id = Sub.Id,
                              Name = Sub.Name,
-                             Standards = Sub.Standards
+                             Standards = Sub.Standards ,
+                             TotalMarks = Sub.TotalMarks != null ? Sub.TotalMarks : 0
                          }).Distinct().ToList();
 
             outputDTO = outputDTO.Where(a => a.Standards.Split(',').Any(a => a == standId.ToString())).ToList();
@@ -84,6 +85,8 @@ namespace ManageBackend.Services.Subjects
         {
             var entity = _mapper.Map<Subject>(inputDTO);
             entity.CreatedDate = DateTime.Now;
+            entity.ModifiedById = null;
+            entity.ModifiedDate = null;
             _context.Subjects.Add(entity);
             _context.SaveChanges();
 
@@ -100,12 +103,10 @@ namespace ManageBackend.Services.Subjects
                 _context.Subjects.Update(entity);
                 _context.SaveChanges();
                 return _mapper.Map<SubjectBasicDTO>(entity);
-
             }
             else
             {
                 throw new Exception("subject Not Found");
-
             }
             
         }
