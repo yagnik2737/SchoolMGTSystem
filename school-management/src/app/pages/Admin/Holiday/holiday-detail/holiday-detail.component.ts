@@ -6,6 +6,7 @@ import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 import { HolidayService } from '../service/holiday.service';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
 import { GlobalClass } from 'src/app/global/helpers/globalClass';
+import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 
 @Component({
   selector: 'app-holiday-detail',
@@ -13,7 +14,26 @@ import { GlobalClass } from 'src/app/global/helpers/globalClass';
   styleUrls: ['./holiday-detail.component.scss'],
 })
 export class HolidayDetailComponent extends DetailBase implements OnInit {
+  rForm:FormGroup;
+  public popupToolbarItems: any[];
+  now: Date = new Date();
+  min: Date = new Date(1980, 0, 1);
+  constructor(private componentFactoryResolver: ComponentFactoryResolver,
+    public spinnerser: NgxSpinnerService,
+    public fb: FormBuilder,
+    public global: GlobalClass,
+    public dialoghelper: CustomDialogHelper){
+    super(spinnerser)
+  }
   ngOnInit(): void {
+    this.rForm = this.fb.group({
+      id: new FormControl(0),
+      holidayName: new FormControl(null),
+      startDate: new FormControl(null),
+      endDate: new FormControl(null),
+      isActive: new FormControl(true),
+      createdDate: new FormControl(null)
+    });
     this.initPopupToolbarItems();
     this.onPopupInitialized();
   }
@@ -38,8 +58,8 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
         this.global.set_Value_From_Object_To_rForm(res, this.rForm);
       });
     } else {
-      this.popupVisible = true;
-    }
+    this.popupVisible = true;
+  }
     this.popupVisible = true;
   }
 
@@ -84,6 +104,12 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
   }
 
   onBtnSaveClick = () => {
+    this.onSave();
+    // this.onBtnCancelClick,
+    // this.onBtnCancelClick
+  };
+
+  onSave = () => {
     if (super.isFormValid(this.rForm)) {
       super.ToggleLoadingPanel(true);
       this.holidayser
@@ -118,4 +144,5 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
       this.popupHeight = 'auto';
     }
   }
+
 }

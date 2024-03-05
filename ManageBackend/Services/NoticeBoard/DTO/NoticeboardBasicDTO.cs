@@ -8,11 +8,13 @@
 
         public string Notice { get; set; }
 
-        public DateOnly? NoticeDate { get; set; }
+        public DateTime? NoticeDate { get; set; }
 
         public DateTime? EndDate { get; set; }
 
-        public int? CreatedById { get; set; }
+        public DateTime? CreatedDate { get; set; }
+
+        public string CreatedBy { get; set; }
 
         public bool? IsActive { get; set; }
     }
