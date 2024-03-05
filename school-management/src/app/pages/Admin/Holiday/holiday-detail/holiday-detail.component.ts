@@ -1,8 +1,7 @@
-import { Component, HostListener, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, ComponentFactoryResolver, HostListener, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
-import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 import { HolidayService } from '../service/holiday.service';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
 import { GlobalClass } from 'src/app/global/helpers/globalClass';
@@ -14,16 +13,18 @@ import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
   styleUrls: ['./holiday-detail.component.scss'],
 })
 export class HolidayDetailComponent extends DetailBase implements OnInit {
-  rForm:FormGroup;
+  rForm: FormGroup;
   public popupToolbarItems: any[];
   now: Date = new Date();
   min: Date = new Date(1980, 0, 1);
-  constructor(private componentFactoryResolver: ComponentFactoryResolver,
+  constructor(
+    private componentFactoryResolver: ComponentFactoryResolver,
     public spinnerser: NgxSpinnerService,
     public fb: FormBuilder,
     public global: GlobalClass,
-    public dialoghelper: CustomDialogHelper){
-    super(spinnerser)
+    private holidayser: HolidayService
+  ) {
+    super(spinnerser);
   }
   ngOnInit(): void {
     this.rForm = this.fb.group({
@@ -32,24 +33,13 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
       startDate: new FormControl(null),
       endDate: new FormControl(null),
       isActive: new FormControl(true),
-      createdDate: new FormControl(null)
+      createdDate: new FormControl(null),
     });
     this.initPopupToolbarItems();
     this.onPopupInitialized();
   }
 
-  rForm: FormGroup;
   holidayID: any;
-  popupToolbarItems: Array<any> = [];
-
-  constructor(
-    public spin: NgxSpinnerService,
-    private fb: FormBuilder,
-    private holidayser: HolidayService,
-    private global: GlobalClass
-  ) {
-    super(spin);
-  }
 
   initData() {
     this.InitForm();
@@ -58,8 +48,8 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
         this.global.set_Value_From_Object_To_rForm(res, this.rForm);
       });
     } else {
-    this.popupVisible = true;
-  }
+      this.popupVisible = true;
+    }
     this.popupVisible = true;
   }
 
@@ -144,5 +134,4 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
       this.popupHeight = 'auto';
     }
   }
-
 }
