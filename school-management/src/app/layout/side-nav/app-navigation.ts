@@ -225,7 +225,7 @@ export const navigation = [
     items: [
       {
         text: 'Student',
-        path: '/student-dashboard',
+        path: '/dashboard',
       },
     ],
   },
@@ -237,7 +237,7 @@ export const navigation = [
   },
   {
     text: 'STUDENT',
-    path: '/student',
+    path: '/Student',
     icon: 'fas fa-user-graduate',
     levelType: 'Teacher',
   },
@@ -266,16 +266,16 @@ export const navigation = [
     levelType: 'Teacher',
   },
 
-  {
-    text: 'STUDY MATERIAL',
-    path: '/material',
-    icon: 'fa fa-list',
-    levelType: 'Teacher',
-  },
+  // {
+  //   text: 'STUDY MATERIAL',
+  //   path: '/material',
+  //   icon: 'fa fa-list',
+  //   levelType: 'Teacher',
+  // },
   // ------------------------------STUDENT----------------------------------
   {
     text: 'DASHBOARD',
-    path: '/student-profile-dashboard',
+    path: '/dashboard',
     levelType: 'Student',
     icon: 'fas fa-stream',
   },

@@ -84,6 +84,7 @@ import { StandardComponent } from './pages/Admin/standard/standard.component';
 import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/notice-list.component';
 import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
 import { HolidayDetailComponent } from './pages/Admin/Holiday/holiday-detail/holiday-detail.component';
+import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-details/notice-details.component';
 
 @NgModule({
   declarations: [
@@ -118,6 +119,7 @@ import { HolidayDetailComponent } from './pages/Admin/Holiday/holiday-detail/hol
     NoticeListComponent,
     HolidayListComponent,
     HolidayDetailComponent,
+    NoticeDetailsComponent,
   ],
   imports: [
     DevExtremeModule,

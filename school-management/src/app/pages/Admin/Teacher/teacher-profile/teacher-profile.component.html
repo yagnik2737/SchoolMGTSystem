@@ -46,7 +46,7 @@
                             </dxi-item>
                             <dxi-item>
                                 <dx-tag-box [items]="dtsStandard" formControlName="standardId" displayExpr="name" valueExpr="id"
-                                  placeholder="Select Standard" label="Standards*">
+                                  placeholder="Select Standard" label="Standards*" [readOnly]="true">
                                   <dx-validator>
                                     <dxi-validation-rule type="required" message="Standard is required.">
                                     </dxi-validation-rule></dx-validator>
@@ -54,7 +54,7 @@
                               </dxi-item>
                               <dxi-item>
                                 <dx-tag-box [items]="dtsSubject" formControlName="subId" displayExpr="name" valueExpr="id"
-                                  placeholder="Select Subject" label="Subjects*">
+                                  placeholder="Select Subject" label="Subjects*"  [readOnly]="true">
                                   <dx-validator>
                                     <dxi-validation-rule type="required" message="Subject is required.">
                                     </dxi-validation-rule></dx-validator>
@@ -62,7 +62,7 @@
                               </dxi-item>
                               <dxi-item>
                                 <dx-date-box type="date" label="Joining Date *" [max]="now" formControlName="joiningDate"
-                                  displayFormat="dd/MM/yyyy"><dx-validator>
+                                  displayFormat="dd/MM/yyyy"  [readOnly]="true"><dx-validator>
                                     <dxi-validation-rule type="required" message="Joining Date is required.">
                                     </dxi-validation-rule></dx-validator>
                                 </dx-date-box>
@@ -106,14 +106,6 @@
                                 <dx-text-area height="85"  [readOnly]="true" maxLength="85" label="Address *" formControlName="address"
                                     [autoResizeEnabled]="false">
                                 </dx-text-area>
-                            </dxi-item>
-                            <dxi-item>
-                                <dx-text-box label="Father Mobile No." formControlName="fatherphoneNo"
-                                    [readOnly]="true"></dx-text-box>
-                            </dxi-item>
-                            <dxi-item>
-                                <dx-text-box label="Student Mobile Number" formControlName="phoneNo"
-                                    [readOnly]="true"></dx-text-box>
                             </dxi-item>
                             <dxi-item>
                                 <dx-select-box label="State *"  [readOnly]="true" formControlName="stateId" searchMode="contains"

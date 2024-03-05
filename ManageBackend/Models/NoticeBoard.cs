@@ -11,9 +11,9 @@ public partial class NoticeBoard
 
     public string Notice { get; set; }
 
-    public DateOnly? NoticeDate { get; set; }
+    public DateTime? NoticeDate { get; set; }
 
-    public DateOnly? EndDate { get; set; }
+    public DateTime? EndDate { get; set; }
 
     public DateTime? CreatedDate { get; set; }
 

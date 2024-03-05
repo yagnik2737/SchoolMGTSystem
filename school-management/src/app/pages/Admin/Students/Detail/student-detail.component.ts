@@ -37,7 +37,7 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
   public popupToolbarItems: any[];
   public rForm: FormGroup;
   public DocForm: FormGroup;
-  public dtsStates: any = [];
+  public dtsStates: any = []; 
   public StudentId: number = 0;
   public dtsCitys: any = [];
   standards: any = [];
