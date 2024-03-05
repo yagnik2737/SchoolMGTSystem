@@ -98,7 +98,7 @@
       </dxi-column>
       <dxi-column
         dataField="modifiedBy"
-        caption="Creatred By"
+        caption="Modified By"
         [width]="200"
         [hidingPriority]="0"
         [allowFiltering]="true"
@@ -136,14 +136,14 @@
             (click)="onBtnEditClick(buttonInfo.data)"
           >
           </dx-button>
-          <dx-button
+          <!-- <dx-button
             icon="trash"
             type="danger"
             class="grd-btn ms-2"
             id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
             (click)="onBtnDeleteClick(buttonInfo.data.id)"
           >
-          </dx-button>
+          </dx-button> -->
         </div>
       </div>
       <!-- <dxo-summary>

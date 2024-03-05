@@ -29,6 +29,8 @@ public partial class Sem6DbContext : DbContext
 
     public virtual DbSet<NoticeBoard> NoticeBoards { get; set; }
 
+    public virtual DbSet<Result> Results { get; set; }
+
     public virtual DbSet<Role> Roles { get; set; }
 
     public virtual DbSet<Standard> Standards { get; set; }
@@ -38,6 +40,8 @@ public partial class Sem6DbContext : DbContext
     public virtual DbSet<Student> Students { get; set; }
 
     public virtual DbSet<StudentAttechment> StudentAttechments { get; set; }
+
+    public virtual DbSet<StudentResultMap> StudentResultMaps { get; set; }
 
     public virtual DbSet<Subject> Subjects { get; set; }
 
@@ -51,7 +55,7 @@ public partial class Sem6DbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("server=DESKTOP-52VK86S;database=SEM-6-DB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=True;");
+        => optionsBuilder.UseSqlServer("server=DESKTOP-6O86VQ0\\MSSQLSERVER01;database=SEM-6-DB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -135,6 +139,18 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.CreatedDate).HasColumnType("datetime");
         });
 
+        modelBuilder.Entity<Result>(entity =>
+        {
+            entity.Property(e => e.Decision)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("decision");
+            entity.Property(e => e.Grad)
+                .HasMaxLength(10)
+                .IsFixedLength();
+            entity.Property(e => e.Persantage).HasColumnType("decimal(18, 0)");
+        });
+
         modelBuilder.Entity<Role>(entity =>
         {
             entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
@@ -186,6 +202,50 @@ public partial class Sem6DbContext : DbContext
         modelBuilder.Entity<StudentAttechment>(entity =>
         {
             entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
+        });
+
+        modelBuilder.Entity<StudentResultMap>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("StudentResultMap");
+
+            entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+            entity.Property(e => e.S1id).HasColumnName("S1Id");
+            entity.Property(e => e.S1tmarks)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("S1TMarks");
+            entity.Property(e => e.S2id).HasColumnName("S2Id");
+            entity.Property(e => e.S2tmarks)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("S2TMarks");
+            entity.Property(e => e.S3id).HasColumnName("S3Id");
+            entity.Property(e => e.S3tmarks)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("S3TMarks");
+            entity.Property(e => e.S4id).HasColumnName("S4Id");
+            entity.Property(e => e.S4tmarks)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("S4TMarks");
+            entity.Property(e => e.S5id).HasColumnName("S5Id");
+            entity.Property(e => e.S5tmarks)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("S5TMarks");
+            entity.Property(e => e.S6id).HasColumnName("S6Id");
+            entity.Property(e => e.S6tmarks)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("S6TMarks");
+            entity.Property(e => e.S7id).HasColumnName("S7Id");
+            entity.Property(e => e.S7tmarks)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("S7TMarks");
         });
 
         modelBuilder.Entity<Subject>(entity =>

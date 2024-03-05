@@ -1,0 +1,17 @@
+<dx-popup
+  class="d-con-popup"
+  [fullScreen]="true"
+  [title]="popupTitle"
+  [dragEnabled]="false"
+  [showCloseButton]="true"
+  [shading]="false"
+  [toolbarItems]="popupToolbarItems"
+  [(visible)]="popupVisible"
+  (onHidden)="onPopupHidden($event)"
+>
+  <dxo-animation [hide]="hideAnimation" [show]="showAnimation"> </dxo-animation>
+
+  <dx-scroll-view *dxTemplate="let data of 'content'" class="dx-pop-content">
+  </dx-scroll-view>
+</dx-popup>
+<ng-template #componentContainer></ng-template>
