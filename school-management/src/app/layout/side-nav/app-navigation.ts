@@ -50,12 +50,12 @@ export const navigation = [
     icon: 'fas fa-scroll',
     levelType: 'Admin',
   },
-  // {
-  //   text: 'RESULT',
-  //   path: '/student-result',
-  //   icon: 'fas fa-chart-bar',
-  //   levelType: 'Admin',
-  // },
+  {
+    text: 'RESULT',
+    path: '/student-result',
+    icon: 'fas fa-chart-bar',
+    levelType: 'Admin',
+  },
   // {
   //   text: 'TIME TABLE',
   //   path: '/New-time-table',

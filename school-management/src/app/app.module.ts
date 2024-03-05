@@ -85,6 +85,8 @@ import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/noti
 import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
 import { HolidayDetailComponent } from './pages/Admin/Holiday/holiday-detail/holiday-detail.component';
 import { WhatsappUsComponent } from './shared/whatsapp-us/whatsapp-us.component';
+import { ResultListComponent } from './pages/Admin/results/result-list/result-list.component';
+import { ResultMarkConfigComponent } from './pages/Admin/results/result-mark-config/result-mark-config.component';
 
 @NgModule({
   declarations: [
@@ -120,6 +122,8 @@ import { WhatsappUsComponent } from './shared/whatsapp-us/whatsapp-us.component'
     HolidayListComponent,
     HolidayDetailComponent,
     WhatsappUsComponent,
+    ResultListComponent,
+    ResultMarkConfigComponent,
   ],
   imports: [
     DevExtremeModule,

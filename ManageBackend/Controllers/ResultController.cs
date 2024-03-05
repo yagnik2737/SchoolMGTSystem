@@ -1,6 +1,7 @@
 ﻿
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using ManageBackend.Services.Results;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
@@ -12,31 +13,22 @@ namespace ManageBackend.Controllers;
 [ApiController]
 public class ResultController : ControllerBase
 {
-    private static string _pathLabReportTempDoc;
+    private readonly IResultService _resultSer;
 
-    public static string getPathLocalPrintLableDoc
+    public ResultController(IResultService resSer)
     {
-        get
-        {
-            if (_pathLabReportTempDoc == null)
-            {
-                _pathLabReportTempDoc = Path.Combine(AppContext.BaseDirectory, @"Documents\Result Formate");
-                if (Directory.Exists(_pathLabReportTempDoc) == false)
-                    Directory.CreateDirectory(_pathLabReportTempDoc);
-            }
-            return _pathLabReportTempDoc;
-        }
+        _resultSer = resSer;
     }
+
+    
 
     [HttpGet]
     [Route("getResult")]
-    public IActionResult Get()
+    public IActionResult Get(int SchedualId , int StudenId , int StdID )
     {
         try
         {
-            string Sourcefile = Path.Combine(getPathLocalPrintLableDoc, "result" + ".docx");
-            string destinationFile = Path.Combine(getPathLocalPrintLableDoc, "result2" + ".docx");
-            SearchAndReplace(Sourcefile);
+            _resultSer.getResultPDF(SchedualId , StudenId, StdID);
             return Ok();
         }
         catch (Exception ex)
@@ -45,32 +37,53 @@ public class ResultController : ControllerBase
         }
     }
 
-    static void SearchAndReplace(string document)
+    [HttpPost]
+    [Route("InsertUpdateResultMarks")]
+    public async Task<IActionResult> InsertUpdateResultMarks([FromBody]ManageBackend.Models.StudentResultMap inputdto)
     {
-        using (WordprocessingDocument wordDoc = WordprocessingDocument.Open(document, true))
+        var result = await _resultSer.InsertUpdateResultMarks(inputdto);
+        if (result)
         {
-            string? docText = null;
-
-
-            if (wordDoc.MainDocumentPart is null)
-            {
-                throw new ArgumentNullException("MainDocumentPart and/or Body is null.");
-            }
-
-            using (StreamReader sr = new StreamReader(wordDoc.MainDocumentPart.GetStream()))
-            {
-                docText = sr.ReadToEnd();
-            }
-
-            Regex regexText = new Regex("StudentName");
-            docText = regexText.Replace(docText, "Hi Everyone!");
-
-            using (StreamWriter sw = new StreamWriter(wordDoc.MainDocumentPart.GetStream(FileMode.Create)))
-            {
-                sw.Write(docText);
-            }
+            return Ok(new { success = true, message = "Result Configration Saved successfully", });
+        }
+        else
+        {
+            return BadRequest();
         }
     }
+
+    [HttpPost]
+    [Route("InsertUpdateResult")]
+    public async Task<IActionResult> InsertUpdateResult([FromBody] List<ManageBackend.Models.Result> results)
+    {
+        await _resultSer.InsertUpdateResult(results);
+        return Ok();
+    }
+
+    [HttpGet]
+    [Route("GetResultMarks")]
+    public async Task<IActionResult> GetResultMarks([FromQuery] int StdId , [FromQuery] int SchedualId)
+    {
+        var Marsks = await _resultSer.GetResultMarks(StdId, SchedualId);
+        if (Marsks != null)
+        {
+            return Ok(Marsks);
+        }
+        else
+        {
+            return BadRequest();
+        }
+    }
+
+    [HttpGet]
+    [Route("GetAllResults")]
+    public async Task<IActionResult> GetAllResults(int stdId ,int SchedualID)
+    {
+        var results = await _resultSer.GetAllStudentResult(stdId, SchedualID);
+        return Ok(results);
+    }
+
+   
 
 
 }
