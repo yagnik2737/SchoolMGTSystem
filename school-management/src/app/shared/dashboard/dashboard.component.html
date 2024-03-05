@@ -89,10 +89,10 @@
     <div class="col-lg-6">
       <div class="card card-chart">
         <div class="card-body">
-          <h2 class="card-category ms-2">
-            <i class="fas fa-university"></i>&nbsp;&nbsp;
-            <span>Student Detail</span>
-          </h2>
+          <h5 style="font-family: ui-serif; color: darkblue">
+            <img height="26px" src="assets/images/school.png" alt="" /> &nbsp;
+            <span class="mt-1">Student Detail</span>
+          </h5>
 
           <div class="chart-area">
             <ngx-charts-bar-horizontal
@@ -126,11 +126,14 @@
     <div class="col-lg-6">
       <div class="card card-chart" style="height: 310px">
         <div class="card-body">
-          <h2 class="card-category">
-            <img src="assets/images/noticeBoard_icon.png" alt="" /> &nbsp;
-            School Updates & Alerts.
-          </h2>
-          <hr />
+          <h5 class="mt-1" style="font-family: ui-serif; color: darkblue">
+            <img
+              height="26px"
+              src="assets/images/noticeBoard_icon.png"
+              alt=""
+            />
+            &nbsp;<span class="mt-1">School Updates & Alerts.</span>
+          </h5>
 
           <div class="scrow">
             <!-- <div  *ngFor="let card of NoticeList;">
@@ -165,26 +168,71 @@
             <img src="assets/images/holidays_icon.png" alt="" /> &nbsp; Holiday
             Calendar
           </h5>
-          <hr />
         </div>
-        <div class="scrow">
-          <!-- <div  *ngFor="let card of HolidayList;">
-            <div class="d-flex flex-row">
-              <div class="d-flex flex-row "style="margin-left: 17px;padding-top: 6px;padding-bottom: 14px;">
-                <img src="assets/images/right-arrow.png" alt=""> &nbsp;
-              </div>
-              <div style="margin-left: 8px;">
-                <h5>{{card.holidayName}}</h5>
-                <h5> {{card.startDate | date: 'd/M/y' }}</h5>
-              </div>
-            </div>
-            <hr>
-          </div> -->
+
+        <div style="display: flex">
+          <div style="position: sticky; bottom: 0px; top: 0px">
+            <dx-calendar
+              class="p-2"
+              style="pointer-events: none; background-color: aliceblue"
+              #calendar
+              [showWeekNumbers]="false"
+              [disabled]="false"
+              [firstDayOfWeek]="0"
+              [zoomLevel]="zoomLevels[0]"
+              [cellTemplate]="'custom'"
+              weekNumberRule="auto"
+            >
+              <span
+                *dxTemplate="let cell of 'custom'"
+                [ngClass]="getCellCssClass(cell)"
+              >
+                {{ cell.text }}
+              </span>
+            </dx-calendar>
+          </div>
+
+          <div>
+            <dx-scroll-view>
+              <ng-container *ngFor="let card of dtsHoliday">
+                <div
+                  class="d-flex flex-row align-items-center my-2"
+                  style="min-width: 300px"
+                >
+                  <div
+                    class="d-flex flex-row"
+                    style="
+                      margin-left: 17px;
+                      padding-top: 6px;
+                      padding-bottom: 14px;
+                    "
+                  >
+                    <img src="assets/images/right-arrow.png" alt="" /> &nbsp;
+                  </div>
+                  <div style="margin-left: 8px">
+                    <h5>{{ card.holidayName }}</h5>
+                    <h6>
+                      {{ card.startDate | date : "d/M/y" }}
+                      <span
+                        *ngIf="
+                          card.endDate != null &&
+                          isDateMatch(card.startDate, card.endDate)
+                        "
+                        >To {{ card.endDate | date : "d/M/y" }}
+                      </span>
+                    </h6>
+                  </div>
+                </div>
+                <hr style="margin: 0px" />
+              </ng-container>
+            </dx-scroll-view>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <!-- <div class="row">
+
+  <div class="row mt-2">
     <div class="col-xl-3 col-sm-6 col-12">
       <div class="card flex-fill fb sm-box flex-right">
         <div class="social-likes">
@@ -192,7 +240,11 @@
           <h6>50,095</h6>
         </div>
         <div class="social-boxs fbbox">
-          <img class="fbboximg"  src="../../../assets/images/icon-facebook.png" alt="Social Icon">
+          <img
+            class="fbboximg"
+            src="../../../assets/images/icon-facebook.png"
+            alt="Social Icon"
+          />
         </div>
       </div>
     </div>
@@ -203,7 +255,10 @@
           <h6>48,596</h6>
         </div>
         <div class="social-boxs">
-          <img src="../../../assets/images/icon-twitter.png" alt="Social Icon">
+          <img
+            src="../../../assets/images/icon-twitter.png"
+            alt="Social Icon"
+          />
         </div>
       </div>
     </div>
@@ -214,7 +269,10 @@
           <h6>52,085</h6>
         </div>
         <div class="social-boxs">
-          <img src="../../../assets/images/icon-instagram.png" alt="Social Icon">
+          <img
+            src="../../../assets/images/icon-instagram.png"
+            alt="Social Icon"
+          />
         </div>
       </div>
     </div>
@@ -225,9 +283,12 @@
           <h6>69,050</h6>
         </div>
         <div class="social-boxs">
-          <img src="../../../assets/images/icon-linkedIn.png" alt="Social Icon">
+          <img
+            src="../../../assets/images/icon-linkedIn.png"
+            alt="Social Icon"
+          />
         </div>
       </div>
     </div>
-  </div> -->
+  </div>
 </div>

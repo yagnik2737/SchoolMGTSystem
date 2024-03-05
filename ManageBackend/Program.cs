@@ -6,6 +6,7 @@ using ManageBackend.Services.ExamShedual;
 using ManageBackend.Services.Gallary;
 using ManageBackend.Services.Holiday;
 using ManageBackend.Services.NoticeBoard;
+using ManageBackend.Services.Results;
 using ManageBackend.Services.Standards;
 using ManageBackend.Services.Students;
 using ManageBackend.Services.Subjects;
@@ -101,6 +102,7 @@ namespace ManageBackend
             builder.Services.AddScoped<IExamShedualService ,ExamSchedualService>();
             builder.Services.AddScoped<INoticeboardService, NoticeboardService>();
             builder.Services.AddScoped<IHolidayService , HolidayService>();
+            builder.Services.AddScoped<IResultService, resultService>(); 
 
             var app = builder.Build();
 

@@ -1,0 +1,32 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Results</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div *dxTemplate>
+        <div class="pull-right">
+          <dx-button
+            text="Add Result"
+            type="default"
+            (onClick)="onAddResult()"
+            [disabled]="isDataProcessing == true"
+            [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+          >
+          </dx-button>
+        </div>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+
+<ng-template #componentContainer></ng-template>

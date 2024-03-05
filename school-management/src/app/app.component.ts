@@ -77,4 +77,6 @@ export class AppComponent {
   isAuthenticated() {
     return this.authSer.isLogin;
   }
+
+ 
 }

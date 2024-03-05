@@ -77,7 +77,6 @@ import { DashboardComponent } from './shared/dashboard/dashboard.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { TeacherDetailComponent } from './pages/Admin/Teacher/Detail/teacher-detail.component';
 import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
-import { ResultComponent } from './pages/Admin/result/result.component';
 import { NgxTypedJsModule } from 'ngx-typed-js';
 import { StudentProfileComponent } from './pages/Admin/Students/student-profile/student-profile.component';
 import { TeacherProfileComponent } from './pages/Admin/Teacher/teacher-profile/teacher-profile.component';
@@ -85,6 +84,9 @@ import { StandardComponent } from './pages/Admin/standard/standard.component';
 import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/notice-list.component';
 import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
 import { HolidayDetailComponent } from './pages/Admin/Holiday/holiday-detail/holiday-detail.component';
+import { WhatsappUsComponent } from './shared/whatsapp-us/whatsapp-us.component';
+import { ResultListComponent } from './pages/Admin/results/result-list/result-list.component';
+import { ResultMarkConfigComponent } from './pages/Admin/results/result-mark-config/result-mark-config.component';
 import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-details/notice-details.component';
 
 @NgModule({
@@ -110,7 +112,6 @@ import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-detail
     EshedualAttechComponent,
     TeacherDetailComponent,
     TeacherListComponent,
-    ResultComponent,
     ProfileComponent,
     ChangePasswordComponent,
     HomeComponent,
@@ -122,6 +123,9 @@ import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-detail
     HolidayListComponent,
     HolidayDetailComponent,
     NoticeDetailsComponent,
+    WhatsappUsComponent,
+    ResultListComponent,
+    ResultMarkConfigComponent,
   ],
   imports: [
     DevExtremeModule,

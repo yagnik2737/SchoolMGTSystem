@@ -2,7 +2,7 @@
   [shading]="false" [toolbarItems]="popupToolbarItems" [(visible)]="popupVisible" (onHidden)="onPopupHidden($event)">
   <dxo-animation [hide]="hideAnimation" [show]="showAnimation"> </dxo-animation>
 
-  <dx-scroll-view *dxTemplate="let data of 'content'" class="d-con-popup-content">
+  <dx-scroll-view *dxTemplate="let data of 'content'" class="dx-pop-content">
     <form [formGroup]="rForm">
       <dx-form #frmTeacherDetails labelMode="floatingMode" [colCount]="3" class="d-profile-setting">
         <dxi-item itemType="group" cssClass="first-group">

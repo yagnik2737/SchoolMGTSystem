@@ -16,6 +16,7 @@ import { StudentProfileComponent } from './pages/Admin/Students/student-profile/
 import { TeacherProfileComponent } from './pages/Admin/Teacher/teacher-profile/teacher-profile.component';
 import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/notice-list.component';
 import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
+import { ResultListComponent } from './pages/Admin/results/result-list/result-list.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -88,6 +89,11 @@ const routes: Routes = [
   {
     path: 'teacher-profile',
     component: TeacherProfileComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'student-result',
+    component: ResultListComponent,
     canActivate: [AuthGuardService],
   },
 ];

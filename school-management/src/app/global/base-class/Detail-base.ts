@@ -45,7 +45,7 @@ export abstract class DetailBase {
   public popupTitle;
   public isDataSaved = false;
   public popupVisible = false;
-  public minWidth = 515;
+  public minWidth = 325;
   public minHeight = 253;
 
   protected isChangesDiscarded = false;
@@ -233,6 +233,4 @@ export abstract class DetailBase {
         }
       });
   }
-
-  
 }

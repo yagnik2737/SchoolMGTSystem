@@ -19,7 +19,7 @@ namespace ManageBackend.Controllers
         public async Task<IActionResult> GetAllHoliday()
         {
             var holidays = await _holidayService.getAllHoliday();
-            return Ok(holidays);    
+            return Ok(holidays);
         }
 
         [HttpDelete]
@@ -44,43 +44,52 @@ namespace ManageBackend.Controllers
         }
 
         [HttpPost("InsertUpdate")]
-        public async Task<IActionResult> InsertUpdate([FromBody]ManageBackend.Models.Holiday inputDTO)
+        public async Task<IActionResult> InsertUpdate([FromBody] ManageBackend.Models.Holiday inputDTO)
         {
 
-                try
+            try
+            {
+                if (inputDTO.Id > 0)
                 {
-                    if (inputDTO.Id > 0)
-                    {
-                        var result = await _holidayService.UpdateHoliday(inputDTO);
+                    var result = await _holidayService.UpdateHoliday(inputDTO);
 
-                        if (result != null)
-                        {
-                            return Ok(new { success = true, message = "Holiday Updated successfully", });
-                        }
-                        else
-                        {
-                            return BadRequest();
-                        }
+                    if (result != null)
+                    {
+                        return Ok(new { success = true, message = "Holiday Updated successfully", });
                     }
                     else
                     {
-                        var result = await _holidayService.AddHoliday(inputDTO);
-
-                        if (result != null)
-                        {
-                            return Ok(new { success = true, message = "Holiday created successfully", });
-                        }
-                        else
-                        {
-                            return BadRequest();
-                        }
+                        return BadRequest();
                     }
                 }
-                catch (Exception e)
+                else
                 {
-                    return BadRequest(e);
-                }
+                    var result = await _holidayService.AddHoliday(inputDTO);
 
+                    if (result != null)
+                    {
+                        return Ok(new { success = true, message = "Holiday created successfully", });
+                    }
+                    else
+                    {
+                        return BadRequest();
+                    }
+                }
             }
+            catch (Exception e)
+            {
+                return BadRequest(e);
+            }
+
         }
+
+        [HttpGet("GetForDashboard")]
+        public async Task<IActionResult> GetForDashboard()
+        {
+            var holidays = await _holidayService.getHolidayForDashboard();
+            return Ok(holidays);
+        }
+    }
+
+   
 }

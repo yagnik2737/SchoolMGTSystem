@@ -155,9 +155,7 @@ export class StudentListComponent extends ListBase implements OnInit {
           this.service.deletestudent(id).subscribe((res: any) => {
             if (res.success) {
               this.TogglegridLoadingPanel(false);
-              CustomDialogHelper.notifySuccessMsg(
-                'Student Deleted Successfully'
-              );
+              CustomDialogHelper.notifySuccessMsg(res.message);
               this.getStudent();
             }
           });

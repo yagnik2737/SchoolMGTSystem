@@ -1,7 +1,8 @@
 import { Component, ComponentFactoryResolver, HostListener, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
+import { HolidayService } from '../service/holiday.service';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
 import { GlobalClass } from 'src/app/global/helpers/globalClass';
 import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
@@ -9,19 +10,21 @@ import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 @Component({
   selector: 'app-holiday-detail',
   templateUrl: './holiday-detail.component.html',
-  styleUrls: ['./holiday-detail.component.scss']
+  styleUrls: ['./holiday-detail.component.scss'],
 })
 export class HolidayDetailComponent extends DetailBase implements OnInit {
-  rForm:FormGroup;
+  rForm: FormGroup;
   public popupToolbarItems: any[];
   now: Date = new Date();
   min: Date = new Date(1980, 0, 1);
-  constructor(private componentFactoryResolver: ComponentFactoryResolver,
+  constructor(
+    private componentFactoryResolver: ComponentFactoryResolver,
     public spinnerser: NgxSpinnerService,
     public fb: FormBuilder,
     public global: GlobalClass,
-    public dialoghelper: CustomDialogHelper){
-    super(spinnerser)
+    private holidayser: HolidayService
+  ) {
+    super(spinnerser);
   }
   ngOnInit(): void {
     this.rForm = this.fb.group({
@@ -30,10 +33,35 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
       startDate: new FormControl(null),
       endDate: new FormControl(null),
       isActive: new FormControl(true),
-      createdDate: new FormControl(null)
+      createdDate: new FormControl(null),
     });
     this.initPopupToolbarItems();
+    this.onPopupInitialized();
+  }
+
+  holidayID: any;
+
+  initData() {
+    this.InitForm();
+    if (this.holidayID != null) {
+      this.holidayser.getSingleHoliday(this.holidayID).subscribe((res) => {
+        this.global.set_Value_From_Object_To_rForm(res, this.rForm);
+      });
+    } else {
+      this.popupVisible = true;
+    }
     this.popupVisible = true;
+  }
+
+  InitForm() {
+    this.rForm = this.fb.group({
+      id: [0],
+      holidayName: [null, Validators.required],
+      startDate: [null, Validators.required],
+      endDate: [null],
+      isActive: [true],
+      createdDate: [new Date()],
+    });
   }
 
   private initPopupToolbarItems(): void {
@@ -57,10 +85,13 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
     );
   }
 
-  onBtnCancelClick = () => {
-    this.popupVisible = false;
-    this.isChangesDiscarded = true;
-  };
+  public minTo: Date = new Date();
+
+  public onFromValueChanged(e) {
+    if (e.value) {
+      this.minTo = e.value;
+    }
+  }
 
   onBtnSaveClick = () => {
     this.onSave();
@@ -70,48 +101,37 @@ export class HolidayDetailComponent extends DetailBase implements OnInit {
 
   onSave = () => {
     if (super.isFormValid(this.rForm)) {
-      this.ToggleLoadingPanel(true);
-      this.isDataProcessing = true;
-
-      // let object = {
-      //   studentObj: this.rForm.value,
-      //   attchmentObj: this.DocForm.value,
-      // };
-
-      // this.service.InsertUpdateStudent(object).subscribe(
-      //   (res: any) => {
-      //     if (res.success) {
-      //       this.isDataProcessing = false;
-      //       super.ToggleLoadingPanel(false);
-      //       this.isDataSaved = true;
-      //       this.popupVisible = false;
-      //       CustomDialogHelper.notifySuccessMsg(res.message);
-      //     }
-      //   },
-      //   (error) => {
-      //     this.ToggleLoadingPanel(false);
-      //     CustomDialogHelper.notifyErrorMsg(error);
-      //   }
-      // );
+      super.ToggleLoadingPanel(true);
+      this.holidayser
+        .InsertUpdateHoliday(this.rForm.value)
+        .subscribe((res: any) => {
+          if (res.success) {
+            super.ToggleLoadingPanel(false);
+            this.popupVisible = false;
+            this.isDataSaved = true;
+            CustomDialogHelper.notifySuccessMsg(res.message);
+          }
+        });
     } else {
-      CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields');
+      CustomDialogHelper.notifyErrorMsg('Please Fill all required Fields !!');
     }
   };
 
+  onBtnCancelClick = () => {
+    this.popupVisible = false;
+  };
+
   @HostListener('window:resize', ['$event'])
-  public onLookupPopupInitialized(e) {
+  onPopupInitialized() {
     if (window.innerWidth > 767 && window.innerWidth < 991) {
-      this.popupWidth = 300;
+      this.popupWidth = 500;
       this.popupHeight = 'auto';
-    }
-    else if (window.innerWidth > 991) {
-      this.popupWidth = 600;
+    } else if (window.innerWidth > 991) {
+      this.popupWidth = 800;
       this.popupHeight = 'auto';
-    }
-    else {
+    } else {
       this.popupWidth = window.innerWidth - 15;
       this.popupHeight = 'auto';
     }
   }
-
 }
