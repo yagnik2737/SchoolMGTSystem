@@ -77,13 +77,13 @@ import { DashboardComponent } from './shared/dashboard/dashboard.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { TeacherDetailComponent } from './pages/Admin/Teacher/Detail/teacher-detail.component';
 import { TeacherListComponent } from './pages/Admin/Teacher/List/teacher-list.component';
-import { ResultComponent } from './pages/Admin/result/result.component';
 import { NgxTypedJsModule } from 'ngx-typed-js';
 import { StudentProfileComponent } from './pages/Admin/Students/student-profile/student-profile.component';
 import { TeacherProfileComponent } from './pages/Admin/Teacher/teacher-profile/teacher-profile.component';
 import { StandardComponent } from './pages/Admin/standard/standard.component';
 import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/notice-list.component';
 import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
+import { HolidayDetailComponent } from './pages/Admin/Holiday/holiday-detail/holiday-detail.component';
 
 @NgModule({
   declarations: [
@@ -108,7 +108,6 @@ import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday
     EshedualAttechComponent,
     TeacherDetailComponent,
     TeacherListComponent,
-    ResultComponent,
     ProfileComponent,
     ChangePasswordComponent,
     HomeComponent,
@@ -118,6 +117,7 @@ import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday
     StandardComponent,
     NoticeListComponent,
     HolidayListComponent,
+    HolidayDetailComponent,
   ],
   imports: [
     DevExtremeModule,
