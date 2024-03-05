@@ -1,0 +1,71 @@
+<dx-popup class="d-con-pop" [(visible)]="popupVisible" [toolbarItems]="popupToolbarItems" width="700" height="400"
+    [title]="popupTitle" [dragEnabled]="true" [resizeEnabled]="true" (onHidden)="onPopupHidden($event)">
+    <form [formGroup]="rForm">
+        <dx-form #frmStudentDetails labelMode="floatingMode" [colCount]="1" class="d-profile-setting">
+                <dxi-item>
+                    <dx-text-box label="Caption *" formControlName="noticeTitle">
+                        <dx-validator>
+                          <dxi-validation-rule
+                            type="required"
+                            message="Caption is required."
+                          >
+                          </dxi-validation-rule>
+                        </dx-validator>
+                      </dx-text-box>
+            </dxi-item>
+            <dxi-item>
+                <dx-text-area
+                  height="60"
+                  maxLength="85"
+                  label="Notice *"
+                  formControlName="notice"
+                  [autoResizeEnabled]="false"
+                  ><dx-validator>
+                    <dxi-validation-rule
+                      type="required"
+                      message="Notice is required."
+                    >
+                    </dxi-validation-rule
+                  ></dx-validator>
+                </dx-text-area>
+              </dxi-item>
+
+              <dxi-item itemType="group" [colCount]="2">
+                <dxi-item>
+                  <dx-date-box
+                    type="date"
+                    displayFormat="dd/MM/yyyy"
+                    label="Notice Date*"
+                    formControlName="noticeDate"
+                  >
+                    <dx-validator>
+                      <dxi-validation-rule
+                        type="required"
+                        message="Notice Date is required."
+                      >
+                      </dxi-validation-rule
+                    ></dx-validator>
+                  </dx-date-box>
+                </dxi-item>
+    
+                <dxi-item>
+                    <dx-date-box
+                      type="date"
+                      displayFormat="dd/MM/yyyy"
+                      label="End Date *"
+                      formControlName="endDate"
+                    >
+                      <dx-validator>
+                        <dxi-validation-rule
+                          type="required"
+                          message="Notice End Date is required."
+                        >
+                        </dxi-validation-rule
+                      ></dx-validator>
+                    </dx-date-box>
+                  </dxi-item>
+              </dxi-item>
+        </dx-form>
+    </form>
+</dx-popup>
+<ng-template #componentContainer></ng-template>

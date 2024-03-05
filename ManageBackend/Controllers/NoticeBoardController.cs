@@ -51,8 +51,8 @@ namespace ManageBackend.Controllers
 
         }
 
-        [HttpPost("InsertUpdateNOtice")]
-        public async Task<IActionResult> DeleteSingleNoticeBoard(ManageBackend.Models.NoticeBoard notice)
+        [HttpPost("InsertUpdateNotice")]
+        public async Task<IActionResult> InsertUpdateNotice(ManageBackend.Models.NoticeBoard notice)
         {
             try
             {

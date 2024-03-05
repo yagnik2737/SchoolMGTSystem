@@ -10,14 +10,14 @@ export class NoticeBoardService extends ServiceBase {
   private readonly defaultURL = this.apiUrlDomain;
   private readonly getAllStudentURL = this.defaultURL + 'NoticeBoard/';
   private readonly getByIdURL = this.defaultURL + 'NoticeBoard/GetSingleNotice/';
-  private readonly InsertUpdateNoticeURL = this.defaultURL + 'NoticeBoard/InsertUpdateNOtice/';
+  private readonly InsertUpdateNoticeURL = this.defaultURL + 'NoticeBoard/InsertUpdateNotice/';
 
   constructor(private http: HttpClient) {
     super();
   }
 
   getSingleNotice(id: any) {
-    return this.http.get(this.getByIdURL + `${id}`);
+    return this.http.get(this.getByIdURL + `?id=${id}`);
   }
 
   getAllNotice() {

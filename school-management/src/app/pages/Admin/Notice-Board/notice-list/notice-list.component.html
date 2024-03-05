@@ -1,5 +1,36 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Notice Board</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div *dxTemplate>
+        <div class="pull-right">
+          <dx-button
+            text="Add Notice"
+            type="default"
+            (onClick)="onAddNotice()"
+            [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+          >
+          </dx-button>
+        </div>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+
 <dx-accordion [dataSource]="AccordianTitle" [collapsible]="true" [multiple]="true" [animationDuration]="300"
-  (onSelectionChanged)="onAccordionClick($event)" [selectedItems]="[AccordianTitle[0]]" id="accordion-container">
+ [selectedItems]="[AccordianTitle[0]]" id="accordion-container">
+
   <div *dxTemplate="let title of 'title'">
     <h4>{{ title.name }}</h4>
   </div>
@@ -14,10 +45,10 @@
                   <div 
                     class="activity-item-badge">{{log.createdDate |date:'MMM, dd'}}
                   </div>
-                  <div class="activity-item">
+                  <div class="activity-item" (dblclick)="onAccordionClick(log)">
                     <div class="activity-item-meta">
                       <div class="activity-user activity-ismember">
-                        <strong>{{log.actionBy|slice:0:1}}</strong>
+                        <strong>{{log.createdBy | uppercase | slice:0:1 }}</strong>
                       </div>
 
                       <div class="activity-summary">
@@ -49,3 +80,4 @@
     </div>
   </div>
 </dx-accordion>
+<ng-template #componentContainer></ng-template>

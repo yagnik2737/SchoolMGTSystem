@@ -48,21 +48,21 @@ namespace ManageBackend.Services.NoticeBoard
             return notice;
         }
 
-        public async Task<ManageBackend.Models.NoticeBoard> AddNoticeBoard(ManageBackend.Models.NoticeBoard inputdto)
+        public async Task<ManageBackend.Models.NoticeBoard> AddNoticeBoard(ManageBackend.Models.NoticeBoard addData)
         {
-            inputdto.CreatedDate = DateTime.Now;
-            await _context.NoticeBoards.AddAsync(inputdto);
-            _context.SaveChangesAsync();
-            return inputdto;
+            addData.CreatedDate = DateTime.Now;
+            await _context.NoticeBoards.AddAsync(addData);
+            await _context.SaveChangesAsync();
+            return addData;
         }
 
-        public async Task<ManageBackend.Models.NoticeBoard> updateNotice(ManageBackend.Models.NoticeBoard inputdto)
+        public async Task<ManageBackend.Models.NoticeBoard> updateNotice(ManageBackend.Models.NoticeBoard updateData)
         {
-          var notice = await _context.NoticeBoards.Where(n => n.Id == inputdto.Id).FirstOrDefaultAsync();
+          var notice = await _context.NoticeBoards.Where(n => n.Id == updateData.Id).AsNoTracking().FirstOrDefaultAsync();
           if(notice != null) {
-                _context.Update(inputdto);
-                _context.SaveChangesAsync();
-                 return inputdto;
+               _context.NoticeBoards.Update(updateData);
+               await _context.SaveChangesAsync();
+               return updateData;
             }
             else
             {
@@ -75,8 +75,8 @@ namespace ManageBackend.Services.NoticeBoard
             var notice = await _context.NoticeBoards.Where(n => n.Id == noticeId).FirstOrDefaultAsync();
             if (notice != null)
             {
-                _context.Remove(notice);
-                _context.SaveChangesAsync();
+                _context.NoticeBoards.Remove(notice);
+                await _context.SaveChangesAsync();
                 return true;
             }
             else
