@@ -77,9 +77,9 @@ public class ResultController : ControllerBase
 
     [HttpGet]
     [Route("GetAllResults")]
-    public async Task<IActionResult> GetAllResults(int stdId ,int SchedualID)
+    public async Task<IActionResult> GetAllResults(int stdId ,int SchedualID , int TotalMarks)
     {
-        var results = await _resultSer.GetAllStudentResult(stdId, SchedualID);
+        var results = await _resultSer.GetAllStudentResult(stdId, SchedualID , TotalMarks);
         return Ok(results);
     }
 

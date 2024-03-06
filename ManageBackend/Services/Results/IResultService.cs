@@ -6,7 +6,7 @@ namespace ManageBackend.Services.Results
     {
         public Task<bool> InsertUpdateResultMarks(StudentResultMap inputdto);
         public Task<dynamic> GetResultMarks(int stdId, int SchedualId);
-        public Task<List<ManageBackend.Models.Result>> GetAllStudentResult(int StdId, int SchedualId);
+        public Task<List<ManageBackend.Models.Result>> GetAllStudentResult(int StdId, int SchedualId , int TotalMarks);
         public Task<bool> InsertUpdateResult(List<ManageBackend.Models.Result> ResultsList);
         public void getResultPDF(int SchedualId, int studentId, int standardId);
     }
