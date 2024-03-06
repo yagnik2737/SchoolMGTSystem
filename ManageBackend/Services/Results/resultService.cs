@@ -3,6 +3,7 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.InkML;
 using DocumentFormat.OpenXml.Packaging;
 using ManageBackend.Models;
+using ManageBackend.Services.Subjects;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Cryptography;
@@ -15,8 +16,10 @@ namespace ManageBackend.Services.Results
         private static string _pathLabReportTempDoc;
 
         public readonly Sem6DbContext _context;
-        public resultService(Sem6DbContext context)
+        public readonly ISubjectService _subser;
+        public resultService(Sem6DbContext context , ISubjectService subser)
         {
+            _subser = subser;
             _context = context;
         }
 
@@ -138,10 +141,36 @@ namespace ManageBackend.Services.Results
             }
         }
 
-        public async Task<ManageBackend.Models.StudentResultMap> GetResultMarks(int stdId, int SchedualId)
+        public async Task<dynamic> GetResultMarks(int stdId, int SchedualId)
         {
             var ResultMarks = await _context.StudentResultMaps.Where(r => r.StdId == stdId && r.SchedualId == SchedualId).FirstOrDefaultAsync();
-            return ResultMarks;
+            if(ResultMarks != null)
+            {
+                return ResultMarks;
+            }else
+            {
+            var List = await _subser.GetSubjectbyStandId(stdId);
+                    var resmap = new
+                    {
+                        SchedualId = SchedualId,
+                        StdId = stdId,
+                        S1id = List.Count >= 1 ?  List[0].Id : 0,
+                        S1tmarks = 0,
+                        S2id = List.Count >= 2 ? List[1].Id : 0,
+                        S2tmarks = 0,
+                        S3id = List.Count >= 3 ? List[2].Id : 0,
+                        S3tmarks = 0,
+                        S4id = List.Count >= 4 ? List[3].Id : 0,
+                        S4tmarks = 0,
+                        S5id = List.Count >= 5 ? List[4].Id : 0,
+                        S5tmarks = 0,
+                        S6id = List.Count >= 6 ? List[5].Id : 0,
+                        S6tmarks = 0,
+                        S7id = List.Count >= 7 ? List[6].Id : 0,
+                        S7tmarks = 0
+                    };
+                    return resmap;
+            }
         }
 
         public async Task<List<ManageBackend.Models.Result>> GetAllStudentResult(int StdId, int SchedualId)
