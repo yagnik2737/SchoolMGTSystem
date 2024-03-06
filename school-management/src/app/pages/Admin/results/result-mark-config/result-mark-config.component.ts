@@ -1,6 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
+import { StandardService } from '../../standard/service/standard.service';
+import { EShedualService } from '../../Exam-Schedual/services/eshedual.service';
+import { forkJoin } from 'rxjs';
+import { SubjectService } from '../../subject/service/subject.service';
+import { ResultService } from '../result.service';
+import { FormBuilder, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-result-mark-config',
@@ -8,14 +15,81 @@ import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
   styleUrls: ['./result-mark-config.component.scss'],
 })
 export class ResultMarkConfigComponent extends DetailBase implements OnInit {
+  TotalMarks: any = 0;
+  dtsstd: Array<any> = [];
+  dtsSchedual: Array<any> = [];
+  dtsSub: Array<any> = [];
+  dtsSubjects: Array<any> = [];
   ngOnInit(): void {
     this.initPopupToolbarItems();
+    this.rForm.controls['stdId'].valueChanges.subscribe((res: any) => {
+      this.getMarksValue();
+    });
+    this.rForm.controls['schedualId'].valueChanges.subscribe((res: any) => {
+      this.getMarksValue();
+    });
   }
 
+  getMarksValue() {
+    if (
+      this.rForm.controls['stdId'].value != null &&
+      this.rForm.controls['schedualId'].value != null
+    ) {
+      this.dtsSub = [];
+      this.resservice
+        .getResultMarks(
+          this.rForm.controls['stdId'].value,
+          this.rForm.controls['schedualId'].value
+        )
+        .subscribe((res: any) => {
+          for (var i = 1; i < 8; i++) {
+            console.log(res[`s${i}id`], res[`s${1}tmarks`]);
+            var subDetail = {
+              sid: res[`s${i}id`],
+              smark: res[`s${1}tmarks`],
+            };
+            this.dtsSub.push(subDetail);
+          }
+          console.log(this.dtsSub);
+        });
+    }
+  }
+
+  constructor(
+    private ngxspinner: NgxSpinnerService,
+    private stdser: StandardService,
+    private schedualser: EShedualService,
+    private resservice: ResultService,
+    private subservice: SubjectService,
+    private fb: FormBuilder
+  ) {
+    super(ngxspinner);
+  }
+
+  rForm = this.fb.group({
+    schedualId: [null, Validators.required],
+    stdId: [null, Validators.required],
+    isPublished: [false],
+  });
+
   InitEditors() {
+    var datasource = [
+      this.stdser.getAllStandards(),
+      this.schedualser.getAllScheduals(),
+      this.subservice.getAllSubject(),
+    ];
+    forkJoin(datasource).subscribe((res: any) => {
+      this.dtsstd = res[0];
+      this.dtsSchedual = res[1];
+      this.dtsSubjects = res[2];
+    });
     this.popupVisible = true;
   }
   public popupToolbarItems: any[];
+  public customizeValue(data) {
+    this.TotalMarks = data.value;
+    return `Total Marks : ${data.value}`;
+  }
 
   private initPopupToolbarItems(): void {
     this.popupToolbarItems = super.getTrowserToolbarItems(
@@ -43,5 +117,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
     this.popupVisible = false;
   };
 
-  onBtnSaveClick = () => {};
+  onBtnSaveClick = () => {
+    console.log(this.dtsSub);
+  };
 }
