@@ -173,7 +173,7 @@ namespace ManageBackend.Services.Results
             }
         }
 
-        public async Task<List<ManageBackend.Models.Result>> GetAllStudentResult(int StdId, int SchedualId)
+        public async Task<List<ManageBackend.Models.Result>> GetAllStudentResult(int StdId, int SchedualId , int Totalmarks)
         {
             //var ResCount = await _context.Results.Where(r => r.ResultId == StdId && r.SchedualId == SchedualId).CountAsync();
             //if(ResCount > 0)
@@ -193,7 +193,7 @@ namespace ManageBackend.Services.Results
                                    M5 = res.M5 == null ? 0 : res.M5,
                                    M6 = res.M6 == null ? 0 : res.M6,
                                    M7 = res.M7 == null ? 0 : res.M7,
-                                   TotalMarks = res.TotalMarks == null ? 0 : res.TotalMarks,
+                                   TotalMarks =  Totalmarks ,
                                    ObtainMarks = res.ObtainMarks == null ? 0 : res.ObtainMarks,
                                    Grad = res.Grad == null ? "E" : res.Grad,
                                }).ToListAsync();
