@@ -137,6 +137,8 @@ public partial class Sem6DbContext : DbContext
             entity.ToTable("NoticeBoard");
 
             entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+            entity.Property(e => e.EndDate).HasColumnType("datetime");
+            entity.Property(e => e.NoticeDate).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<Result>(entity =>
@@ -206,9 +208,7 @@ public partial class Sem6DbContext : DbContext
 
         modelBuilder.Entity<StudentResultMap>(entity =>
         {
-            entity
-                .HasNoKey()
-                .ToTable("StudentResultMap");
+            entity.ToTable("StudentResultMap");
 
             entity.Property(e => e.CreatedDate).HasColumnType("datetime");
             entity.Property(e => e.S1id).HasColumnName("S1Id");

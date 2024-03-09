@@ -286,3 +286,15 @@ D:\angular\BCA SEM-6 Project\ManageBackend\bin\Debug\net8.0\System.IO.Packaging.
 D:\FinalProject\ManageBackend\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
 D:\FinalProject\ManageBackend\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
 D:\FinalProject\ManageBackend\bin\Debug\net8.0\System.IO.Packaging.dll
+D:\angular\BCA SEM-6 Project\Managebackend\bin\Debug\net8.0\HarfBuzzSharp.dll
+D:\angular\BCA SEM-6 Project\Managebackend\bin\Debug\net8.0\Spire.Doc.dll
+D:\angular\BCA SEM-6 Project\Managebackend\bin\Debug\net8.0\runtimes\osx\native\libHarfBuzzSharp.dylib
+D:\angular\BCA SEM-6 Project\Managebackend\bin\Debug\net8.0\runtimes\win-arm64\native\libHarfBuzzSharp.dll
+D:\angular\BCA SEM-6 Project\Managebackend\bin\Debug\net8.0\runtimes\win-x64\native\libHarfBuzzSharp.dll
+D:\angular\BCA SEM-6 Project\Managebackend\bin\Debug\net8.0\runtimes\win-x86\native\libHarfBuzzSharp.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\HarfBuzzSharp.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\Spire.Doc.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\runtimes\osx\native\libHarfBuzzSharp.dylib
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\runtimes\win-arm64\native\libHarfBuzzSharp.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\runtimes\win-x64\native\libHarfBuzzSharp.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\runtimes\win-x86\native\libHarfBuzzSharp.dll

@@ -1,0 +1,62 @@
+<!-- <div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Exam Activities</h2>
+      </div>
+    </dxi-item>
+    <dxi-item> </dxi-item>
+  </dx-form>
+</div> -->
+<dx-form [colCount]="2">
+  <dxi-item>
+    <dx-select-box
+      valueExpr="schedualId"
+      displayExpr="schedualName"
+      label="Schedual *"
+      [items]="dtsschedual"
+      [(ngModel)]="schedual"
+      ><dx-validator>
+        <dxi-validation-rule type="required" message="Schedual is required.">
+        </dxi-validation-rule
+      ></dx-validator>
+      ></dx-select-box
+    >
+  </dxi-item>
+  <dxi-item>
+    <dx-select-box
+      valueExpr="id"
+      displayExpr="name"
+      label="Document Type *"
+      [items]="dtsdownload"
+      [(ngModel)]="type"
+      ><dx-validator>
+        <dxi-validation-rule type="required" message="Schedual is required.">
+        </dxi-validation-rule
+      ></dx-validator>
+      ></dx-select-box
+    >
+  </dxi-item>
+</dx-form>
+<div class="container mt-1">
+  <div class="card">
+    <h3>Download Files</h3>
+    <div class="drop_box">
+      <dx-button
+        text="Download"
+        icon="fas fa-download"
+        type="default"
+        (onClick)="onBtnprintClicked()"
+        [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+      >
+      </dx-button>
+    </div>
+  </div>
+</div>
+<ng-template #componentContainer></ng-template>

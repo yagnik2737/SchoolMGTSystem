@@ -136,5 +136,12 @@ namespace ManageBackend.Controllers
                 return BadRequest();
             }
         }
+
+        [HttpGet("GetSchedualsByStandard")]
+        public async Task<IActionResult> GetSchedualsByStandard(int studId)
+        {
+            var scheduals = await _service.GetSchedualsByStandard(studId);
+            return Ok(scheduals);
+        }
     }
 }

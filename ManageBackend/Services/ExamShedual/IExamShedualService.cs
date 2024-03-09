@@ -22,5 +22,7 @@ namespace ManageBackend.Services.ExamShedual
         public Task<ExamSchedualAttechemntDTO> DeleteExamSchedualAttechments(int Id);
 
         public Task<bool> DeleteExamSchedual(int SchedualId);
+
+        public Task<dynamic> GetSchedualsByStandard(int studId);
     }
 }

@@ -33,6 +33,7 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
   ngOnInit(): void {
     this.initPopupToolbarItems();
     this.initForm();
+    this.onLookupPopupInitialized();
   }
 
   initForm() {
@@ -75,11 +76,9 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
         this.standards = res[0];
 
         if (this.subjectId > 0) {
+          res[1].standards = this.global.GetNumArrayFromCSV(res[1].standards);
           this.global.set_Value_From_Object_To_rForm(res[1], this.rForm);
-          let arrStandards = this.global.GetArrayFromCSV(
-            this.rForm.value.standards
-          );
-          this.rForm.controls['standards'].setValue(arrStandards);
+
           console.log(this.rForm.value);
         }
       }
@@ -90,20 +89,19 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
 
   onBtnSaveClick = () => {
     if (this.rForm.valid) {
-      let strCsv = this.global.getCSVFromStringArray(
+      var obj = this.rForm.value;
+      obj.standards = this.global.getCSVFromStringArray(
         this.rForm.value.standards
       );
-      this.rForm.controls['standards'].setValue(strCsv);
-      this.rForm.controls['modifiedById'].setValue(this.user.UserId);
-      this.Service.InsertUpdateSubject(this.rForm.value).subscribe(
-        (res: any) => {
-          if (res.success) {
-            this.popupVisible = false;
-            this.isDataSaved = true;
-            CustomDialogHelper.notifySuccessMsg(res.message);
-          }
+      obj.modifiedById = this.user.UserId;
+
+      this.Service.InsertUpdateSubject(obj).subscribe((res: any) => {
+        if (res.success) {
+          this.popupVisible = false;
+          this.isDataSaved = true;
+          CustomDialogHelper.notifySuccessMsg(res.message);
         }
-      );
+      });
     } else {
       CustomDialogHelper.notifyErrorMsg('Please Fill all Required Fields');
     }
@@ -111,7 +109,7 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
 
   onPopupHiding(e: any) {}
   @HostListener('window:resize', ['$event'])
-  public onLookupPopupInitialized(e) {
+  public onLookupPopupInitialized() {
     if (window.innerWidth > 767 && window.innerWidth < 991) {
       this.popupWidth = 500;
       this.popupHeight = 'auto';

@@ -80,6 +80,10 @@
               "target": "Package",
               "version": "[8.0.0, )"
             },
+            "Spire.Doc": {
+              "target": "Package",
+              "version": "[12.2.10, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.4.0, )"

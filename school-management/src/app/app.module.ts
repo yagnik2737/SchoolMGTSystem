@@ -89,6 +89,8 @@ import { ResultListComponent } from './pages/Admin/results/result-list/result-li
 import { ResultMarkConfigComponent } from './pages/Admin/results/result-mark-config/result-mark-config.component';
 import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-details/notice-details.component';
 import { ResultDetailComponent } from './pages/Admin/results/result-detail/result-detail.component';
+import { ResultService } from './pages/Admin/results/result.service';
+import { ExamResultsComponent } from './pages/Admin/Students/exam-results/exam-results.component';
 
 @NgModule({
   declarations: [
@@ -128,6 +130,7 @@ import { ResultDetailComponent } from './pages/Admin/results/result-detail/resul
     ResultListComponent,
     ResultMarkConfigComponent,
     ResultDetailComponent,
+    ExamResultsComponent,
   ],
   imports: [
     DevExtremeModule,
@@ -186,6 +189,7 @@ import { ResultDetailComponent } from './pages/Admin/results/result-detail/resul
     ScreenService,
     UserProfileService,
     AuthGuardService,
+    ResultService,
     UserService,
     EShedualService,
     GridListHelper,
