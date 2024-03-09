@@ -293,7 +293,7 @@ export const navigation = [
   },
   {
     text: 'RESULT',
-    path: '/Student-result',
+    path: '/exam-result',
     icon: 'fas fa-chart-bar',
     levelType: 'Student',
   },

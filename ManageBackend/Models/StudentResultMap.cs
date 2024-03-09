@@ -5,6 +5,8 @@ namespace ManageBackend.Models;
 
 public partial class StudentResultMap
 {
+    public int Id { get; set; }
+
     public int? StdId { get; set; }
 
     public int? SchedualId { get; set; }

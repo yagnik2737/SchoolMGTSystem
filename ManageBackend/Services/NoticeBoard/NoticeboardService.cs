@@ -70,6 +70,8 @@ namespace ManageBackend.Services.NoticeBoard
             }
         }
 
+       
+
         public async Task<bool>  DeleteNotice(int noticeId)
         {
             var notice = await _context.NoticeBoards.Where(n => n.Id == noticeId).FirstOrDefaultAsync();

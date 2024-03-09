@@ -14,6 +14,16 @@ export class GlobalClass {
     return result;
   }
 
+  GetNumArrayFromCSV(csvText: string): any[] {
+    var result: any[] = [];
+    if (csvText != null && csvText != '') {
+      csvText.split(',').forEach((ele) => {
+        result.push(Number.parseInt(ele));
+      });
+    }
+    return result;
+  }
+
   set_Value_From_Object_To_rForm(obj: any, rForm: FormGroup) {
     for (const fieldName in rForm.controls) {
       try {

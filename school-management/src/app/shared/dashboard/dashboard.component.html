@@ -135,29 +135,110 @@
             &nbsp;<span class="mt-1">School Updates & Alerts.</span>
           </h5>
 
-          <div class="scrow">
-            <div  *ngFor="let card of NoticeList;">
-            <div style="margin-left: 10px; background-color: #e8f4ff !important; ">
-              <h5><img style="margin: 10px 0px 0px 10px;" src="assets/images/pin_icon.png" alt=""> &nbsp;
-                 {{card.caption}} <span style="float: right; font-size: small; margin: 10px 0px 0px 10px;">{{card.noticeDate | date: 'd/M/y' }}</span></h5>
-                 <p style="margin-left: 10px; font-weight: 600;">{{card.notice}}</p>
-              <hr style="margin: 0;">
+          <dx-scroll-view>
+            <div class="scrow">
+              <div *ngFor="let card of NoticeList">
+                <div
+                  style="
+                    margin-left: 10px;
+                    background-color: #e8f4ff !important;
+                  "
+                >
+                  <h5>
+                    <img
+                      style="margin: 10px 0px 0px 10px"
+                      src="assets/images/pin_icon.png"
+                      alt=""
+                    />
+                    &nbsp; {{ card.caption }}
+                    <span
+                      style="
+                        float: right;
+                        font-size: small;
+                        margin: 10px 0px 0px 10px;
+                      "
+                      >{{ card.noticeDate | date : "d/M/y" }}</span
+                    >
+                  </h5>
+                  <p style="margin-left: 10px; font-weight: 600">
+                    {{ card.notice }}
+                  </p>
+                  <hr style="margin: 0" />
+                </div>
+              </div>
             </div>
-          </div>
-          </div>
+          </dx-scroll-view>
         </div>
       </div>
     </div>
   </div>
-  <div class="row">
+
+  <div class="row mt-2">
     <div class="col-lg-6">
       <div class="card card-chart">
-        <div class="card-header">
-          <h2 class="card-category">Gender-wise Student count Chart</h2>
+        <div class="card-header pb-0">
+          <h5 class="mt-1" style="font-family: ui-serif; color: darkblue">
+            Contact Us
+          </h5>
         </div>
-        <div class="card-body">
-          <!-- <apx-chart [series]="priorityOptions.series" [chart]="priorityOptions.chart" [labels]="priorityOptions.labels"
-            [responsive]="priorityOptions.responsive"></apx-chart> -->
+        <div class="card-body pb-2 mb-2">
+          <div class="col-12 mt-2">
+            <div class="card flex-fill fb sm-box flex-right">
+              <div class="social-likes">
+                <p>Like us on facebook</p>
+                <h6>50,095</h6>
+              </div>
+              <div class="social-boxs fbbox">
+                <img
+                  class="fbboximg"
+                  src="../../../assets/images/icon-facebook.png"
+                  alt="Social Icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-12 mt-2">
+            <div class="card flex-fill twitter sm-box flex-right">
+              <div class="social-likes">
+                <p>Follow us on twitter</p>
+                <h6>48,596</h6>
+              </div>
+              <div class="social-boxs">
+                <img
+                  src="../../../assets/images/icon-twitter.png"
+                  alt="Social Icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-12 mt-2">
+            <div class="card flex-fill insta sm-box flex-right">
+              <div class="social-likes">
+                <p>Follow us on instagram</p>
+                <h6>52,085</h6>
+              </div>
+              <div class="social-boxs">
+                <img
+                  src="../../../assets/images/icon-instagram.png"
+                  alt="Social Icon"
+                />
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-12 mt-1">
+            <div class="card flex-fill linkedin sm-box flex-right">
+              <div class="social-likes">
+                <p>Follow us on linkedin</p>
+                <h6>69,050</h6>
+              </div>
+              <div class="social-boxs">
+                <img
+                  src="../../../assets/images/icon-linkedIn.png"
+                  alt="Social Icon"
+                />
+              </div>
+            </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -232,7 +313,7 @@
     </div>
   </div>
 
-  <div class="row mt-2">
+  <!-- <div class="row mt-2">
     <div class="col-xl-3 col-sm-6 col-12">
       <div class="card flex-fill fb sm-box flex-right">
         <div class="social-likes">
@@ -291,4 +372,5 @@
       </div>
     </div>
   </div>
+</div> -->
 </div>
