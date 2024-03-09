@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { HolidayService } from 'src/app/pages/Admin/Holiday/service/holiday.service';
+import { NoticeBoardService } from 'src/app/pages/Admin/Notice-Board/noticeboardService';
 import { UserService } from 'src/app/pages/Admin/Users/Services/user.service';
 import { StandardService } from 'src/app/pages/Admin/standard/service/standard.service';
 
@@ -54,11 +55,13 @@ export class DashboardComponent implements OnInit {
     const day = date.getDay();
     return day === 0;
   }
-
+  NoticeList:any[];
   datasource: Array<any> = [
     this.userser.getAllUserSummary(),
     this.StandSer.GetAllStandardForCharts(),
     this.holidayser.GetForDashboard(),
+    this.notice.getAllNotice(),
+
   ];
 
   ngOnInit(): void {
@@ -68,7 +71,8 @@ export class DashboardComponent implements OnInit {
   constructor(
     private userser: UserService,
     private StandSer: StandardService,
-    private holidayser: HolidayService
+    private holidayser: HolidayService,
+    private notice:NoticeBoardService
   ) {}
 
   InitData() {
@@ -76,6 +80,7 @@ export class DashboardComponent implements OnInit {
       this.countAnimation(res[0]);
       this.StudentChartDatasorce = res[1];
       this.dtsHoliday = res[2];
+      this.NoticeList =res[3];
       this.getCalenderDatasource();
     });
   }
