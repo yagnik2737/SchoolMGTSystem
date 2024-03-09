@@ -135,16 +135,39 @@
             &nbsp;<span class="mt-1">School Updates & Alerts.</span>
           </h5>
 
-          <div class="scrow">
-            <div  *ngFor="let card of NoticeList;">
-            <div style="margin-left: 10px; background-color: #e8f4ff !important; ">
-              <h5><img style="margin: 10px 0px 0px 10px;" src="assets/images/pin_icon.png" alt=""> &nbsp;
-                 {{card.caption}} <span style="float: right; font-size: small; margin: 10px 0px 0px 10px;">Date: {{card.noticeDate | date: 'd/M/y' }}</span></h5>
-                 <p style="margin-left: 10px; font-weight: 600;">{{card.notice}}</p>
-              <hr style="margin: 0;">
+          <dx-scroll-view>
+            <div class="scrow">
+              <div *ngFor="let card of NoticeList">
+                <div
+                  style="
+                    margin-left: 10px;
+                    background-color: #e8f4ff !important;
+                  "
+                >
+                  <h5>
+                    <img
+                      style="margin: 10px 0px 0px 10px"
+                      src="assets/images/pin_icon.png"
+                      alt=""
+                    />
+                    &nbsp; {{ card.caption }}
+                    <span
+                      style="
+                        float: right;
+                        font-size: small;
+                        margin: 10px 0px 0px 10px;
+                      "
+                      >Date: {{ card.noticeDate | date : "d/M/y" }}</span
+                    >
+                  </h5>
+                  <p style="margin-left: 10px; font-weight: 600">
+                    {{ card.notice }}
+                  </p>
+                  <hr style="margin: 0" />
+                </div>
+              </div>
             </div>
-          </div>
-          </div>
+          </dx-scroll-view>
         </div>
       </div>
     </div>
@@ -158,8 +181,8 @@
             Contact Us
           </h5>
         </div>
-        <div class="card-body">
-          <div class="col-12 mt-1">
+        <div class="card-body pb-2 mb-2">
+          <div class="col-12 mt-2">
             <div class="card flex-fill fb sm-box flex-right">
               <div class="social-likes">
                 <p>Like us on facebook</p>
@@ -174,7 +197,7 @@
               </div>
             </div>
           </div>
-          <div class="col-12 mt-1">
+          <div class="col-12 mt-2">
             <div class="card flex-fill twitter sm-box flex-right">
               <div class="social-likes">
                 <p>Follow us on twitter</p>
@@ -188,7 +211,7 @@
               </div>
             </div>
           </div>
-          <div class="col-12 mt-1">
+          <div class="col-12 mt-2">
             <div class="card flex-fill insta sm-box flex-right">
               <div class="social-likes">
                 <p>Follow us on instagram</p>
@@ -202,7 +225,7 @@
               </div>
             </div>
           </div>
-          <div class="col-12 mt-1">
+          <!-- <div class="col-12 mt-1">
             <div class="card flex-fill linkedin sm-box flex-right">
               <div class="social-likes">
                 <p>Follow us on linkedin</p>
@@ -215,7 +238,7 @@
                 />
               </div>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>

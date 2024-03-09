@@ -1,4 +1,11 @@
-import { Component, ComponentFactoryResolver, ComponentRef, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import {
+  Component,
+  ComponentFactoryResolver,
+  ComponentRef,
+  OnInit,
+  ViewChild,
+  ViewContainerRef,
+} from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
@@ -166,6 +173,13 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
           if (res.success) {
             this.isDataSaved = true;
             CustomDialogHelper.notifySuccessMsg(res.message);
+            this.ResultDetailComponent = ComponentHelper.addComponent(
+              this.componentFactoryResolver,
+              this.componentContainer,
+              ResultDetailComponent
+            );
+            const detailInstance = this.ResultDetailComponent.instance;
+            detailInstance.popupTitle = 'Result Configration';
           }
         });
         console.log(this.dtsSub);
@@ -177,12 +191,6 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
     } else {
       CustomDialogHelper.notifyErrorMsg('Please Fill All Required Fields');
     }
-    this.ResultDetailComponent = ComponentHelper.addComponent(
-      this.componentFactoryResolver,
-      this.componentContainer,
-      ResultDetailComponent
-    );
-    const detailInstance = this.ResultDetailComponent.instance;
 
     // detailInstance.popupTitle = 'Result Total Marks';
 
