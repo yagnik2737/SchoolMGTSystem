@@ -139,7 +139,7 @@
             <div  *ngFor="let card of NoticeList;">
             <div style="margin-left: 10px; background-color: #e8f4ff !important; ">
               <h5><img style="margin: 10px 0px 0px 10px;" src="assets/images/pin_icon.png" alt=""> &nbsp;
-                 {{card.caption}} <span style="float: right; font-size: small; margin: 10px 0px 0px 10px;">Date: {{card.noticeDate | date: 'd/M/y' }}</span></h5>
+                 {{card.caption}} <span style="float: right; font-size: small; margin: 10px 0px 0px 10px;">{{card.noticeDate | date: 'd/M/y' }}</span></h5>
                  <p style="margin-left: 10px; font-weight: 600;">{{card.notice}}</p>
               <hr style="margin: 0;">
             </div>
