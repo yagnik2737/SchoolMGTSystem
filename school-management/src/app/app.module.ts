@@ -88,6 +88,7 @@ import { WhatsappUsComponent } from './shared/whatsapp-us/whatsapp-us.component'
 import { ResultListComponent } from './pages/Admin/results/result-list/result-list.component';
 import { ResultMarkConfigComponent } from './pages/Admin/results/result-mark-config/result-mark-config.component';
 import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-details/notice-details.component';
+import { ResultDetailComponent } from './pages/Admin/results/result-detail/result-detail.component';
 import { ResultService } from './pages/Admin/results/result.service';
 import { ExamResultsComponent } from './pages/Admin/Students/exam-results/exam-results.component';
 
@@ -128,6 +129,7 @@ import { ExamResultsComponent } from './pages/Admin/Students/exam-results/exam-r
     WhatsappUsComponent,
     ResultListComponent,
     ResultMarkConfigComponent,
+    ResultDetailComponent,
     ExamResultsComponent,
   ],
   imports: [

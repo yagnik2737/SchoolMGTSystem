@@ -1,4 +1,4 @@
-import { Component, ComponentFactoryResolver, OnInit } from '@angular/core';
+import { Component, ComponentFactoryResolver, ComponentRef, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
@@ -8,6 +8,8 @@ import { forkJoin } from 'rxjs';
 import { SubjectService } from '../../subject/service/subject.service';
 import { ResultService } from '../result.service';
 import { FormBuilder, Validators } from '@angular/forms';
+import { ResultDetailComponent } from '../result-detail/result-detail.component';
+import { ComponentHelper } from 'src/app/global/helpers/component.helper';
 import { UserProfileService } from 'src/app/global/services/user-profile.service';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
 import { GlobalClass } from 'src/app/global/helpers/globalClass';
@@ -18,6 +20,9 @@ import { GlobalClass } from 'src/app/global/helpers/globalClass';
   styleUrls: ['./result-mark-config.component.scss'],
 })
 export class ResultMarkConfigComponent extends DetailBase implements OnInit {
+  public ResultDetailComponent: ComponentRef<ResultDetailComponent>;
+  @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
+  componentContainer: ViewContainerRef;
   TotalMarks: any = 0;
   dtsstd: Array<any> = [];
   dtsSchedual: Array<any> = [];
@@ -172,5 +177,27 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
     } else {
       CustomDialogHelper.notifyErrorMsg('Please Fill All Required Fields');
     }
+    this.ResultDetailComponent = ComponentHelper.addComponent(
+      this.componentFactoryResolver,
+      this.componentContainer,
+      ResultDetailComponent
+    );
+    const detailInstance = this.ResultDetailComponent.instance;
+
+    // detailInstance.popupTitle = 'Result Total Marks';
+
+    // detailInstance.InitEditors();
+
+    // detailInstance.popupHiddenEvent.subscribe((response) => {
+    //   this.isDataProcessing = false;
+    //   super.ToggleLoadingPanel(false);
+    //   if (detailInstance.isDataSaved) {
+    //     this.InitEditor();
+    //   }
+    //   ComponentHelper.removeComponent(
+    //     this.componentContainer,
+    //     this.ResultDetailComponent
+    //   );
+    // });
   };
 }
