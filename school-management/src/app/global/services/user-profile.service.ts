@@ -54,6 +54,7 @@ export class UserProfileService {
     this._Image = image;
     sessionStorage.setItem('UserImage', String(image));
   }
+  
   public logout() {
     // localStorage.removeItem("isRememberMe");
     // localStorage.clear();

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ComponentFactoryResolver, OnInit } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
@@ -8,6 +8,9 @@ import { forkJoin } from 'rxjs';
 import { SubjectService } from '../../subject/service/subject.service';
 import { ResultService } from '../result.service';
 import { FormBuilder, Validators } from '@angular/forms';
+import { UserProfileService } from 'src/app/global/services/user-profile.service';
+import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
+import { GlobalClass } from 'src/app/global/helpers/globalClass';
 
 @Component({
   selector: 'app-result-mark-config',
@@ -20,6 +23,22 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
   dtsSchedual: Array<any> = [];
   dtsSub: Array<any> = [];
   dtsSubjects: Array<any> = [];
+  iscontrolDesable: boolean = false;
+
+  constructor(
+    public global: GlobalClass,
+    private ngxspinner: NgxSpinnerService,
+    private stdser: StandardService,
+    private schedualser: EShedualService,
+    private resservice: ResultService,
+    private subservice: SubjectService,
+    private fb: FormBuilder,
+    private userproser: UserProfileService,
+    private componentFactoryResolver: ComponentFactoryResolver
+  ) {
+    super(ngxspinner);
+  }
+
   ngOnInit(): void {
     this.initPopupToolbarItems();
     this.rForm.controls['stdId'].valueChanges.subscribe((res: any) => {
@@ -42,34 +61,28 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
           this.rForm.controls['schedualId'].value
         )
         .subscribe((res: any) => {
+          this.rForm.controls['id'].setValue(res.id);
           for (var i = 1; i < 8; i++) {
-            console.log(res[`s${i}id`], res[`s${1}tmarks`]);
-            var subDetail = {
-              sid: res[`s${i}id`],
-              smark: res[`s${1}tmarks`],
-            };
-            this.dtsSub.push(subDetail);
+            if (res[`s${i}id`] != 0) {
+              var subDetail = {
+                sid: res[`s${i}id`],
+                smark: res[`s${i}tmarks`],
+              };
+              this.dtsSub.push(subDetail);
+            }
           }
           console.log(this.dtsSub);
         });
     }
   }
 
-  constructor(
-    private ngxspinner: NgxSpinnerService,
-    private stdser: StandardService,
-    private schedualser: EShedualService,
-    private resservice: ResultService,
-    private subservice: SubjectService,
-    private fb: FormBuilder
-  ) {
-    super(ngxspinner);
-  }
-
   rForm = this.fb.group({
+    id: [0],
     schedualId: [null, Validators.required],
     stdId: [null, Validators.required],
     isPublished: [false],
+    createdDate: [new Date()],
+    createdById: [this.userproser.UserId],
   });
 
   InitEditors() {
@@ -118,6 +131,46 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
   };
 
   onBtnSaveClick = () => {
-    console.log(this.dtsSub);
+    if (this.rForm.valid) {
+      if (this.dtsSub.length >= 5) {
+        var dto = {
+          id: this.rForm.controls['id'].value,
+          stdId: Number(this.rForm.controls['stdId'].value),
+          schedualId: Number(this.rForm.controls['schedualId'].value),
+          s1id: this.dtsSub[0]?.sid,
+          s1tmarks: String(this.dtsSub[0]?.smark),
+          s2id: this.dtsSub[1]?.sid,
+          s2tmarks: String(this.dtsSub[1]?.smark),
+          s3id: this.dtsSub[2]?.sid,
+          s3tmarks: String(this.dtsSub[2].smark),
+          s4id: this.dtsSub[3]?.sid,
+          s4tmarks: String(this.dtsSub[3].smark),
+          s5id: this.dtsSub[4]?.sid,
+          s5tmarks: String(this.dtsSub[4].smark),
+          s6id: this.dtsSub[5]?.sid,
+          s6tmarks: String(this.dtsSub[5].smark),
+          s7id: this.dtsSub[6].sid,
+          s7tmarks: String(this.dtsSub[6].smark),
+          isPublished: this.rForm.controls['isPublished'].value,
+          createdById: this.userproser.UserId,
+          updatedById: this.userproser.UserId,
+        };
+
+        console.log(dto);
+        this.resservice.InsertUpdateMarks(dto).subscribe((res: any) => {
+          if (res.success) {
+            this.isDataSaved = true;
+            CustomDialogHelper.notifySuccessMsg(res.message);
+          }
+        });
+        console.log(this.dtsSub);
+      } else {
+        CustomDialogHelper.notifyErrorMsg(
+          'Minimum 5 Subject Required For Generate Reult please Configure Subjects!!'
+        );
+      }
+    } else {
+      CustomDialogHelper.notifyErrorMsg('Please Fill All Required Fields');
+    }
   };
 }

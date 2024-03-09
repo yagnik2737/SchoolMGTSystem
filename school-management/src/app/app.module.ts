@@ -88,6 +88,8 @@ import { WhatsappUsComponent } from './shared/whatsapp-us/whatsapp-us.component'
 import { ResultListComponent } from './pages/Admin/results/result-list/result-list.component';
 import { ResultMarkConfigComponent } from './pages/Admin/results/result-mark-config/result-mark-config.component';
 import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-details/notice-details.component';
+import { ResultService } from './pages/Admin/results/result.service';
+import { ExamResultsComponent } from './pages/Admin/Students/exam-results/exam-results.component';
 
 @NgModule({
   declarations: [
@@ -126,6 +128,7 @@ import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-detail
     WhatsappUsComponent,
     ResultListComponent,
     ResultMarkConfigComponent,
+    ExamResultsComponent,
   ],
   imports: [
     DevExtremeModule,
@@ -184,6 +187,7 @@ import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-detail
     ScreenService,
     UserProfileService,
     AuthGuardService,
+    ResultService,
     UserService,
     EShedualService,
     GridListHelper,

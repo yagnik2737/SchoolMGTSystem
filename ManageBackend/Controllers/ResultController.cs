@@ -23,23 +23,23 @@ public class ResultController : ControllerBase
     
 
     [HttpGet]
-    [Route("getResult")]
-    public IActionResult Get(int SchedualId , int StudenId , int StdID )
+    [Route("getResultPdf")]
+    public async Task<IActionResult> Get(int SchedualId , int StudenId , int StdID )
     {
         try
         {
-            _resultSer.getResultPDF(SchedualId , StudenId, StdID);
-            return Ok();
+            var res = await _resultSer.getResultPDF(SchedualId , StudenId, StdID);
+            return Ok(res);
         }
         catch (Exception ex)
         {
-            return Ok(ex);
+            return Ok( new { success = false, message = "Some Error Occure While Generte Result by system" });
         }
     }
 
     [HttpPost]
     [Route("InsertUpdateResultMarks")]
-    public async Task<IActionResult> InsertUpdateResultMarks([FromBody]ManageBackend.Models.StudentResultMap inputdto)
+    public async Task<IActionResult> InsertUpdateResultMarks([FromBody] ManageBackend.Models.StudentResultMap inputdto)
     {
         var result = await _resultSer.InsertUpdateResultMarks(inputdto);
         if (result)
@@ -50,6 +50,14 @@ public class ResultController : ControllerBase
         {
             return BadRequest();
         }
+    }
+
+    [HttpGet]
+    [Route("GetResultForGrid")]
+    public async Task<IActionResult> GetResultForGrid()
+    {
+        var results = await _resultSer.getResultForGrid();
+        return Ok(results);
     }
 
     [HttpPost]

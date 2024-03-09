@@ -177,6 +177,32 @@ namespace ManageBackend.Services.ExamShedual
             }
         }
 
+        public async Task<dynamic> GetSchedualsByStandard(int studid)
+        {
+            try
+            {
+                var student = await _context.Students.Where(s => s.Id == studid).FirstOrDefaultAsync();
+                var scheduals = await (from schmap in _context.ExamShedualAttechements.Where(s => s.StandardId == student.StandardId)
+                                       join sche in _context.ExamSheduals on schmap.ShedualId equals sche.Id into sched
+                                       from schedual in sched.DefaultIfEmpty()
+                                       select new
+                                       {
+                                           SchedualId = schmap.ShedualId,
+                                           SchedualName = schedual.Name,
+                                           document = schmap.AttechemetUrl ,
+                                           StdId = schmap.StandardId
+                                       }
+                                            ).ToListAsync();
+                
+                return scheduals;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+           
+        }
+
 
     }
 }

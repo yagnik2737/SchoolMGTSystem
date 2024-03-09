@@ -9,7 +9,6 @@
   [resizeEnabled]="true"
   (onHiding)="onPopupHiding($event)"
   (onHidden)="onPopupHidden($event)"
-  (onInitialized)="onLookupPopupInitialized($event)"
 >
   <div class="dx-pop-content">
     <form [formGroup]="rForm">
@@ -38,6 +37,9 @@
               valueExpr="id"
               placeholder="Select Standard"
               label="Standards"
+              [showSelectionControls]="true"
+              [searchEnabled]="true"
+              [maxDisplayedTags]="3"
             >
             </dx-tag-box>
           </dxi-item>
@@ -48,13 +50,13 @@
               text="Is Active"
               formControlName="isActive"
             >
-            <dx-validator>
-
-              <dxi-validation-rule
-                type="required"
-                message="Is ACtive is required."
-              >
-              </dxi-validation-rule></dx-validator>
+              <dx-validator>
+                <dxi-validation-rule
+                  type="required"
+                  message="Is ACtive is required."
+                >
+                </dxi-validation-rule
+              ></dx-validator>
             </dx-check-box>
           </dxi-item>
         </dxi-item>
