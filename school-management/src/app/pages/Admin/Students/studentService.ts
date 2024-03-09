@@ -11,7 +11,7 @@ export class StudentService extends ServiceBase {
   private readonly getAllStudentURL = this.defaultURL + 'Student/';
   private readonly getByIdURL = this.defaultURL + 'Student/getById/';
   private readonly InsertUpdateStudentURL = this.defaultURL + 'Student/InsertUpdate/';
-  private readonly DeleteStudentURL = this.defaultURL + "Student?studentId="
+  private readonly DeleteStudentURL = this.defaultURL + "Student?movieID="
 
   constructor(private http: HttpClient) {
     super();

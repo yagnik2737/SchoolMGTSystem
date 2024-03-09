@@ -14,7 +14,47 @@ export class DashboardComponent implements OnInit {
   dtsHoliday: Array<any> = [];
   dtsCalenderHoliday: Array<any> = [];
   zoomLevels: string[] = ['month', 'year', 'decade', 'century'];
-  
+  getCellCssClass({ date, view }) {
+    let cssClass = '';
+
+    if (view === 'month') {
+      if (!date) {
+        cssClass = 'week-number';
+      } else {
+        this.dtsCalenderHoliday.forEach((item: any) => {
+          if (date.getDate() === item[0] && date.getMonth() === item[1]) {
+            cssClass = 'holiday';
+            return false;
+          }
+          return '';
+        });
+        if (this.isWeekend(date)) {
+          cssClass = 'weekend';
+        }
+      }
+    }
+
+    return cssClass;
+  }
+
+  // holidays: any = [
+  //   [1, 0],
+  //   [4, 6],
+  //   [25, 11],
+  // ];
+
+  isDateMatch(sdate, edate) {
+    if (new Date(sdate).getDate() == new Date(edate).getDate()) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  isWeekend(date) {
+    const day = date.getDay();
+    return day === 0;
+  }
   NoticeList:any[];
   datasource: Array<any> = [
     this.userser.getAllUserSummary(),
