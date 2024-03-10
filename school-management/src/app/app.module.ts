@@ -38,7 +38,6 @@ import {
 } from 'devextreme-angular';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SideNavComponent } from './layout/side-nav/side-nav.component';
-import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-table.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UserPanelComponent } from './layout/user-panel/user-panel.component';
@@ -91,12 +90,13 @@ import { NoticeDetailsComponent } from './pages/Admin/Notice-Board/notice-detail
 import { ResultDetailComponent } from './pages/Admin/results/result-detail/result-detail.component';
 import { ResultService } from './pages/Admin/results/result.service';
 import { ExamResultsComponent } from './pages/Admin/Students/exam-results/exam-results.component';
+import { FeesPaymentComponent } from './pages/Admin/Fees/fees-payment/fees-payment.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     SideNavComponent,
-    ManageTimeTableComponent,
+
     UserPanelComponent,
     UserHomeComponent,
     LoginComponent,
@@ -131,6 +131,7 @@ import { ExamResultsComponent } from './pages/Admin/Students/exam-results/exam-r
     ResultMarkConfigComponent,
     ResultDetailComponent,
     ExamResultsComponent,
+    FeesPaymentComponent,
   ],
   imports: [
     DevExtremeModule,
