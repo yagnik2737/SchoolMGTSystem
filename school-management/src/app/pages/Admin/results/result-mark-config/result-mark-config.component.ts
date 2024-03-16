@@ -30,7 +30,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
   public ResultDetailComponent: ComponentRef<ResultDetailComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;
-  TotalMarks: any = 0;
+  TotalMarks: any ;
   dtsstd: Array<any> = [];
   dtsSchedual: Array<any> = [];
   dtsSub: Array<any> = [];
@@ -83,7 +83,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
               this.dtsSub.push(subDetail);
             }
           }
-          console.log(this.dtsSub);
+          console.log(this.dtsSub,"dtsSub");
         });
     }
   }
@@ -92,7 +92,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
     id: [0],
     schedualId: [null, Validators.required],
     stdId: [null, Validators.required],
-    isPublished: [false],
+    isPublished: [true],
     createdDate: [new Date()],
     createdById: [this.userproser.UserId],
   });
@@ -162,15 +162,18 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
           s6id: this.dtsSub[5]?.sid,
           s6tmarks: String(this.dtsSub[5].smark),
           s7id: this.dtsSub[6].sid,
-          s7tmarks: String(this.dtsSub[6].smark),
+          s7tmarks: String(this.dtsSub[6] != null? this.dtsSub[6].smark:null),
           isPublished: this.rForm.controls['isPublished'].value,
           createdById: this.userproser.UserId,
           updatedById: this.userproser.UserId,
         };
 
-        console.log(dto);
         this.resservice.InsertUpdateMarks(dto).subscribe((res: any) => {
           if (res.success) {
+            var tmarks = 0;
+            this.dtsSub.forEach((ele:any)=>{
+              tmarks +=  Number(ele.smark)
+            });
             this.isDataSaved = true;
             CustomDialogHelper.notifySuccessMsg(res.message);
             this.ResultDetailComponent = ComponentHelper.addComponent(
@@ -180,6 +183,11 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
             );
             const detailInstance = this.ResultDetailComponent.instance;
             detailInstance.popupTitle = 'Result Configration';
+            
+            detailInstance.TotalMarks = tmarks;
+            detailInstance.standardId = this.rForm.value.stdId;
+            detailInstance.schedualId = this.rForm.value.schedualId;         
+            detailInstance.initdata();
           }
         });
         console.log(this.dtsSub);

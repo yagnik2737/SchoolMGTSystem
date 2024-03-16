@@ -20,7 +20,8 @@ namespace ManageBackend.Services.Students
 
         public async Task<List<studentOutputDTO>> getByFilter(int? standID)
         {
-            
+            try
+            {
             List<studentOutputDTO> OutPutDTO = new List<studentOutputDTO>();
             OutPutDTO = await (from Stu in _context.Students.Where(a => (standID == null || a.StandardId == standID))
                                join stnd in _context.Standards on Stu.StandardId equals stnd.Id
@@ -42,6 +43,11 @@ namespace ManageBackend.Services.Students
                                }).OrderBy(a => a.standardId).ThenBy(b => b.RollNo).ToListAsync();
 
             return OutPutDTO;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
         }
 
         public async Task<StudentBasicDTO> Create(StudentDTO studentData)
