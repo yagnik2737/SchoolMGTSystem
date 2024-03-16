@@ -82,6 +82,7 @@ export class ExamResultsComponent extends ListBase implements OnInit {
           .subscribe(
             (res: any) => {
               if (res.success) {
+                console.log(res,"res")
                 super.ToggleLoadingPanel(false);
                 this.onViewLTDocumentClick(
                   'Result_' + obj[0].schedualName,
