@@ -56,7 +56,8 @@
       <dxo-scrolling mode="virtual"></dxo-scrolling>
       <dxo-export [enabled]="true"> </dxo-export>
 
-      <dxi-column dataField="schedual" caption="Exam Schedual"> </dxi-column>
+      <dxi-column [groupIndex]="0" dataField="schedual" caption="Exam Schedual">
+      </dxi-column>
       <dxi-column
         dataField="standard"
         [allowGrouping]="true"

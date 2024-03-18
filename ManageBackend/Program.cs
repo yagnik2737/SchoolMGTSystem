@@ -3,6 +3,7 @@ using ManageBackend.Models;
 using ManageBackend.Services.Area;
 using ManageBackend.Services.auth;
 using ManageBackend.Services.ExamShedual;
+using ManageBackend.Services.Fees;
 using ManageBackend.Services.Gallary;
 using ManageBackend.Services.Holiday;
 using ManageBackend.Services.NoticeBoard;
@@ -102,7 +103,8 @@ namespace ManageBackend
             builder.Services.AddScoped<IExamShedualService ,ExamSchedualService>();
             builder.Services.AddScoped<INoticeboardService, NoticeboardService>();
             builder.Services.AddScoped<IHolidayService , HolidayService>();
-            builder.Services.AddScoped<IResultService, resultService>(); 
+            builder.Services.AddScoped<IResultService, resultService>();
+            builder.Services.AddScoped<IFeesService , FeesService>();   
 
             var app = builder.Build();
 
