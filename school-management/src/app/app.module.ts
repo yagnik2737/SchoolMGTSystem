@@ -91,6 +91,10 @@ import { ResultDetailComponent } from './pages/Admin/results/result-detail/resul
 import { ResultService } from './pages/Admin/results/result.service';
 import { ExamResultsComponent } from './pages/Admin/Students/exam-results/exam-results.component';
 import { FeesPaymentComponent } from './pages/Admin/Fees/fees-payment/fees-payment.component';
+import { FeesAmountListComponent } from './pages/Admin/Fees/fees-amount-list/fees-amount-list.component';
+import { FeeAmountDetailComponent } from './pages/Admin/Fees/fee-amount-detail/fee-amount-detail.component';
+import { FeesPaymentAdminComponent } from './pages/Admin/Fees/fees-payment-admin/fees-payment-admin.component';
+import { FeePayAdminDetailComponent } from './pages/Admin/Fees/fee-pay-admin-detail/fee-pay-admin-detail.component';
 
 @NgModule({
   declarations: [
@@ -132,6 +136,10 @@ import { FeesPaymentComponent } from './pages/Admin/Fees/fees-payment/fees-payme
     ResultDetailComponent,
     ExamResultsComponent,
     FeesPaymentComponent,
+    FeesAmountListComponent,
+    FeeAmountDetailComponent,
+    FeesPaymentAdminComponent,
+    FeePayAdminDetailComponent,
   ],
   imports: [
     DevExtremeModule,

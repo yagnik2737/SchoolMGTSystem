@@ -107,7 +107,6 @@ export class SubjectDetailComponent extends DetailBase implements OnInit {
     }
   };
 
-  onPopupHiding(e: any) {}
   @HostListener('window:resize', ['$event'])
   public onLookupPopupInitialized() {
     if (window.innerWidth > 767 && window.innerWidth < 991) {

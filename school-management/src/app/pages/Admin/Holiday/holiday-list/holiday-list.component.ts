@@ -90,6 +90,7 @@ export class HolidayListComponent extends ListBase implements OnInit {
   };
 
   ShowHolidayDetailDetails(entity: any) {
+    console.log(entity);
     this.holidayDetailComponentRef = ComponentHelper.addComponent(
       this.componentFactoryResolver,
       this.componentContainer,
@@ -98,7 +99,7 @@ export class HolidayListComponent extends ListBase implements OnInit {
 
     const detailInstance = this.holidayDetailComponentRef.instance;
     if (entity?.id > 0) {
-      detailInstance.popupTitle = 'Edit Holiday -' + entity.name;
+      detailInstance.popupTitle = 'Edit Holiday -' + entity.holidayName;
       detailInstance.holidayID = entity.id;
     } else {
       detailInstance.popupTitle = 'Add Holiday';
