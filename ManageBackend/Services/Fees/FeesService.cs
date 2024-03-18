@@ -183,7 +183,7 @@ namespace ManageBackend.Services.Fees
                 var objpay = await _context.FeesPayments.Where(p => p.StudId == item.StudId && p.FeesSchedualId == item.Duration.ToString()).FirstOrDefaultAsync();
                 var obj = new
                 {
-                    StudId = item.StudId
+                    StudId = item.StudId ,
                     Standard = item.Standard , 
                     RollNumber = item.RollNumber,
                     StudentName = item.StudentName,
