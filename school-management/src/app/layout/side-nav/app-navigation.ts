@@ -75,12 +75,12 @@ export const navigation = [
     levelType: 'Admin',
   },
 
-  // {
-  //   text: 'PAY FEES',
-  //   path: '/fees',
-  //   icon: 'fas fa-rupee-sign',
-  //   levelType: 'Admin',
-  // },
+  {
+    text: 'PAY FEES',
+    path: '/admin-fees',
+    icon: 'fas fa-rupee-sign',
+    levelType: 'Admin',
+  },
   // {
   //   text: 'FEES REQUESTS',
   //   path: '/fees-approval',
@@ -115,10 +115,10 @@ export const navigation = [
         text: 'Subject',
         path: '/Subjects',
       },
-      // {
-      //   text: 'Fees Amount List',
-      //   path: '/fees-amount-list',
-      // },
+      {
+        text: 'Fees Amount List',
+        path: '/fees-amount-list',
+      },
       // {
       //   text: 'Lookups',
       //   path: '/lookup',

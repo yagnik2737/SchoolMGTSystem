@@ -159,7 +159,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
           s4tmarks: String(this.dtsSub[3].smark),
           s5id: this.dtsSub[4]?.sid,
           s5tmarks: String(this.dtsSub[4].smark),
-          s6id: this.dtsSub[5]?.sid,
+          s6id: this.dtsSub[5]?.sid == undefined ? null : this.dtsSub[5].sid,
           s6tmarks: String(this.dtsSub[5].smark),
           s7id: this.dtsSub[6].sid,
           s7tmarks: String(this.dtsSub[6] != null? this.dtsSub[6].smark:null),

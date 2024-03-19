@@ -1,0 +1,134 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Fees Instalments</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div *dxTemplate>
+        <div class="pull-right">
+          <dx-button
+            text="Add Fess Amount"
+            type="default"
+            (onClick)="onbtnAddFeesClick()"
+            [elementAttr]="{ class: 'd-login-button mt-0 m-0 ' }"
+          >
+          </dx-button>
+        </div>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+
+<div class="content-block dx-card responsive-paddings">
+  <system-spinner [grdspin]="true"></system-spinner>
+  <div class="d-con-no-filter-grid-flex-row">
+    <dx-data-grid
+      class="d-grid-no-bacth-actions-filter"
+      [dataSource]="dtsFeesAmount"
+      [remoteOperations]="true"
+      keyExpr="id"
+      (onRowClick)="onGrdUsersRowClick($event)"
+      (onExporting)="onExporting($event)"
+    >
+      <dxo-search-panel
+        [visible]="true"
+        [highlightCaseSensitive]="true"
+      ></dxo-search-panel>
+      <dxo-grouping [contextMenuEnabled]="true"> </dxo-grouping>
+      <dxo-group-panel [allowColumnDragging]="false" [visible]="true">
+        <!-- or "auto" -->
+      </dxo-group-panel>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
+      <dxo-filter-row [visible]="true"></dxo-filter-row>
+      <dxo-scrolling mode="virtual">
+        <!-- or "virtual" | "infinite" -->
+      </dxo-scrolling>
+      <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+      <dxo-scrolling mode="virtual"></dxo-scrolling>
+      <dxo-export [enabled]="true"> </dxo-export>
+      <dxi-column
+        dataField="standard"
+        caption="Standard"
+        [groupIndex]="0"
+        [allowHeaderFiltering]="true"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="month"
+        caption="Instalments Duration"
+        [allowHeaderFiltering]="false"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+      <dxi-column
+        dataField="amount"
+        alignment="left"
+        caption="Amount"
+        [allowHeaderFiltering]="false"
+      >
+      </dxi-column>
+
+      <dxi-column
+        dataField="createdDate"
+        format="dd/MM/yyyy"
+        caption="Created Date"
+        dataType="date"
+        [allowHeaderFiltering]="true"
+        [allowFiltering]="true"
+      >
+      </dxi-column>
+
+      <dxi-column
+        dataField="id"
+        [width]="80"
+        alignment="center"
+        caption="Action"
+        [allowEditing]="false"
+        [fixed]="true"
+        fixedPosition="right"
+        [allowExporting]="false"
+        [allowFiltering]="false"
+        [allowFixing]="false"
+        [allowGrouping]="false"
+        [allowHeaderFiltering]="false"
+        [allowHiding]="false"
+        [allowReordering]="false"
+        [allowResizing]="false"
+        [allowSearch]="false"
+        [allowSorting]="false"
+        cellTemplate="buttonTemplate"
+      >
+      </dxi-column>
+      <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+        <div class="d-con-cell-action">
+          <dx-button
+            icon="edit"
+            type="success"
+            class="grd-btn"
+            id="btnMainAction-{{ buttonInfo.data.id }}"
+            (click)="onBtnEditClick(buttonInfo.data)"
+          >
+          </dx-button>
+          <!-- <dx-button
+            icon="trash"
+            type="danger"
+            class="grd-btn ms-2"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="onBtnDeleteClick(buttonInfo.data.id)"
+          >
+          </dx-button> -->
+        </div>
+      </div>
+    </dx-data-grid>
+  </div>
+</div>
+<ng-template #componentContainer></ng-template>

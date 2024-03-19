@@ -206,22 +206,23 @@
   border-radius: 4px;
 }
 
-::ng-deep {
-  .legend-wrap ul {
-    max-height: 237px !important;
-  }
-  .chart-legend .legend-labels {
-    background-color: #e8f4ff !important;
-  }
-  .chart-legend .legend-wrap {
-    width: calc(100% - -8px) !important;
-  }
+:host {
+  ::ng-deep {
+    .legend-wrap ul {
+      max-height: 237px !important;
+    }
+    .chart-legend .legend-labels {
+      background-color: #e8f4ff !important;
+    }
+    .chart-legend .legend-wrap {
+      width: calc(100% - -8px) !important;
+    }
 
-  .dx-calendar-navigator {
-    display: none;
+    .dx-calendar-navigator {
+      display: none;
+    }
   }
 }
-
 ::ng-deep .dx-calendar-cell:not(.dx-calendar-other-month) .weekend,
 ::ng-deep .dx-calendar-cell:not(.dx-calendar-other-month) .holiday {
   text-shadow: none;

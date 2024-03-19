@@ -27,7 +27,6 @@ export class SubjectListComponent extends ListBase {
     private spin: NgxSpinnerService,
     public gridListHelper: GridListHelper,
     public Service: SubjectService,
-
     private componentFactoryResolver: ComponentFactoryResolver
   ) {
     super(spin);

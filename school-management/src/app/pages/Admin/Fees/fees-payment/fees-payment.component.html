@@ -1,0 +1,140 @@
+<div class="page-title">
+  <dx-form labelLocation="left" [showColonAfterLabel]="false" [colCount]="12">
+    <dxo-col-count-by-screen
+      [xs]="2"
+      [sm]="2"
+      [md]="2"
+      [lg]="2"
+    ></dxo-col-count-by-screen>
+    <dxi-item>
+      <div *dxTemplate>
+        <h2 class="page-info-title">Fees Payment</h2>
+      </div>
+    </dxi-item>
+    <dxi-item>
+      <div class="pull-right">
+        <dx-button
+          text="Pay Fees"
+          type="default"
+          (onClick)="onBtnPayFeesClicked(1000.0, '4')"
+          [elementAttr]="{ class: 'd-login-button mt-0 m-0' }"
+        >
+        </dx-button>
+      </div>
+    </dxi-item>
+  </dx-form>
+</div>
+<div class="content-block dx-card responsive-paddings">
+  <system-spinner [grdspin]="true"></system-spinner>
+  <div class="d-con-no-filter-grid-flex-row">
+    <dx-data-grid
+      class="d-grid-no-bacth-actions-filter"
+      [dataSource]="dtsFees"
+      [remoteOperations]="true"
+      keyExpr="id"
+    >
+      <dxo-header-filter [visible]="false"></dxo-header-filter>
+      <dxo-filter-row [visible]="false"></dxo-filter-row>
+      <dxo-scrolling mode="virtual">
+        <!-- or "virtual" | "infinite" -->
+      </dxo-scrolling>
+      <dxo-grouping [contextMenuEnabled]="true"> </dxo-grouping>
+
+      <dxo-column-chooser [enabled]="false"></dxo-column-chooser>
+      <dxo-scrolling mode="virtual"></dxo-scrolling>
+
+      <!-- <dxi-column
+        caption="Profile"
+        [allowExporting]="false"
+        dataField="img"
+        [width]="80"
+        [allowFiltering]="false"
+        [allowSorting]="false"
+        cellTemplate="cellTemplate"
+      >
+        <div *dxTemplate="let temp of 'cellTemplate'">
+          <img class="grd-img" src="{{ temp.data.imgUrl }}" />
+        </div>
+      </dxi-column> -->
+      <dxi-column
+        dataField="rollNumber"
+        [width]="200"
+        alignment="center"
+        caption="Role Number"
+        [groupIndex]="1"
+      ></dxi-column>
+      <dxi-column
+        dataField="studentName"
+        [width]="200"
+        alignment="center"
+        caption="Name"
+        [groupIndex]="0"
+      >
+      </dxi-column>
+      <dxi-column dataField="duration" [width]="250" caption="Fee Duration">
+      </dxi-column>
+      <dxi-column dataField="amount" caption="Total Amount"> </dxi-column>
+      <dxi-column
+        dataField="status"
+        alignment="center"
+        caption="Payment Status"
+      >
+      </dxi-column>
+
+      <dxi-column
+        dataField="id"
+        [width]="110"
+        alignment="center"
+        caption="Action"
+        [allowEditing]="false"
+        [fixed]="true"
+        fixedPosition="right"
+        [allowExporting]="false"
+        [allowFiltering]="false"
+        [allowFixing]="false"
+        [allowGrouping]="false"
+        [allowHeaderFiltering]="false"
+        [allowHiding]="false"
+        [allowReordering]="false"
+        [allowResizing]="false"
+        [allowSearch]="false"
+        [allowSorting]="false"
+        cellTemplate="buttonTemplate"
+      >
+      </dxi-column>
+      <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
+        <div class="d-con-cell-action">
+          <dx-button
+            *ngIf="buttonInfo.data.status == 'Unpaid'"
+            text="Fees"
+            icon="fab fa-amazon-pay"
+            type="success"
+            class="grd-btn px-2"
+            id="btnMainAction-{{ buttonInfo.data.id }}"
+            (click)="
+              onBtnPayFeesClicked(
+                buttonInfo.data.amount,
+                buttonInfo.data.duration
+              )
+            "
+          >
+          </dx-button>
+          <dx-button
+            *ngIf="buttonInfo.data.status == 'Paid'"
+            icon="eyeopen"
+            text="Recipt"
+            type="default"
+            class="grd-btn px-1"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="onFeesReciptbtnClick(buttonInfo.data.id)"
+          >
+          </dx-button>
+        </div>
+      </div>
+      <!-- <dxo-summary>
+        <dxi-total-item column="firstName" summaryType="count" [customizeText]="count">
+        </dxi-total-item>
+      </dxo-summary> -->
+    </dx-data-grid>
+  </div>
+</div>

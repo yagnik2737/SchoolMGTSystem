@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { ManageTimeTableComponent } from './pages/manage-time-table/manage-time-table.component';
 import { LoginComponent } from './shared/login/login.component';
 import { AuthGuardService } from './global/services/auth-guard.service';
 import { UserListComponent } from './pages/Admin/Users/List/user-list.component';
@@ -18,6 +17,9 @@ import { NoticeListComponent } from './pages/Admin/Notice-Board/notice-list/noti
 import { HolidayListComponent } from './pages/Admin/Holiday/holiday-list/holiday-list.component';
 import { ResultListComponent } from './pages/Admin/results/result-list/result-list.component';
 import { ExamResultsComponent } from './pages/Admin/Students/exam-results/exam-results.component';
+import { FeesPaymentComponent } from './pages/Admin/Fees/fees-payment/fees-payment.component';
+import { FeesAmountListComponent } from './pages/Admin/Fees/fees-amount-list/fees-amount-list.component';
+import { FeesPaymentAdminComponent } from './pages/Admin/Fees/fees-payment-admin/fees-payment-admin.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -48,8 +50,18 @@ const routes: Routes = [
     canActivate: [AuthGuardService],
   },
   {
-    path: 'time-table',
-    component: ManageTimeTableComponent,
+    path: 'fees',
+    component: FeesPaymentComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'admin-fees',
+    component: FeesPaymentAdminComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'fees-amount-list',
+    component: FeesAmountListComponent,
     canActivate: [AuthGuardService],
   },
   {
