@@ -25,6 +25,7 @@ export class FeesService extends ServiceBase {
     this.defaultURL + '/InsertUpdateFeesAmount';
   private readonly GetAllFeesPaymentURL =
     this.defaultURL + '/GetAllFeesPayment';
+  private readonly PayFeesByAdminURL = this.defaultURL + '/PayFeesByAdmin';
   constructor(
     private http: HttpClient,
     private userProfileser: UserProfileService
@@ -68,5 +69,9 @@ export class FeesService extends ServiceBase {
 
   public GetAllFeesPayment() {
     return this.http.get(this.GetAllFeesPaymentURL);
+  }
+
+  public PayFeesByAdmin(payload: any) {
+    return this.http.post(this.PayFeesByAdminURL, payload);
   }
 }

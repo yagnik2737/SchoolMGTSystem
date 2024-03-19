@@ -36,13 +36,13 @@ export class UserHomeComponent {
         this.showChangePassword();
       },
     },
-    {
-      text: 'Send Message',
-      icon: 'fa fa-paper-plane',
-      onClick: () => {
-        // this.onSendMessageBusttonClick();
-      },
-    },
+    // {
+    //   text: 'Send Message',
+    //   icon: 'fa fa-paper-plane',
+    //   onClick: () => {
+    //     // this.onSendMessageBusttonClick();
+    //   },
+    // },
     {
       text: 'Logout',
       icon: 'arrowright',

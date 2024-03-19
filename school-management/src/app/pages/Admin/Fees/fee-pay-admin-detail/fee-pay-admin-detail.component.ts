@@ -4,6 +4,8 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { ButtonOptions } from 'src/app/global/helpers/utility-classes';
 import { UserProfileService } from 'src/app/global/services/user-profile.service';
+import { FeesService } from '../Service/fees.service';
+import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
 
 @Component({
   selector: 'app-fee-pay-admin-detail',
@@ -15,24 +17,35 @@ export class FeePayAdminDetailComponent extends DetailBase implements OnInit {
   rForm: FormGroup;
   dtsPaymentType: Array<any> = [{ name: 'Cheque' }, { name: 'Cash' }];
   DtsInstallments: Array<any> = [
-    { id: 1, name: 'First 6 Month' },
-    { id: 2, name: 'Last 6 Month' },
+    { id: '1', name: 'First 6 Month' },
+    { id: '2', name: 'Last 6 Month' },
   ];
   studentId: any = 0;
   feesamount: any = 0;
-  feeschedualId: any = 1;
+  feeschedualId: any = 0;
   Duration: any;
 
   ngOnInit(): void {
     this.initPopupToolbarItems();
     this.onLookupPopupInitialized();
     this.InitForm();
+
+    this.rForm.controls['paymentType'].valueChanges.subscribe((res) => {
+      if (res == 'Cheque') {
+        this.rForm.get('payMentId').addValidators(Validators.required);
+        this.rForm.get('payMentId').updateValueAndValidity();
+      } else {
+        this.rForm.get('payMentId').clearValidators();
+        this.rForm.get('payMentId').updateValueAndValidity();
+      }
+    });
   }
 
   constructor(
     public spin: NgxSpinnerService,
     public fb: FormBuilder,
-    public profileser: UserProfileService
+    public profileser: UserProfileService,
+    public feeser: FeesService
   ) {
     super(spin);
   }
@@ -41,8 +54,8 @@ export class FeePayAdminDetailComponent extends DetailBase implements OnInit {
     this.rForm = this.fb.group({
       id: [0],
       studId: [this.studentId],
-      feesAmount: [this.feesamount],
-      feesSchedualId: [this.feeschedualId],
+      feesAmount: [this.feesamount.toString()],
+      feesSchedualId: [this.feeschedualId.toString()],
       paymentType: [null, Validators.required],
       payMentId: [null, Validators.required],
       createdBy: [this.profileser.UserId],
@@ -60,7 +73,12 @@ export class FeePayAdminDetailComponent extends DetailBase implements OnInit {
         this.isDataProcessing
       ),
       new ButtonOptions('', false, null, this.isDataProcessing),
-      new ButtonOptions('', true, this.onBtnSaveClick, this.isDataProcessing),
+      new ButtonOptions(
+        'Pay',
+        true,
+        this.onBtnSaveClick,
+        this.isDataProcessing
+      ),
       new ButtonOptions('', false, null, this.isDataProcessing),
       new ButtonOptions('', false, null, this.isDataProcessing)
     );
@@ -69,12 +87,26 @@ export class FeePayAdminDetailComponent extends DetailBase implements OnInit {
   InitEditor() {
     this.popupVisible = true;
   }
+
   onBtnCancelClick = () => {
     this.popupVisible = false;
   };
 
   onBtnSaveClick = () => {
     console.log(this.rForm.value);
+    if (this.rForm.valid) {
+      this.feeser.PayFeesByAdmin(this.rForm.value).subscribe((res: any) => {
+        if (res.success) {
+          CustomDialogHelper.notifySuccessMsg(res.message);
+          this.isDataSaved = true;
+          this.popupVisible = false;
+        }
+      });
+    } else {
+      CustomDialogHelper.notifyErrorMsg('Please Fill All Required Fields');
+    }
+    this.feeser.PayFeesByAdmin(this.rForm.value);
+    console.log(this.rForm);
   };
 
   @HostListener('window:resize', ['$event'])

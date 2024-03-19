@@ -248,7 +248,7 @@ namespace ManageBackend.Services.Fees
                                    .Replace("#Date#", Convert.ToDateTime(obj.date).ToString("dd MMMM yyyy"))
                                    .Replace("#PayMethod#", obj.paymethod)
                                    .Replace("#PaymentId#", obj.paymethod == "Cheque" ? "Cheque Number" : "TransactionId")
-                                   .Replace("#PaymentIdValue#", obj.paymentId.ToString())
+                                   .Replace("#PaymentIdValue#", obj.paymentId == null ? "-" : obj.paymentId.ToString())
                                    .Replace("#Duration#", obj.duration.ToString())
                                    .Replace("#InvoiceNo#", obj.invoiceNo.ToString())
 
