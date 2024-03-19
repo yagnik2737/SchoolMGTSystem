@@ -167,17 +167,6 @@
               [colCount]="2"
               class="d-profile-setting"
             >
-              <dxi-item [colSpan]="2">
-                <dx-text-area
-                  height="85"
-                  [readOnly]="true"
-                  maxLength="85"
-                  label="Address *"
-                  formControlName="address"
-                  [autoResizeEnabled]="false"
-                >
-                </dx-text-area>
-              </dxi-item>
               <dxi-item>
                 <dx-text-box
                   label="Father Mobile No."
@@ -191,6 +180,17 @@
                   formControlName="phoneNo"
                   [readOnly]="true"
                 ></dx-text-box>
+              </dxi-item>
+              <dxi-item [colSpan]="2">
+                <dx-text-area
+                  height="85"
+                  [readOnly]="true"
+                  maxLength="85"
+                  label="Address *"
+                  formControlName="address"
+                  [autoResizeEnabled]="false"
+                >
+                </dx-text-area>
               </dxi-item>
               <!-- <dxi-item [colSpan]="2" [colCount]="3" >
               <dxi-item>

@@ -6,10 +6,10 @@
   padding-bottom: 0px;
 }
 
-.d-con-no-filter-grid-flex-row {
+.d-grid-no-bacth-actions-filter {
   display: flex;
   flex-direction: row;
-  height: calc(100vh - 265px);
+  height: calc(100vh - 291px);
   .screen-x-small & {
     height: calc(100vh - 275px);
   }

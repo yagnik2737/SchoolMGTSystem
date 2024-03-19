@@ -220,7 +220,7 @@ export const navigation = [
   // -------------------------------TECHER-------------------------------------------
   {
     text: 'DASHBOARD',
-    icon: 'fas fa-stream',
+    icon: 'bx bxs-dashboard f-25',
     levelType: 'Teacher',
     items: [
       {
@@ -277,7 +277,7 @@ export const navigation = [
     text: 'DASHBOARD',
     path: '/dashboard',
     levelType: 'Student',
-    icon: 'fas fa-stream',
+    icon: 'bx bxs-dashboard f-25',
   },
   {
     text: 'STUDENT PROFILE',
@@ -309,10 +309,10 @@ export const navigation = [
     icon: 'fas fa-images',
     levelType: 'Student',
   },
-  {
-    text: 'STUDY MATERIAL',
-    path: '/material',
-    icon: 'fa fa-list',
-    levelType: 'Student',
-  },
+  // {
+  //   text: 'STUDY MATERIAL',
+  //   path: '/material',
+  //   icon: 'fa fa-list',
+  //   levelType: 'Student',
+  // },
 ];

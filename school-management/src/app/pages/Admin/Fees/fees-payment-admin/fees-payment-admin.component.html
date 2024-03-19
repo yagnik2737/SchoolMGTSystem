@@ -32,14 +32,19 @@
       [dataSource]="dtsFees"
       [remoteOperations]="true"
       keyExpr="id"
+      (onExporting)="onExporting($event)"
     >
-      <dxo-header-filter [visible]="false"></dxo-header-filter>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
       <dxo-filter-row [visible]="false"></dxo-filter-row>
       <dxo-scrolling mode="virtual">
         <!-- or "virtual" | "infinite" -->
       </dxo-scrolling>
+      <dxo-export [enabled]="true"> </dxo-export>
       <dxo-grouping [contextMenuEnabled]="true"> </dxo-grouping>
-
+      <dxo-group-panel
+        [allowColumnDragging]="false"
+        [visible]="true"
+      ></dxo-group-panel>
       <dxo-column-chooser [enabled]="false"></dxo-column-chooser>
       <dxo-scrolling mode="virtual"></dxo-scrolling>
 
