@@ -300,3 +300,5 @@ D:\FinalProject\ManageBackend\bin\Debug\net8.0\runtimes\win-x64\native\libHarfBu
 D:\FinalProject\ManageBackend\bin\Debug\net8.0\runtimes\win-x86\native\libHarfBuzzSharp.dll
 D:\angular\BCA SEM-6 Project\Managebackend\bin\Debug\net8.0\Newtonsoft.Json.dll
 D:\angular\BCA SEM-6 Project\Managebackend\bin\Debug\net8.0\RazorPay Core.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\FinalProject\ManageBackend\bin\Debug\net8.0\RazorPay Core.dll
