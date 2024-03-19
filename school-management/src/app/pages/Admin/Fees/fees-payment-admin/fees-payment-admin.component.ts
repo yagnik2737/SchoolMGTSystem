@@ -25,7 +25,6 @@ export class FeesPaymentAdminComponent extends ListBase implements OnInit {
   ngOnInit(): void {
     this.InitData();
   }
-
   constructor(
     private spin: NgxSpinnerService,
     private feesser: FeesService,
@@ -37,7 +36,6 @@ export class FeesPaymentAdminComponent extends ListBase implements OnInit {
   InitData() {
     super.TogglegridLoadingPanel(true);
     this.feesser.GetAllFeesPayment().subscribe((res: any) => {
-      console.log(res);
       super.TogglegridLoadingPanel(false);
       this.dtsFees = res;
     });
@@ -63,9 +61,9 @@ export class FeesPaymentAdminComponent extends ListBase implements OnInit {
     );
     const detailInstance = this.FeepayADminDetailComREf.instance;
     detailInstance.feesamount = data.amount;
-    detailInstance.Duration = data.month;
-    console.log(data);
+
     detailInstance.studentId = data.studId;
+    detailInstance.feeschedualId = data.month;
     detailInstance.popupTitle = 'Fees Payment : ' + data.studentName;
     detailInstance.InitEditor();
 
