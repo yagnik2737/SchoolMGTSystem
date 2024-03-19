@@ -151,13 +151,13 @@ export const navigation = [
   },
   {
     text: 'TEACHER',
-    path: '/new-teacher',
+    path: '/Teacher',
     icon: 'fas fa-chalkboard-teacher',
     levelType: 'Clerk',
   },
   {
     text: 'STUDENT',
-    path: '/student',
+    path: '/Student',
     icon: 'fas fa-user-graduate',
     levelType: 'Clerk',
   },
@@ -170,7 +170,7 @@ export const navigation = [
 
   // {
   //   text: 'TIME SHEET',
-  //   path: '/new-time-sheet',
+  //   path: '/time-table',
   //   icon: 'fa fa-calendar-check',
   //   levelType: 'Clerk',
   // },
@@ -180,12 +180,12 @@ export const navigation = [
     icon: 'fas fa-chart-bar',
     levelType: 'Clerk',
   },
-  {
-    text: 'TIME TABLE',
-    path: '/New-time-table',
-    icon: 'fas fa-calendar-alt',
-    levelType: 'Clerk',
-  },
+  // {
+  //   text: 'TIME TABLE',
+  //   path: '/time-table',
+  //   icon: 'fas fa-calendar-alt',
+  //   levelType: 'Clerk',
+  // },
   {
     text: 'NOTICE BOARD',
     path: '/notice-board',
@@ -204,18 +204,18 @@ export const navigation = [
     icon: 'fas fa-umbrella-beach',
     levelType: 'Clerk',
   },
-  {
-    text: 'PEON & Cleaner',
-    path: '/new-staff',
-    icon: 'fas fa-people-carry',
-    levelType: 'Clerk',
-  },
-  {
-    text: 'STUDY MATERIAL',
-    path: '/material',
-    icon: 'fa fa-list',
-    levelType: 'Clerk',
-  },
+  // {
+  //   text: 'PEON & Cleaner',
+  //   path: '/new-staff',
+  //   icon: 'fas fa-people-carry',
+  //   levelType: 'Clerk',
+  // },
+  // {
+  //   text: 'STUDY MATERIAL',
+  //   path: '/material',
+  //   icon: 'fa fa-list',
+  //   levelType: 'Clerk',
+  // },
 
   // -------------------------------TECHER-------------------------------------------
   {

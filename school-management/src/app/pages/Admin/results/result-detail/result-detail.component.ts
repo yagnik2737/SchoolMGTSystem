@@ -22,6 +22,7 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
   @Input() standardId: any;
   @Input() TotalMarks: any;
   @Input() schedualId: any;
+  @Input() details:any;
   isReadonly:boolean=false;
   rForm: FormGroup;
   dtsstd:any[]=[];
@@ -43,6 +44,7 @@ datasource:any[]=[];
   }
 
   ngOnInit(): void {
+    console.log(this.details,"details")
     this.rForm = this.fb.group({
       resultId: new FormControl(0),
       stdId: new FormControl(0),
@@ -122,14 +124,31 @@ datasource:any[]=[];
           if(ele.studentId == detail.data.studentId){
             ele.obtainMarks = totalObtMark;
             ele.persantage = totalObtMark * 100 / totalMarks;
-            ele.decision = ele.persantage > 33 && ele.m1 > 33 && ele.m2 > 33 && ele.m3 > 33 && ele.m4 > 33 && ele.m5 > 33 && ele.m6 > 33 && ele.m7 > 33 ? "Pass" : "Fail";
+            ele.decision = this.getDecision(ele) 
             ele.grad = ele.persantage > 90 ? "A+" : ele.persantage > 80 && ele.persantage < 90  ? "A" : ele.persantage > 70 && ele.persantage < 80  ? "B" : ele.persantage > 60 && ele.persantage < 70  ? "C" : ele.persantage > 50 && ele.persantage < 60  ? "D" : ele.persantage > 40 && ele.persantage < 50  ? "E" : ""
           }
         })
       }
-
     }
-    console.log(detail,this.datasource)
+  }
+
+  getDecision(data):string{
+    if(data != null){
+      return data.persantage > 33 && data.m1 > this.getPassingMark(1)  && data.m2 > this.getPassingMark(2) && data.m3 > this.getPassingMark(3) && data.m4 > this.getPassingMark(4) && data.m5 > this.getPassingMark(5) && data.m6 > this.getPassingMark(6) && data.m7 > this.getPassingMark(7) ? "Pass" : "Fail";
+    }else{
+      return ""
+    }
+  }
+
+  getPassingMark(sid):number{
+    var passMark: number = 0;
+    if(sid == this.details[`s${sid}id`]){
+      let mark = Number(this.details[`s${sid}tmarks`].trim());
+       passMark = mark * 33 / 100;
+      return passMark;
+    }else{
+      return 33;
+    }
   }
 
   getStudentName(studentId){

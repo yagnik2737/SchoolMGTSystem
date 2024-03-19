@@ -183,6 +183,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
             );
             const detailInstance = this.ResultDetailComponent.instance;
             detailInstance.popupTitle = 'Result Configration';
+            detailInstance.details = dto;
             
             detailInstance.TotalMarks = tmarks;
             detailInstance.standardId = this.rForm.value.stdId;
