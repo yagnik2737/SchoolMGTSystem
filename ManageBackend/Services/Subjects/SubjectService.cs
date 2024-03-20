@@ -68,7 +68,32 @@ namespace ManageBackend.Services.Subjects
             return outputDTO;
         }
 
+        public async Task<string> getSubjectNameByCsv(string ids)
+        {
+            try
+            {
+                var subjectIds = ids.Split(',');
+                var subjectName = "";
+                foreach (var item in subjectIds)
+                {
+                    var subject = await _context.Subjects.Where(ar => ar.Id == Convert.ToInt32(item)).FirstOrDefaultAsync();
+                    if (subject != null)
+                    {
+                        subjectName += subject.Name + ", ";
+                    }
+                }
+                if (subjectName.Trim().EndsWith(","))
+                {
+                    subjectName = subjectName.Trim().Remove(subjectName.Length - 2,1);
+                };
+                return subjectName;
 
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
 
         public async Task<SubjectBasicDTO> GetById(long Id)
         {

@@ -11,5 +11,6 @@ namespace ManageBackend.Services.Subjects
         public Task<SubjectBasicDTO> Create(SubjectBasicDTO inputDTO);
         public Task<SubjectBasicDTO> Delete(int subId);
         public Task<List<SubjectstdDTO>> GetSubjectbyStandId(int standId);
+        public Task<string> getSubjectNameByCsv(string ids);
     }
 }

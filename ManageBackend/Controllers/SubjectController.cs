@@ -60,6 +60,20 @@ namespace ManageBackend.Controllers
             }
         }
 
+        [HttpGet("getSubjectNameByCsv")]
+        public async Task<IActionResult> getSubjectNameByCsv(string ids)
+        {
+            try
+            {
+                var obj = new { name = await _service.getSubjectNameByCsv(ids) };
+                return Ok(obj);
+
+            }catch (Exception ex)
+            {
+                return BadRequest();
+            }
+        }
+
         
 
         [HttpGet]
