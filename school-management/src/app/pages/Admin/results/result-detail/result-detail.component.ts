@@ -11,6 +11,7 @@ import { PdfViewerComponent } from 'src/app/shared/pdf-viwer/pdf-viewer/pdf-view
 import { StudentService } from '../../Students/studentService';
 import { forkJoin } from 'rxjs';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
+import { GlobalClass } from 'src/app/global/helpers/globalClass';
 
 @Component({
   selector: 'app-result-detail',
@@ -22,14 +23,16 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
   @Input() standardId: any;
   @Input() TotalMarks: any;
   @Input() schedualId: any;
-  @Input() details:any;
-  isReadonly:boolean=false;
+  @Input() details: any;
+  @Input() dtsSubject: Array<any> = [];
+  public subjectName: any[];
+  isReadonly: boolean = false;
   rForm: FormGroup;
-  dtsstd:any[]=[];
-dtsSchedual:any[]=[];
-dtsSubjects:any[]=[];
-dtsStudents:any[]=[];
-datasource:any[]=[];
+  dtsstd: any[] = [];
+  dtsSchedual: any[] = [];
+  dtsSubjects: any[] = [];
+  dtsStudents: any[] = [];
+  datasource: any[] = [];
   constructor(
     private ngxspinner: NgxSpinnerService,
     private stdser: StandardService,
@@ -37,6 +40,7 @@ datasource:any[]=[];
     private resservice: ResultService,
     private subservice: SubjectService,
     private student: StudentService,
+    public global: GlobalClass,
     private fb: FormBuilder,
     private componentFactoryResolver: ComponentFactoryResolver
   ) {
@@ -44,7 +48,6 @@ datasource:any[]=[];
   }
 
   ngOnInit(): void {
-    console.log(this.details,"details")
     this.rForm = this.fb.group({
       resultId: new FormControl(0),
       stdId: new FormControl(0),
@@ -62,26 +65,35 @@ datasource:any[]=[];
       persantage: new FormControl(0),
       decision: new FormControl(null),
       grad: new FormControl(null),
-      studentName:new FormControl(null),
-      div:new FormControl(null)
+      studentName: new FormControl(null),
+      div: new FormControl(null)
     });
-    if(this.standardId > 0){
+
+
+    if (this.standardId > 0) {
       this.rForm.controls['stdId'].setValue(this.standardId);
     }
-    if(this.schedualId > 0){
+    if (this.schedualId > 0) {
       this.rForm.controls['schedualId'].setValue(this.schedualId);
     }
+    if (this.datasource.length > 0) {
+      this.datasource.forEach(ele => {
+        this.setResultDetails(ele)
+      })
+    }
+
     this.initPopupToolbarItems();
     this.popupVisible = true;
   }
 
   initdata() {
+    console.log("inItData")
     var datasource = [
       this.stdser.getAllStandards(),
       this.schedualser.getAllScheduals(),
       this.subservice.getAllSubject(),
       this.student.getAllStudent(this.standardId),
-      this.resservice.GetAllResults(this.standardId,this.schedualId,this.TotalMarks)
+      this.resservice.GetAllResults(this.standardId, this.schedualId, this.TotalMarks)
     ];
     forkJoin(datasource).subscribe((res: any) => {
       this.dtsstd = res[0];
@@ -89,73 +101,73 @@ datasource:any[]=[];
       this.dtsSubjects = res[2];
       this.dtsStudents = res[3];
       this.datasource = res[4];
-      console.log(this.datasource)
     });
     this.popupVisible = true;
-  }
-  logEvent(event){
+  };
+
+  logEvent(event) {
     let rowIndex = event.prevRowIndex > 0 ? event.prevRowIndex : event.newRowIndex;
     let cellIndex = event.prevColumnIndex > 0 ? event.prevColumnIndex : event.newColumnIndex;
     setTimeout(() => {
-      if(event.rows != null && event.rows.length > 0){
-        event.rows.forEach((ele,idx) => {
-          if(idx == rowIndex){
-            if(ele.values != null && ele.values.length > 0){
+      if (event.rows != null && event.rows.length > 0) {
+        event.rows.forEach((ele, idx) => {
+          if (idx == rowIndex) {
+            if (ele.values != null && ele.values.length > 0) {
               this.setResultDetails(ele)
             }
           }
         })
       }
-    },0)
+    }, 0)
   }
 
-  setResultDetails(detail){
-    if(detail != null){
+  setResultDetails(detail) {
+    if (detail != null) {
       let totalObtMark = 0;
       let totalMarks = detail.data.totalMarks;
       let decision = "Fail"
-      detail.values.forEach((ele,i) =>{
-        if(i != 0 && i < 8){
+      detail.values.forEach((ele, i) => {
+        if (i != 0 && i < 8) {
           totalObtMark += ele;
         }
       });
-      if(totalObtMark > 0 && totalMarks > 0){
+      if (totalObtMark > 0 && totalMarks > 0) {
         this.datasource.forEach(ele => {
-          if(ele.studentId == detail.data.studentId){
+          if (ele.studentId == detail.data.studentId) {
             ele.obtainMarks = totalObtMark;
             ele.persantage = totalObtMark * 100 / totalMarks;
-            ele.decision = this.getDecision(ele) 
-            ele.grad = ele.persantage > 90 ? "A+" : ele.persantage > 80 && ele.persantage < 90  ? "A" : ele.persantage > 70 && ele.persantage < 80  ? "B" : ele.persantage > 60 && ele.persantage < 70  ? "C" : ele.persantage > 50 && ele.persantage < 60  ? "D" : ele.persantage > 40 && ele.persantage < 50  ? "E" : ""
+            ele.decision = this.getDecision(ele)
+            ele.grad = ele.persantage > 90 ? "A+" : ele.persantage > 80 && ele.persantage < 90 ? "A" : ele.persantage > 70 && ele.persantage < 80 ? "B" : ele.persantage > 60 && ele.persantage < 70 ? "C" : ele.persantage > 50 && ele.persantage < 60 ? "D" : ele.persantage > 40 && ele.persantage < 50 ? "E" : ""
           }
         })
       }
     }
   }
 
-  getDecision(data):string{
-    if(data != null){
-      return data.persantage > 33 && data.m1 > this.getPassingMark(1)  && data.m2 > this.getPassingMark(2) && data.m3 > this.getPassingMark(3) && data.m4 > this.getPassingMark(4) && data.m5 > this.getPassingMark(5) && data.m6 > this.getPassingMark(6) && data.m7 > this.getPassingMark(7) ? "Pass" : "Fail";
-    }else{
+  getDecision(data): string {
+    if (data != null) {
+      return data.persantage > 33 && data.m1 > this.getPassingMark(1) && data.m2 > this.getPassingMark(2) && data.m3 > this.getPassingMark(3) && data.m4 > this.getPassingMark(4) && data.m5 > this.getPassingMark(5) && data.m6 > this.getPassingMark(6) && data.m7 > this.getPassingMark(7) ? "Pass" : "Fail";
+    } else {
       return ""
     }
   }
 
-  getPassingMark(sid):number{
+  getPassingMark(sid): number {
     var passMark: number = 0;
-    if(sid == this.details[`s${sid}id`]){
+    if (sid == this.details[`s${sid}id`]) {
       let mark = Number(this.details[`s${sid}tmarks`].trim());
-       passMark = mark * 33 / 100;
+      passMark = mark * 33 / 100;
       return passMark;
-    }else{
+    } else {
       return 33;
     }
   }
 
-  getStudentName(studentId){
-   if(studentId != null){
-    let student = this.dtsStudents.find(a => a.id == studentId)
-    return student.firstName;
-  } else return null;
+  getStudentName(studentId) {
+    if (studentId != null) {
+      let student = this.dtsStudents.find(a => a.id == studentId)
+      return student.firstName;
+    } else return null;
     // this.getMarksValue()
   }
 
@@ -181,15 +193,15 @@ datasource:any[]=[];
     );
   };
 
-  customizeValue(data){
-    return `Percentage : %${data.value * 100 / 700}` 
+  customizeValue(data) {
+    return `Percentage : %${data.value * 100 / 700}`
   }
 
-  calculateSelectedRow(option){
+  calculateSelectedRow(option) {
     return `Percentage : %${option.value / 100 * 700}`
   }
 
-  getSubjectName(sid){
+  getSubjectName(sid) {
     return this.dtsSubjects.find(ar => ar.id == sid).name;
   }
   getMarksValue() {
@@ -227,12 +239,16 @@ datasource:any[]=[];
 
   onBtnSaveClick = () => {
     this.resservice.InsertUpdateRuselt(this.datasource).subscribe(res => {
-        this.popupVisible =false
-        CustomDialogHelper.notifySuccessMsg("Result Updated Successfully!!..");
-    },error =>{
+      this.popupVisible = false
+      CustomDialogHelper.notifySuccessMsg("Result Updated Successfully!!..");
+    }, error => {
       CustomDialogHelper.notifyErrorMsg("Somthing went wrong please try again.")
     })
 
-   }
+  };
+
+  getSubjectNameBYid(idx) {
+    return this.dtsSubject[idx];
+  }
 
 }

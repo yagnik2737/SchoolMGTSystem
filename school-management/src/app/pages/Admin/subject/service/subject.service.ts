@@ -10,6 +10,7 @@ export class SubjectService extends ServiceBase {
   private readonly getAllSubjectURL = this.defaultURL + 'Subject/getAllSubject';
   private readonly getStandardURL = this.defaultURL + 'Standard';
   private readonly getByIdURL = this.defaultURL + 'Subject/getById/';
+  private readonly getSubjectNameByIdsURL = this.defaultURL + 'Subject/getSubjectNameByCsv';
   private readonly InsertUpdateSubjectURL =
     this.defaultURL + 'Subject/InsertUpdate';
   constructor(private http: HttpClient) {
@@ -26,6 +27,10 @@ export class SubjectService extends ServiceBase {
 
   getSubjectById(id: any) {
     return this.http.get(this.getByIdURL + `${id}`);
+  }
+
+  getSubjectNameByIds(id: string) {
+    return this.http.get(this.getSubjectNameByIdsURL + `?ids=${id}`);
   }
 
   InsertUpdateSubject(object) {
