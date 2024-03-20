@@ -71,13 +71,27 @@
               {{getStudentName(temp.data.studentId)}}
             </div>
           </dxi-column>
-          <dxi-column caption="Gujarati" alignment="left" dataType="number" dataField="m1"></dxi-column>
-          <dxi-column caption="English" alignment="left" dataType="number" [allowEditing]="true" dataField="m2"></dxi-column>
-          <dxi-column caption="Social Science" alignment="left" dataType="number" [allowEditing]="true" dataField="m3"></dxi-column>
-          <dxi-column caption="Hindi" alignment="left" dataType="number" [allowEditing]="true" dataField="m4"></dxi-column>
-          <dxi-column caption="Mathemetics" alignment="left" dataType="number" [allowEditing]="true" dataField="m5"></dxi-column>
-          <dxi-column caption="Sports" alignment="left" dataType="number" [allowEditing]="true" dataField="m6"></dxi-column>
-          <dxi-column caption="sanskrit" alignment="left" dataType="number" [allowEditing]="true" dataField="m7"></dxi-column>
+          <dxi-column [caption]="getSubjectNameBYid(0)" alignment="left" dataType="number" dataField="m1">
+            <dxi-validation-rule type="range" [min]="0" [max]="details.s1tmarks" message="Marks must be between 0 and {{details.s1tmarks}}"></dxi-validation-rule>  
+          </dxi-column>
+          <dxi-column [caption]="getSubjectNameBYid(1)" alignment="left" dataType="number" [allowEditing]="true" dataField="m2">
+            <dxi-validation-rule type="range" [min]="0" [max]="details.s2tmarks" message="Marks must be between 0 and {{details.s2tmarks}}"></dxi-validation-rule>  
+          </dxi-column>
+          <dxi-column [caption]="getSubjectNameBYid(2)" alignment="left" dataType="number" [allowEditing]="true" dataField="m3">
+            <dxi-validation-rule type="range" [min]="0" [max]="details.s3tmarks" message="Marks must be between 0 and {{details.s3tmarks}}"></dxi-validation-rule>  
+          </dxi-column>
+          <dxi-column [caption]="getSubjectNameBYid(3)" alignment="left" dataType="number" [allowEditing]="true" dataField="m4">
+            <dxi-validation-rule type="range" [min]="0" [max]="details.s4tmarks" message="Marks must be between 0 and {{details.s4tmarks}}"></dxi-validation-rule>  
+          </dxi-column>
+          <dxi-column [caption]="getSubjectNameBYid(4)" alignment="left" dataType="number" [allowEditing]="true" dataField="m5">
+            <dxi-validation-rule type="range" [min]="0" [max]="details.s5tmarks" message="Marks must be between 0 and {{details.s5tmarks}}"></dxi-validation-rule>  
+          </dxi-column>
+          <dxi-column [caption]="getSubjectNameBYid(5)" alignment="left" dataType="number" [allowEditing]="true" dataField="m6">
+            <dxi-validation-rule type="range" [min]="0" [max]="details.s6tmarks" message="Marks must be between 0 and {{details.s6tmarks}}"></dxi-validation-rule>  
+          </dxi-column>
+          <dxi-column [caption]="getSubjectNameBYid(6)" alignment="left" dataType="number" [allowEditing]="true" dataField="m7">
+            <dxi-validation-rule type="range" [min]="0" [max]="details.s7tmarks" message="Marks must be between 0 and {{details.s1tmarks}}"></dxi-validation-rule>  
+          </dxi-column>
           <dxi-column caption="Total Marks" alignment="left" [allowEditing]="false" dataField="totalMarks"></dxi-column>
           <dxi-column caption="Obt Marks" alignment="left" [allowEditing]="false" dataField="obtainMarks"></dxi-column>
           <dxi-column caption="persantage" alignment="left" [allowEditing]="false" dataField="persantage" cellTemplate="numTemplate">

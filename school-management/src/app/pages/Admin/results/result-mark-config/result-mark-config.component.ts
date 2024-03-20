@@ -30,7 +30,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
   public ResultDetailComponent: ComponentRef<ResultDetailComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;
-  TotalMarks: any ;
+  TotalMarks: any;
   dtsstd: Array<any> = [];
   dtsSchedual: Array<any> = [];
   dtsSub: Array<any> = [];
@@ -83,7 +83,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
               this.dtsSub.push(subDetail);
             }
           }
-          console.log(this.dtsSub,"dtsSub");
+          console.log(this.dtsSub, "dtsSub");
         });
     }
   }
@@ -162,7 +162,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
           s6id: this.dtsSub[5]?.sid == undefined ? null : this.dtsSub[5].sid,
           s6tmarks: String(this.dtsSub[5].smark),
           s7id: this.dtsSub[6].sid,
-          s7tmarks: String(this.dtsSub[6] != null? this.dtsSub[6].smark:null),
+          s7tmarks: String(this.dtsSub[6] != null ? this.dtsSub[6].smark : null),
           isPublished: this.rForm.controls['isPublished'].value,
           createdById: this.userproser.UserId,
           updatedById: this.userproser.UserId,
@@ -171,8 +171,8 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
         this.resservice.InsertUpdateMarks(dto).subscribe((res: any) => {
           if (res.success) {
             var tmarks = 0;
-            this.dtsSub.forEach((ele:any)=>{
-              tmarks +=  Number(ele.smark)
+            this.dtsSub.forEach((ele: any) => {
+              tmarks += Number(ele.smark)
             });
             this.isDataSaved = true;
             CustomDialogHelper.notifySuccessMsg(res.message);
@@ -183,14 +183,25 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
             );
             const detailInstance = this.ResultDetailComponent.instance;
             detailInstance.popupTitle = 'Result Configration';
-            
+            detailInstance.details = dto;
+
+            let ids: string = "";
+            this.dtsSub.forEach(ele => {
+              if (ele.sid > 0) {
+                ids += String(ele.sid) + ",";
+              }
+            });
+
+            this.subservice.getSubjectNameByIds(ids.substring(0, ids.length - 1)).subscribe((res: any) => {
+              detailInstance.dtsSubject = this.global.GetArrayFromCSV(res.name);
+            })
+
             detailInstance.TotalMarks = tmarks;
             detailInstance.standardId = this.rForm.value.stdId;
-            detailInstance.schedualId = this.rForm.value.schedualId;         
+            detailInstance.schedualId = this.rForm.value.schedualId;
             detailInstance.initdata();
           }
         });
-        console.log(this.dtsSub);
       } else {
         CustomDialogHelper.notifyErrorMsg(
           'Minimum 5 Subject Required For Generate Reult please Configure Subjects!!'
