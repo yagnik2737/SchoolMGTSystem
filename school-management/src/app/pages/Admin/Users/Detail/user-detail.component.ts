@@ -33,12 +33,8 @@ export class UserDetailComponent extends DetailBase implements OnInit {
   min: Date = new Date(1980, 0, 1);
   public dtsRole: any = [
     {
-      id: 1,
-      name: 'Administrator',
-    },
-    {
       id: 2,
-      name: 'Clerk',
+      name: 'Administrator',
     },
   ];
 
@@ -126,7 +122,7 @@ export class UserDetailComponent extends DetailBase implements OnInit {
       byteImg: [null],
       joiningDate: [null, Validators.required],
       empCode: [''],
-      roleId: [null, Validators.required],
+      roleId: [2],
       createdById: [this.userprofileser.UserId],
     });
 

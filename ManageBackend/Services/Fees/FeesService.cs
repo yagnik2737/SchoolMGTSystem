@@ -208,6 +208,8 @@ namespace ManageBackend.Services.Fees
                                   Id = amt.Id,
                                   Standard = standard.Name,
                                   Month = amt.Month == 1 ? "First 6 Month" : "Last 6 month",
+                                  MonthId = amt.Month,
+                                  StandardId = standard.Id ,
                                   Amount = amt.Amount,
                                   CreatedDate = amt.CreatedDate ,
                               }).ToListAsync();

@@ -37,14 +37,46 @@ export class SideNavComponent implements OnInit {
   get menus() {
     if (!this._menus) {
       this._menus = navigation
-        .filter((f) => f.levelType === this.userprofileSer.Role)
+        .filter(
+          (f) =>
+            f.levelType === this.userprofileSer.Role.replace('Super', '').trim()
+        )
         .map((item) => {
           if (item.path && !/^\//.test(item.path)) {
             item.path = `/${item.path}`;
           }
           return { ...item, expanded: false };
         });
+
+        if(this.userprofileSer.RoleId == "1"){
+          this._menus.push( {
+        text: 'SETTINGS',
+        icon: 'fa fa-cog',
+        levelType: 'Admin',
+        items: [
+          {
+            text: 'Subject',
+            path: '/Subjects',
+          },
+          {
+            text: 'Fees Amount List',
+            path: '/fees-amount-list',
+          },
+          {
+            text: 'Admins',
+            path: '/Users',
+          },
+          // {
+          //   text: 'Lookups',
+          //   path: '/lookup',
+          // },
+        ],
+      },)
+        }
     }
+
+
+
     return this._menus;
   }
 

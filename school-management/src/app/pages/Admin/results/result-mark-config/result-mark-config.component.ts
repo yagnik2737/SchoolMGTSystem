@@ -36,6 +36,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
   dtsSub: Array<any> = [];
   dtsSubjects: Array<any> = [];
   iscontrolDesable: boolean = false;
+  RoleId:any = "0"
 
   constructor(
     public global: GlobalClass,
@@ -45,13 +46,14 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
     private resservice: ResultService,
     private subservice: SubjectService,
     private fb: FormBuilder,
-    private userproser: UserProfileService,
+    public userproser: UserProfileService,
     private componentFactoryResolver: ComponentFactoryResolver
   ) {
     super(ngxspinner);
   }
 
   ngOnInit(): void {
+    this.RoleId = this.userproser.RoleId;
     this.initPopupToolbarItems();
     this.rForm.controls['stdId'].valueChanges.subscribe((res: any) => {
       this.getMarksValue();
@@ -183,10 +185,10 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
             );
             const detailInstance = this.ResultDetailComponent.instance;
             detailInstance.popupTitle = 'Result Configration';
-            
+
             detailInstance.TotalMarks = tmarks;
             detailInstance.standardId = this.rForm.value.stdId;
-            detailInstance.schedualId = this.rForm.value.schedualId;         
+            detailInstance.schedualId = this.rForm.value.schedualId;
             detailInstance.initdata();
           }
         });

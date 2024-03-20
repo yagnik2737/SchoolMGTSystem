@@ -38,7 +38,7 @@ namespace ManageBackend.Services.NoticeBoard
 
                                   IsActive = notice.IsActive
                                 }
-                ).ToListAsync();
+                ).OrderByDescending(a => a.CreatedDate).ToListAsync();
             return Notice;
         }
 

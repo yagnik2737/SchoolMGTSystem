@@ -95,12 +95,13 @@ export class FeeAmountDetailComponent extends DetailBase implements OnInit {
       } else {
         console.log(
           this.rForm.controls['standId'].value,
-          this.rForm.controls['amount'].value
+          this.rForm.controls['month'].value,
+          this.dtsAMountList
         );
         var obj = this.dtsAMountList.find(
           (ele) =>
-            ele.stanadrdId == this.rForm.controls['standId'].value &&
-            ele.instalmentsId == this.rForm.controls['month'].value
+            ele.standardId == this.rForm.controls['standId'].value &&
+            ele.monthId == this.rForm.controls['month'].value
         );
         console.log(obj);
         if (obj == null) {

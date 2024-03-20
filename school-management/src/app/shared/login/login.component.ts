@@ -55,10 +55,10 @@ export class LoginComponent {
       lookupValue: 3,
       lookupText: 'Student',
     },
-    {
-      lookupValue: 2,
-      lookupText: 'Clerk',
-    },
+    // {
+    //   lookupValue: 2,
+    //   lookupText: 'Clerk',
+    // },
   ];
 
   constructor(

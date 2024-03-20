@@ -51,19 +51,16 @@ namespace ManageBackend.Services.Users
             inputDTO.Password = BCrypt.Net.BCrypt.HashPassword(inputDTO.Password);
 
             var entity = _mapper.Map<User>(inputDTO);
-
-            if (entity.EmpCode != null)
-            {
-                string str = entity.LastName.Substring(0, 5);
-                entity.EmpCode = str + '-' + entity.EmpCode;
-            }
-
             entity.CreatedDate = DateTime.Now;
             entity.CreatedById = inputDTO.CreatedById;
 
            await _context.Users.AddAsync(entity);
+
            await _context.SaveChangesAsync();
-           var attechmet = await createAttechment(userdata.attchmentObj, entity.Id);
+           entity.EmpCode = "Adm-" + entity.Id.ToString();
+            _context.Users.Update(entity);
+            await _context.SaveChangesAsync();
+            var attechmet = await createAttechment(userdata.attchmentObj, entity.Id);
             if(attechmet == null)
             {
                 throw new Exception("Attechment Not Created");
@@ -99,7 +96,7 @@ namespace ManageBackend.Services.Users
                                    UserName = US.FirstName + " " + US.LastName,
                                    EmailAddress = US.EmailAddress,
                                    RoleName = Rol.Title,
-                                   EmpCode = US.EmpCode,
+                                   EmpCode = "Adm-" + US.Id.ToString(),
                                    PhoneNo = US.PhoneNo,
                                    IsActive = (bool)US.IsActive ? US.IsActive : false,
                                    ImgUrl = US.ByteImg != null ? US.ByteImg : Enums.Defautimg.Admin,
@@ -121,6 +118,7 @@ namespace ManageBackend.Services.Users
                 {
                     var maper = _mapper.Map<UserBasicDTO,User>(inputDTO , userEntity);
                     maper.ModifiedDate = DateTime.Now;
+                    maper.EmpCode = "Adm-" + maper.Id.ToString();
                     _context.Users.Update(maper);
                     await _context.SaveChangesAsync();
                     var attechemnt =await UpdateAttechment(userdata.attchmentObj, maper.Id);

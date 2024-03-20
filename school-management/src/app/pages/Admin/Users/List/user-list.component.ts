@@ -13,7 +13,7 @@ import {
 } from 'src/app/global/helpers/utility-classes';
 import { UserService } from '../Services/user.service';
 import { ListBase } from 'src/app/global/base-class/List-base';
-import {  NgxSpinnerService } from 'ngx-spinner';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { UserDetailComponent } from '../Detail/user-detail.component';
 import { ComponentHelper } from 'src/app/global/helpers/component.helper';
 import { forkJoin } from 'rxjs';
@@ -41,11 +41,11 @@ export class UserListComponent extends ListBase implements OnInit {
 
   public dtsUserDrop: any = [
     {
-      text: 'Administrator',
+      text: 'Super Admin',
       value: 1,
     },
     {
-      text: 'Clerk',
+      text: 'Administrator',
       value: 2,
     },
     {
@@ -166,8 +166,6 @@ export class UserListComponent extends ListBase implements OnInit {
         }
       });
   }
-
-  
 
   public onGrdUsersRowClick(e) {
     this.gridListHelper.onDoubleClick(e);

@@ -20,12 +20,7 @@ export const navigation = [
       // },
     ],
   },
-  {
-    text: 'USERS',
-    path: '/Users',
-    icon: 'bx bxs-user f-25',
-    levelType: 'Admin',
-  },
+
   {
     text: 'TEACHER',
     path: '/Teacher',
@@ -106,25 +101,29 @@ export const navigation = [
   //   icon: 'fa fa-list',
   //   levelType: 'Admin',
   // },
-  {
-    text: 'SETTINGS',
-    icon: 'fa fa-cog',
-    levelType: 'Admin',
-    items: [
-      {
-        text: 'Subject',
-        path: '/Subjects',
-      },
-      {
-        text: 'Fees Amount List',
-        path: '/fees-amount-list',
-      },
-      // {
-      //   text: 'Lookups',
-      //   path: '/lookup',
-      // },
-    ],
-  },
+  // {
+  //   text: 'SETTINGS',
+  //   icon: 'fa fa-cog',
+  //   levelType: 'Admin',
+  //   items: [
+  //     {
+  //       text: 'Subject',
+  //       path: '/Subjects',
+  //     },
+  //     {
+  //       text: 'Fees Amount List',
+  //       path: '/fees-amount-list',
+  //     },
+  //     {
+  //       text: 'Admins',
+  //       path: '/Users',
+  //     },
+  //     // {
+  //     //   text: 'Lookups',
+  //     //   path: '/lookup',
+  //     // },
+  //   ],
+  // },
 
   // -------------------------------Clerk-------------------------------------------
 
