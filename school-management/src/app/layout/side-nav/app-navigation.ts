@@ -22,13 +22,13 @@ export const navigation = [
   },
 
   {
-    text: 'TEACHER',
+    text: 'TEACHERS',
     path: '/Teacher',
     icon: 'fas fa-chalkboard-teacher',
     levelType: 'Admin',
   },
   {
-    text: 'STUDENT',
+    text: 'STUDENTS',
     path: '/Student',
     icon: 'fas fa-user-graduate',
     levelType: 'Admin',
@@ -40,13 +40,13 @@ export const navigation = [
   //   levelType: 'Admin',
   // },
   {
-    text: 'EXAM SCHEDUAL',
+    text: 'EXAM SCHEDULES',
     path: '/exam-schedual',
     icon: 'fas fa-scroll',
     levelType: 'Admin',
   },
   {
-    text: 'RESULT',
+    text: 'MANAGE RESULTS',
     path: '/student-result',
     icon: 'fas fa-chart-bar',
     levelType: 'Admin',
@@ -58,20 +58,20 @@ export const navigation = [
   //   levelType: 'Admin',
   // },
   {
-    text: 'NOTICE BOARD',
+    text: 'MANAGE NOTICE',
     path: '/notice-board',
     icon: 'fas fa-clipboard',
     levelType: 'Admin',
   },
   {
-    text: 'HOLIDAY',
+    text: 'MANAGE HOLIDAYS',
     path: '/holiday',
     icon: 'fas fa-umbrella-beach',
     levelType: 'Admin',
   },
 
   {
-    text: 'PAY FEES',
+    text: 'MANAGE FEES',
     path: '/admin-fees',
     icon: 'fas fa-rupee-sign',
     levelType: 'Admin',
@@ -83,7 +83,7 @@ export const navigation = [
   //   levelType: 'Admin',
   // },
   {
-    text: 'GALLARY',
+    text: 'GALLERY',
     path: '/gallary',
     icon: 'fas fa-images',
     levelType: 'Admin',
@@ -223,7 +223,7 @@ export const navigation = [
     levelType: 'Teacher',
     items: [
       {
-        text: 'Student',
+        text: 'Teacher',
         path: '/dashboard',
       },
     ],
@@ -303,7 +303,7 @@ export const navigation = [
     levelType: 'Student',
   },
   {
-    text: 'GALLARY',
+    text: 'GALLERY',
     path: '/gallary',
     icon: 'fas fa-images',
     levelType: 'Student',

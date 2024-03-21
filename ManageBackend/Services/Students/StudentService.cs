@@ -18,15 +18,15 @@ namespace ManageBackend.Services.Students
             _context = context;
         }
 
-        public async Task<List<studentOutputDTO>> getByFilter(int? standID)
+        public async Task<dynamic> getByFilter(int? standID)
         {
             try
             {
-            List<studentOutputDTO> OutPutDTO = new List<studentOutputDTO>();
+             dynamic OutPutDTO = new List<dynamic> ();
             OutPutDTO = await (from Stu in _context.Students.Where(a => (standID == null || a.StandardId == standID))
                                join stnd in _context.Standards on Stu.StandardId equals stnd.Id
 
-                               select new studentOutputDTO()
+                               select new 
                                {
                                    Id = Stu.Id,
                                    FirstName = Stu.FirstName + "    " + Stu.LastName + "    " + Stu.FatherName,
@@ -39,6 +39,7 @@ namespace ManageBackend.Services.Students
                                    Div = Stu.Div,
                                    IsActive = (bool)Stu.IsActive ? Stu.IsActive : false,
                                    Img = Stu.ByteImg != null ? Stu.ByteImg : Defautimg.Student,
+                                   StuCode = "VS"+ stnd.Id.ToString("00") + Stu.Id.ToString("00000")
 
                                }).OrderBy(a => a.standardId).ThenBy(b => b.RollNo).ToListAsync();
 
@@ -49,6 +50,8 @@ namespace ManageBackend.Services.Students
                 return null;
             }
         }
+
+       
 
         public async Task<StudentBasicDTO> Create(StudentDTO studentData)
         {

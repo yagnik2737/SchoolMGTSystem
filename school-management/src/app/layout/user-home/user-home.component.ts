@@ -20,7 +20,7 @@ import { ComponentHelper } from 'src/app/global/helpers/component.helper';
   styleUrls: ['./user-home.component.scss'],
 })
 export class UserHomeComponent {
-  title = 'Vision Internation School (2024-2025)';
+  title = 'Vision International School (2024-2025)';
   public ChangePasswordComponentRef: ComponentRef<ChangePasswordComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;

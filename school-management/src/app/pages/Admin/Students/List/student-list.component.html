@@ -8,7 +8,7 @@
     ></dxo-col-count-by-screen>
     <dxi-item>
       <div *dxTemplate>
-        <h2 class="page-info-title">Student</h2>
+        <h2 class="page-info-title">Students</h2>
       </div>
     </dxi-item>
     <dxi-item>
@@ -32,10 +32,12 @@
       #grdUsers
       class="d-grid-no-bacth-actions-filter"
       [dataSource]="Students"
-      (onSelectionChanged)="onGrdUsersToolbarPreparing($event)"
       (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
+      (onCellPrepared)="onGrdCellPrepared($event)"
       (onRowClick)="onGrdUsersRowClick($event)"
+      (onExporting)="onExporting($event)"
     >
+      <!-- (onEditorPreparing)="onEditorPreparing($event)" -->
       <dxo-export
         [enabled]="true"
         [fileName]="'Ticket'"
@@ -43,6 +45,13 @@
       >
         <dxo-texts exportAll="Export to Excel"></dxo-texts>
       </dxo-export>
+      <dxo-paging [enabled]="false"></dxo-paging>
+      <dxo-header-filter [visible]="true"></dxo-header-filter>
+
+      <dxo-search-panel
+        [visible]="true"
+        [highlightCaseSensitive]="true"
+      ></dxo-search-panel>
       <dxi-column
         caption="Picture"
         [allowExporting]="false"
@@ -55,6 +64,12 @@
         <div *dxTemplate="let data of 'cellTemplate'">
           <img class="grd-img" [src]="data.value" />
         </div>
+      </dxi-column>
+      <dxi-column
+        dataField="stuCode"
+        caption="GR.No"
+        [showInColumnChooser]="true"
+      >
       </dxi-column>
       <dxi-column
         dataField="firstName"
@@ -76,7 +91,7 @@
         caption="Standard"
         alignment="center"
         [width]="80"
-        [allowHeaderFiltering]="false"
+        [allowHeaderFiltering]="true"
         [allowFiltering]="true"
       >
       </dxi-column>
@@ -100,19 +115,13 @@
       </dxi-column>
       <dxi-column
         dataField="phoneNo"
+        [customizeText]="CustomizePhoneNp"
         caption="Phone"
         [allowHeaderFiltering]="false"
         [allowFiltering]="true"
       >
       </dxi-column>
-      <dxi-column
-        dataField="isActive"
-        caption="Active"
-        [showInColumnChooser]="true"
-        [allowHeaderFiltering]="true"
-        [allowFiltering]="true"
-      >
-      </dxi-column>
+
       <dxi-column [hidingPriority]="0"></dxi-column>
       <dxi-column
         dataField="id"

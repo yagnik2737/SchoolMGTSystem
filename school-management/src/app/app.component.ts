@@ -10,6 +10,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import dxPopup from 'devextreme/ui/popup';
 import * as $ from 'jquery';
 import { ScreenService } from './global/services/screen.service';
+import { UserProfileService } from './global/services/user-profile.service';
 
 @Component({
   selector: 'app-root',
@@ -22,7 +23,7 @@ export class AppComponent {
       .filter((cl) => this.screen.sizes[cl])
       .join(' ');
   }
-  constructor(private authSer: AuthService, private screen: ScreenService) {
+  constructor(private authSer: AuthService, private screen: ScreenService , public userpro : UserProfileService) {
     dxDataGrid.defaultOptions({
       options: {
         loadPanel: null,
@@ -78,5 +79,5 @@ export class AppComponent {
     return this.authSer.isLogin;
   }
 
- 
+
 }

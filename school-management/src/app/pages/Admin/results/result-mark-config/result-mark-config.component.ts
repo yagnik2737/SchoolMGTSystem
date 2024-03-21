@@ -36,7 +36,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
   dtsSub: Array<any> = [];
   dtsSubjects: Array<any> = [];
   iscontrolDesable: boolean = false;
-  RoleId:any = "0"
+  RoleId: any = '0';
 
   constructor(
     public global: GlobalClass,
@@ -85,7 +85,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
               this.dtsSub.push(subDetail);
             }
           }
-          console.log(this.dtsSub, "dtsSub");
+          console.log(this.dtsSub, 'dtsSub');
         });
     }
   }
@@ -94,7 +94,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
     id: [0],
     schedualId: [null, Validators.required],
     stdId: [null, Validators.required],
-    isPublished: [true],
+    isPublished: [false],
     createdDate: [new Date()],
     createdById: [this.userproser.UserId],
   });
@@ -164,7 +164,9 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
           s6id: this.dtsSub[5]?.sid == undefined ? null : this.dtsSub[5].sid,
           s6tmarks: String(this.dtsSub[5].smark),
           s7id: this.dtsSub[6].sid,
-          s7tmarks: String(this.dtsSub[6] != null ? this.dtsSub[6].smark : null),
+          s7tmarks: String(
+            this.dtsSub[6] != null ? this.dtsSub[6].smark : null
+          ),
           isPublished: this.rForm.controls['isPublished'].value,
           createdById: this.userproser.UserId,
           updatedById: this.userproser.UserId,
@@ -174,7 +176,7 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
           if (res.success) {
             var tmarks = 0;
             this.dtsSub.forEach((ele: any) => {
-              tmarks += Number(ele.smark)
+              tmarks += Number(ele.smark);
             });
             this.isDataSaved = true;
             CustomDialogHelper.notifySuccessMsg(res.message);
@@ -187,16 +189,20 @@ export class ResultMarkConfigComponent extends DetailBase implements OnInit {
             detailInstance.popupTitle = 'Result Configration';
             detailInstance.details = dto;
 
-            let ids: string = "";
-            this.dtsSub.forEach(ele => {
+            let ids: string = '';
+            this.dtsSub.forEach((ele) => {
               if (ele.sid > 0) {
-                ids += String(ele.sid) + ",";
+                ids += String(ele.sid) + ',';
               }
             });
 
-            this.subservice.getSubjectNameByIds(ids.substring(0, ids.length - 1)).subscribe((res: any) => {
-              detailInstance.dtsSubject = this.global.GetArrayFromCSV(res.name);
-            })
+            this.subservice
+              .getSubjectNameByIds(ids.substring(0, ids.length - 1))
+              .subscribe((res: any) => {
+                detailInstance.dtsSubject = this.global.GetArrayFromCSV(
+                  res.name
+                );
+              });
 
             detailInstance.TotalMarks = tmarks;
             detailInstance.standardId = this.rForm.value.stdId;

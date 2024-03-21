@@ -7,5 +7,7 @@
 <ng-template #unauthenticated>
   <app-login></app-login>
 </ng-template>
-<app-whatsapp-us> </app-whatsapp-us>
+<ng-container *ngIf="userpro.RoleId == '4'">
+  <app-whatsapp-us> </app-whatsapp-us>
+</ng-container>
 <system-spinner [grdspin]="false"></system-spinner>

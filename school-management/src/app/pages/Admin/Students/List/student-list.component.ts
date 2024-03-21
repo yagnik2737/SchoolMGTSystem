@@ -82,6 +82,37 @@ export class StudentListComponent extends ListBase implements OnInit {
     );
   }
 
+  onGrdCellPrepared(e: any) {
+    if (e.rowType === 'data') {
+      if (e.data?.isActive) {
+        e.cellElement.style.color = '#00354d;';
+      } else {
+        e.cellElement.style.color = 'red';
+      }
+    }
+  }
+
+  // onEditorPreparing(e: any) {
+  //   if (e.dataField == 'phoneNo') {
+  //     e.editorName = 'dxTextBox';
+  //     e.editorOptions.mask = '+91 (000) 000-0000';
+  //   }
+  // }
+
+  CustomizePhoneNp(value: any) {
+    var firstINd = String(value.valueText).slice(0, 1);
+    var last = String(value.valueText).slice(
+      1,
+      String(value.valueText).length - 1
+    );
+
+    return `+${firstINd}1 ${last}`;
+  }
+
+  getLinkValue(data) {
+    return `tel:${data}`;
+  }
+
   private onDropValueChange = (args) => {
     if (args != null) {
       this.selectedStand = args.value;

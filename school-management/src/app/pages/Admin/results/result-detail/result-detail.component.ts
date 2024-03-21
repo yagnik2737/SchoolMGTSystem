@@ -1,4 +1,12 @@
-import { Component, ComponentFactoryResolver, ComponentRef, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import {
+  Component,
+  ComponentFactoryResolver,
+  ComponentRef,
+  Input,
+  OnInit,
+  ViewChild,
+  ViewContainerRef,
+} from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { DetailBase } from 'src/app/global/base-class/Detail-base';
 import { StandardService } from '../../standard/service/standard.service';
@@ -16,7 +24,7 @@ import { GlobalClass } from 'src/app/global/helpers/globalClass';
 @Component({
   selector: 'app-result-detail',
   templateUrl: './result-detail.component.html',
-  styleUrls: ['./result-detail.component.scss']
+  styleUrls: ['./result-detail.component.scss'],
 })
 export class ResultDetailComponent extends DetailBase implements OnInit {
   public popupToolbarItems: any[];
@@ -66,9 +74,8 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
       decision: new FormControl(null),
       grad: new FormControl(null),
       studentName: new FormControl(null),
-      div: new FormControl(null)
+      div: new FormControl(null),
     });
-
 
     if (this.standardId > 0) {
       this.rForm.controls['stdId'].setValue(this.standardId);
@@ -77,9 +84,9 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
       this.rForm.controls['schedualId'].setValue(this.schedualId);
     }
     if (this.datasource.length > 0) {
-      this.datasource.forEach(ele => {
-        this.setResultDetails(ele)
-      })
+      this.datasource.forEach((ele) => {
+        this.setResultDetails(ele);
+      });
     }
 
     this.initPopupToolbarItems();
@@ -87,13 +94,17 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
   }
 
   initdata() {
-    console.log("inItData")
+    console.log('inItData');
     var datasource = [
       this.stdser.getAllStandards(),
       this.schedualser.getAllScheduals(),
       this.subservice.getAllSubject(),
       this.student.getAllStudent(this.standardId),
-      this.resservice.GetAllResults(this.standardId, this.schedualId, this.TotalMarks)
+      this.resservice.GetAllResults(
+        this.standardId,
+        this.schedualId,
+        this.TotalMarks
+      ),
     ];
     forkJoin(datasource).subscribe((res: any) => {
       this.dtsstd = res[0];
@@ -103,52 +114,76 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
       this.datasource = res[4];
     });
     this.popupVisible = true;
-  };
+  }
 
   logEvent(event) {
-    let rowIndex = event.prevRowIndex > 0 ? event.prevRowIndex : event.newRowIndex;
-    let cellIndex = event.prevColumnIndex > 0 ? event.prevColumnIndex : event.newColumnIndex;
+    let rowIndex =
+      event.prevRowIndex > 0 ? event.prevRowIndex : event.newRowIndex;
+    let cellIndex =
+      event.prevColumnIndex > 0 ? event.prevColumnIndex : event.newColumnIndex;
     setTimeout(() => {
       if (event.rows != null && event.rows.length > 0) {
         event.rows.forEach((ele, idx) => {
           if (idx == rowIndex) {
             if (ele.values != null && ele.values.length > 0) {
-              this.setResultDetails(ele)
+              this.setResultDetails(ele);
             }
           }
-        })
+        });
       }
-    }, 0)
+    }, 0);
   }
 
   setResultDetails(detail) {
     if (detail != null) {
       let totalObtMark = 0;
       let totalMarks = detail.data.totalMarks;
-      let decision = "Fail"
+      let decision = 'Fail';
       detail.values.forEach((ele, i) => {
         if (i != 0 && i < 8) {
           totalObtMark += ele;
         }
       });
       if (totalObtMark > 0 && totalMarks > 0) {
-        this.datasource.forEach(ele => {
+        this.datasource.forEach((ele) => {
           if (ele.studentId == detail.data.studentId) {
             ele.obtainMarks = totalObtMark;
-            ele.persantage = totalObtMark * 100 / totalMarks;
-            ele.decision = this.getDecision(ele)
-            ele.grad = ele.persantage > 90 ? "A+" : ele.persantage > 80 && ele.persantage < 90 ? "A" : ele.persantage > 70 && ele.persantage < 80 ? "B" : ele.persantage > 60 && ele.persantage < 70 ? "C" : ele.persantage > 50 && ele.persantage < 60 ? "D" : ele.persantage > 40 && ele.persantage < 50 ? "E" : ""
+            ele.persantage = (totalObtMark * 100) / totalMarks;
+            ele.decision = this.getDecision(ele);
+            ele.grad =
+              ele.persantage >= 90
+                ? 'A+'
+                : ele.persantage >= 80 && ele.persantage < 90
+                ? 'A'
+                : ele.persantage >= 70 && ele.persantage < 80
+                ? 'B'
+                : ele.persantage >= 60 && ele.persantage < 70
+                ? 'C'
+                : ele.persantage >= 50 && ele.persantage < 60
+                ? 'D'
+                : ele.persantage >= 40 && ele.persantage < 50
+                ? 'E'
+                : '';
           }
-        })
+        });
       }
     }
   }
 
   getDecision(data): string {
     if (data != null) {
-      return data.persantage > 33 && data.m1 > this.getPassingMark(1) && data.m2 > this.getPassingMark(2) && data.m3 > this.getPassingMark(3) && data.m4 > this.getPassingMark(4) && data.m5 > this.getPassingMark(5) && data.m6 > this.getPassingMark(6) && data.m7 > this.getPassingMark(7) ? "Pass" : "Fail";
+      return data.persantage > 33 &&
+        data.m1 > this.getPassingMark(1) &&
+        data.m2 > this.getPassingMark(2) &&
+        data.m3 > this.getPassingMark(3) &&
+        data.m4 > this.getPassingMark(4) &&
+        data.m5 > this.getPassingMark(5) &&
+        data.m6 > this.getPassingMark(6) &&
+        data.m7 > this.getPassingMark(7)
+        ? 'Pass'
+        : 'Fail';
     } else {
-      return ""
+      return '';
     }
   }
 
@@ -156,7 +191,7 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
     var passMark: number = 0;
     if (sid == this.details[`s${sid}id`]) {
       let mark = Number(this.details[`s${sid}tmarks`].trim());
-      passMark = mark * 33 / 100;
+      passMark = (mark * 33) / 100;
       return passMark;
     } else {
       return 33;
@@ -165,7 +200,7 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
 
   getStudentName(studentId) {
     if (studentId != null) {
-      let student = this.dtsStudents.find(a => a.id == studentId)
+      let student = this.dtsStudents.find((a) => a.id == studentId);
       return student.firstName;
     } else return null;
     // this.getMarksValue()
@@ -191,18 +226,18 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
       ),
       new ButtonOptions('', false, null, this.isDataProcessing)
     );
-  };
+  }
 
   customizeValue(data) {
-    return `Percentage : %${data.value * 100 / 700}`
+    return `Percentage : %${(data.value * 100) / 700}`;
   }
 
   calculateSelectedRow(option) {
-    return `Percentage : %${option.value / 100 * 700}`
+    return `Percentage : %${(option.value / 100) * 700}`;
   }
 
   getSubjectName(sid) {
-    return this.dtsSubjects.find(ar => ar.id == sid).name;
+    return this.dtsSubjects.find((ar) => ar.id == sid).name;
   }
   getMarksValue() {
     if (
@@ -216,39 +251,41 @@ export class ResultDetailComponent extends DetailBase implements OnInit {
           this.rForm.controls['schedualId'].value
         )
         .subscribe((res: any) => {
-          console.log(res)
+          console.log(res);
           for (var i = 1; i < 8; i++) {
             if (res[`s${i}id`] != 0) {
               var subDetail = {
                 sid: res[`s${i}id`],
                 smark: Number(res[`s${i}tmarks`]),
-                obtmark: 0
+                obtmark: 0,
               };
               this.datasource.push(subDetail);
-              console.log(this.datasource)
+              console.log(this.datasource);
             }
           }
         });
     }
   }
 
-
   onBtnCancelClick = () => {
     this.popupVisible = false;
   };
 
   onBtnSaveClick = () => {
-    this.resservice.InsertUpdateRuselt(this.datasource).subscribe(res => {
-      this.popupVisible = false
-      CustomDialogHelper.notifySuccessMsg("Result Updated Successfully!!..");
-    }, error => {
-      CustomDialogHelper.notifyErrorMsg("Somthing went wrong please try again.")
-    })
-
+    this.resservice.InsertUpdateRuselt(this.datasource).subscribe(
+      (res) => {
+        this.popupVisible = false;
+        CustomDialogHelper.notifySuccessMsg('Result Updated Successfully!!..');
+      },
+      (error) => {
+        CustomDialogHelper.notifyErrorMsg(
+          'Somthing went wrong please try again.'
+        );
+      }
+    );
   };
 
   getSubjectNameBYid(idx) {
     return this.dtsSubject[idx];
   }
-
 }
