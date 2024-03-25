@@ -31,7 +31,7 @@ public partial class Result
 
     public int? ObtainMarks { get; set; }
 
-    public decimal? Persantage { get; set; }
+    public double? Persantage { get; set; }
 
     public string Decision { get; set; }
 

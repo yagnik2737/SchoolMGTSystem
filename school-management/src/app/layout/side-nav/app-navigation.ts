@@ -149,13 +149,13 @@ export const navigation = [
     levelType: 'Clerk',
   },
   {
-    text: 'TEACHER',
+    text: 'TEACHERS',
     path: '/Teacher',
     icon: 'fas fa-chalkboard-teacher',
     levelType: 'Clerk',
   },
   {
-    text: 'STUDENT',
+    text: 'STUDENTS',
     path: '/Student',
     icon: 'fas fa-user-graduate',
     levelType: 'Clerk',
@@ -221,12 +221,7 @@ export const navigation = [
     text: 'DASHBOARD',
     icon: 'bx bxs-dashboard f-25',
     levelType: 'Teacher',
-    items: [
-      {
-        text: 'Teacher',
-        path: '/dashboard',
-      },
-    ],
+    path: '/dashboard',
   },
   {
     text: 'PROFILE',
@@ -235,7 +230,7 @@ export const navigation = [
     levelType: 'Teacher',
   },
   {
-    text: 'STUDENT',
+    text: 'STUDENTS',
     path: '/Student',
     icon: 'fas fa-user-graduate',
     levelType: 'Teacher',
@@ -247,7 +242,7 @@ export const navigation = [
   //   levelType: 'Teacher',
   // },
   {
-    text: 'RESULT',
+    text: 'MANAGE RESULT',
     path: '/student-result',
     icon: 'fas fa-chart-bar',
     levelType: 'Teacher',
@@ -259,7 +254,7 @@ export const navigation = [
     levelType: 'Teacher',
   },
   {
-    text: 'GALLARY',
+    text: 'GALLERY',
     path: '/gallary',
     icon: 'fas fa-images',
     levelType: 'Teacher',

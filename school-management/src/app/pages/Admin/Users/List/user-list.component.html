@@ -96,6 +96,7 @@
       (onToolbarPreparing)="onGrdUsersToolbarPreparing($event)"
       (onRowClick)="onGrdUsersRowClick($event)"
       (onExporting)="onExporting($event)"
+      (onCellPrepared)="onGrdCellPrepared($event)"
     >
       <dxo-search-panel
         [visible]="true"
@@ -133,7 +134,7 @@
       <dxi-column dataField="roleName" caption="Role" alignment="center">
       </dxi-column>
       <dxi-column dataField="phoneNo" caption="Phone"> </dxi-column>
-      <dxi-column dataField="isActive" caption="Active"> </dxi-column>
+      <!-- <dxi-column dataField="isActive" caption="Active"> </dxi-column> -->
 
       <dxi-column
         dataField="id"

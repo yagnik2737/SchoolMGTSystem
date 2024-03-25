@@ -158,13 +158,26 @@ namespace ManageBackend.Services.Teachers
 
 
       
-        public async Task<List<ManageBackend.Models.Teacher>> GetAllTeachers(int? standID)
+        public async Task<dynamic> GetAllTeachers(int? standID)
         {
+            var teachers = await _context.Teachers.Select(t => new {
+             Id = t.Id ,
+
+             FirstName = t.FirstName + " " + t.LastName ,
 
 
-            var teachers = await _context.Teachers.ToListAsync();
+             EmailAddress = t.EmailAddress ,
+              
+             PhoneNo = t.PhoneNo ,
 
+             StandardId = t.StandardId ,
 
+             IsActive = t.IsActive ,
+
+             ByteImg = t.ByteImg ,
+
+             TeacherId = "VT03"+ t.Id.ToString("000")
+    }).ToListAsync();
             return teachers;
         }
     }

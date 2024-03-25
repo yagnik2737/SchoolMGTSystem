@@ -19,6 +19,9 @@ import {
 import { ComponentHelper } from 'src/app/global/helpers/component.helper';
 import { StudentDetailComponent } from '../Detail/student-detail.component';
 import { CustomDialogHelper } from 'src/app/global/helpers/custom-dialog.helper';
+import { UserProfileService } from 'src/app/global/services/user-profile.service';
+import { TeacherService } from '../../Teacher/teacherService';
+import { GlobalClass } from 'src/app/global/helpers/globalClass';
 
 @Component({
   selector: 'app-student-list',
@@ -38,6 +41,9 @@ export class StudentListComponent extends ListBase implements OnInit {
     private Standard: SubjectService,
     public gridListHelper: GridListHelper,
     public spin: NgxSpinnerService,
+    public userpro: UserProfileService,
+    public teacherser: TeacherService,
+    public global: GlobalClass,
     private componentFactoryResolver: ComponentFactoryResolver
   ) {
     super(spin);
@@ -48,19 +54,50 @@ export class StudentListComponent extends ListBase implements OnInit {
   }
 
   private initPageData = () => {
-    this.dtsStandList.push({ text: 'All', value: null });
-    this.Standard.getStandard().subscribe((data: any) => {
-      data.forEach((ele) => {
-        this.dtsStandList.push({ text: ele.name, value: ele.id });
+    if (this.userpro.RoleId != '4') {
+      this.dtsStandList.push({ text: 'All', value: null });
+      this.Standard.getStandard().subscribe((data: any) => {
+        data.forEach((ele) => {
+          this.dtsStandList.push({ text: ele.name, value: ele.id });
+        });
       });
-      console.log(this.dtsStandList, 'stander');
-    });
+    } else {
+      this.teacherser
+        .getTeacherById(this.userpro.UserId)
+        .subscribe((res: any) => {
+          this.Standard.getStandard().subscribe((data: any) => {
+            data.forEach((ele) => {
+              if (
+                this.GetNumArrayFromCSV(res.teacherObj['standardId']).includes(
+                  ele.id
+                )
+              )
+                this.dtsStandList.push({ text: ele.name, value: ele.id });
+            });
+            this.selectedStand = this.dtsStandList[0].value;
+            this.onDropValueChange({ value: this.dtsStandList[0].value });
+          });
+        });
+    }
+    // this.selectedStand = this.dtsStandList[0].value;
     this.TogglegridLoadingPanel(false);
     this.initData();
   };
 
+  GetNumArrayFromCSV(csvText: string): Array<any> {
+    var result: Array<any> = [];
+    if (csvText != null && csvText != '') {
+      csvText.split(',').forEach((ele) => {
+        result.push(Number.parseInt(ele));
+      });
+    }
+    return result;
+  }
+
   private initData() {
-    this.getStudent();
+    if (this.userpro.RoleId != '4') {
+      this.getStudent();
+    }
   }
 
   public onGrdUsersToolbarPreparing(e: any) {
@@ -143,7 +180,7 @@ export class StudentListComponent extends ListBase implements OnInit {
     this.gridListHelper.onDoubleClick(e);
   }
 
-  public showStudentDetail(entity, Username) {
+  public showStudentDetail(entity, Username, IsviewOnly = false) {
     this.editUserComponentRef = ComponentHelper.addComponent(
       this.componentFactoryResolver,
       this.componentContainer,
@@ -154,6 +191,10 @@ export class StudentListComponent extends ListBase implements OnInit {
       detailInstance.popupTitle = 'New Student';
     } else {
       detailInstance.popupTitle = 'Student - ' + Username;
+    }
+
+    if (IsviewOnly) {
+      detailInstance.IsViewOnly = true;
     }
 
     detailInstance.StudentId = entity == null ? 0 : entity;
@@ -172,9 +213,9 @@ export class StudentListComponent extends ListBase implements OnInit {
     });
   }
 
-  onBtnEditClick(data: any) {
+  onBtnEditClick(data: any, IsVIewOnly = false) {
     super.ToggleLoadingPanel(true);
-    this.showStudentDetail(data.id, data.firstName);
+    this.showStudentDetail(data.id, data.firstName, IsVIewOnly);
   }
 
   onBtnDeleteClick(id: any) {

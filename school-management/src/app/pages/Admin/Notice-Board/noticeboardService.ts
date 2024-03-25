@@ -8,9 +8,11 @@ import { ServiceBase } from 'src/app/global/base-class/service-base';
 })
 export class NoticeBoardService extends ServiceBase {
   private readonly defaultURL = this.apiUrlDomain;
-  private readonly getAllStudentURL = this.defaultURL + 'NoticeBoard/';
-  private readonly getByIdURL = this.defaultURL + 'NoticeBoard/GetSingleNotice/';
-  private readonly InsertUpdateNoticeURL = this.defaultURL + 'NoticeBoard/InsertUpdateNotice/';
+  private readonly getAllStudentURL = this.defaultURL + 'NoticeBoard';
+  private readonly getByIdURL =
+    this.defaultURL + 'NoticeBoard/GetSingleNotice/';
+  private readonly InsertUpdateNoticeURL =
+    this.defaultURL + 'NoticeBoard/InsertUpdateNotice/';
 
   constructor(private http: HttpClient) {
     super();
@@ -21,15 +23,14 @@ export class NoticeBoardService extends ServiceBase {
   }
 
   getAllNotice() {
-      return this.http.get(this.getAllStudentURL);
+    return this.http.get(this.getAllStudentURL);
   }
 
   InsertUpdateNotice(object: any) {
     return this.http.post(this.InsertUpdateNoticeURL, object);
   }
 
-  deletestudent(id : any){
+  deletestudent(id: any) {
     // return this.http.delete(this.DeleteStudentURL + id);
   }
-
 }

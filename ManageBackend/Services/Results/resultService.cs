@@ -108,7 +108,7 @@ namespace ManageBackend.Services.Results
                             s6marks = await getsubjectNameById(subjects.S6id, db) == "" ? "" : result.s6marks.ToString(),
                             s7marks = await getsubjectNameById(subjects.S7id, db) == "" ? "" : result.s7marks.ToString(),
                             decison = result.decison,
-                            percentage = result.percentage,
+                            percentage = result.decison.Trim().ToLower() == "fail" ? "-" : result.percentage != null ? Math.Round( (float)result.percentage , 2).ToString() : "" ,
                             grade = result.grade,
                         };
 
@@ -293,6 +293,7 @@ namespace ManageBackend.Services.Results
             {
                 if (item.ResultId == 0)
                 {
+                    item.Persantage = item.Persantage != null ? (float)item.Persantage : null;
                     _context.Results.AddAsync(item);
                     await _context.SaveChangesAsync();
                 }

@@ -86,6 +86,16 @@ export class UserListComponent extends ListBase implements OnInit {
     });
   }
 
+  onGrdCellPrepared(e: any) {
+    if (e.rowType === 'data') {
+      if (e.data?.isActive) {
+        e.cellElement.style.color = '#00354d;';
+      } else {
+        e.cellElement.style.color = 'red';
+      }
+    }
+  }
+
   public showUserDetail(entity, Username) {
     this.editUserComponentRef = ComponentHelper.addComponent(
       this.componentFactoryResolver,

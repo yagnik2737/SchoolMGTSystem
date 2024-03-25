@@ -18,6 +18,7 @@ import {
   DropDownListOptions,
 } from 'src/app/global/helpers/utility-classes';
 import { TeacherDetailComponent } from '../Detail/teacher-detail.component';
+import { UserProfileService } from 'src/app/global/services/user-profile.service';
 
 @Component({
   selector: 'app-teacher-list',
@@ -37,6 +38,7 @@ export class TeacherListComponent extends ListBase implements OnInit {
     private Standard: SubjectService,
     public gridListHelper: GridListHelper,
     public spin: NgxSpinnerService,
+    public userpro : UserProfileService ,
     private componentFactoryResolver: ComponentFactoryResolver
   ) {
     super(spin);
@@ -70,12 +72,32 @@ export class TeacherListComponent extends ListBase implements OnInit {
     );
   }
 
-  private onDropValueChange = (args) => {
-    if (args != null) {
-      this.selectedStand = args.value;
+  // private onDropValueChange = (args) => {
+  //   if (args != null) {
+  //     this.selectedStand = args.value;
+  //   }
+  //   this.getTeacher();
+  // };
+
+  onGrdCellPrepared(e: any) {
+    if (e.rowType === 'data') {
+      if (e.data?.isActive) {
+        e.cellElement.style.color = '#00354d;';
+      } else {
+        e.cellElement.style.color = 'red';
+      }
     }
-    this.getTeacher();
-  };
+  }
+
+  CustomizePhoneNp(value: any) {
+    var firstINd = String(value.valueText).slice(0, 1);
+    var last = String(value.valueText).slice(
+      1,
+      String(value.valueText).length - 1
+    );
+
+    return `+${firstINd}1 ${last}`;
+  }
 
   onBtnAddStudentClicked = () => {
     super.ToggleLoadingPanel(true);

@@ -49,10 +49,10 @@
         </dxi-item>
 
         <dxi-item [colSpan]="2">
-          <ng-container *ngIf="RoleId == '1'">
-            <dx-check-box text="Is Published" formControlName="isPublished">
-            </dx-check-box
-          ></ng-container>
+
+            <dx-check-box [readOnly]="RoleId != '1'" text="Is Published" formControlName="isPublished">
+            </dx-check-box>
+
         </dxi-item>
 
         <dxi-item

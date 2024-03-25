@@ -11,10 +11,7 @@
 >
   <dxo-animation [hide]="hideAnimation" [show]="showAnimation"> </dxo-animation>
 
-  <dx-scroll-view
-    *dxTemplate="let data of 'content'"
-    class="dx-pop-content"
-  >
+  <dx-scroll-view *dxTemplate="let data of 'content'" class="dx-pop-content">
     <form [formGroup]="rForm">
       <dx-form
         #frmUserDetails
@@ -118,6 +115,7 @@
 
           <dxi-item>
             <dx-text-box
+              [readOnly]="true"
               label="Employee Code "
               formControlName="empCode"
             ></dx-text-box>
@@ -186,7 +184,8 @@
                 [max]="now"
                 [min]="min"
                 label="Birth Date"
-                [min]="min" [max]="now"
+                [min]="min"
+                [max]="now"
                 formControlName="birthDate"
                 (onValueChanged)="SetAgebybirthdate($event)"
               >

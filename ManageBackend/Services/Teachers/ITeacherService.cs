@@ -15,6 +15,6 @@ namespace ManageBackend.Services.Teachers
         public Task<TeacherBasicDTO> Update(TeacherDTO teacherobj);
 
         public Task<bool> Teacherdelete(int id);
-        public Task<List<ManageBackend.Models.Teacher>> GetAllTeachers(int? standID);
+        public Task<dynamic> GetAllTeachers(int? standID);
     }
 }

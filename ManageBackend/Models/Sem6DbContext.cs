@@ -174,7 +174,6 @@ public partial class Sem6DbContext : DbContext
             entity.Property(e => e.Grad)
                 .HasMaxLength(10)
                 .IsFixedLength();
-            entity.Property(e => e.Persantage).HasColumnType("decimal(18, 0)");
         });
 
         modelBuilder.Entity<Role>(entity =>

@@ -47,7 +47,7 @@ namespace ManageBackend.Controllers
 
                     if (result != null)
                     {
-                        return Ok(new { success = true, message = "User Updated successfully", });
+                        return Ok(new { success = true, message = "Student Updated successfully", });
                     }
                     else
                     {
@@ -61,7 +61,7 @@ namespace ManageBackend.Controllers
 
                     if (result != null)
                     {
-                        return Ok(new { success = true, message = "User created successfully", });
+                        return Ok(new { success = true, message = "Student created successfully", });
                     }
                     else
                     {

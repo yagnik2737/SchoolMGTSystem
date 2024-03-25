@@ -68,6 +68,7 @@
       <dxi-column
         dataField="stuCode"
         caption="GR.No"
+        [allowHeaderFiltering]="false"
         [showInColumnChooser]="true"
       >
       </dxi-column>
@@ -146,6 +147,7 @@
       <div *dxTemplate="let buttonInfo of 'buttonTemplate'">
         <div class="d-con-cell-action">
           <dx-button
+            *ngIf="userpro.RoleId == '1' || userpro.RoleId == '2'"
             icon="edit"
             type="success"
             class="grd-btn"
@@ -154,11 +156,21 @@
           >
           </dx-button>
           <dx-button
+            *ngIf="userpro.RoleId == '1'"
             icon="trash"
             type="danger"
             class="grd-btn ms-2"
             id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
             (click)="onBtnDeleteClick(buttonInfo.data.id)"
+          >
+          </dx-button>
+          <dx-button
+            *ngIf="userpro.RoleId == '4'"
+            icon="eyeopen"
+            type="default"
+            class="grd-btn ms-2"
+            id="btnMoreActions-{{ buttonInfo.row.rowIndex }}"
+            (click)="onBtnEditClick(buttonInfo.data, true)"
           >
           </dx-button>
         </div>

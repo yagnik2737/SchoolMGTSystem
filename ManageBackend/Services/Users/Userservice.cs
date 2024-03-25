@@ -96,7 +96,7 @@ namespace ManageBackend.Services.Users
                                    UserName = US.FirstName + " " + US.LastName,
                                    EmailAddress = US.EmailAddress,
                                    RoleName = Rol.Title,
-                                   EmpCode = "Adm-" + US.Id.ToString(),
+                                   EmpCode = "VA01" + US.Id.ToString("000"),
                                    PhoneNo = US.PhoneNo,
                                    IsActive = (bool)US.IsActive ? US.IsActive : false,
                                    ImgUrl = US.ByteImg != null ? US.ByteImg : Enums.Defautimg.Admin,
@@ -118,7 +118,7 @@ namespace ManageBackend.Services.Users
                 {
                     var maper = _mapper.Map<UserBasicDTO,User>(inputDTO , userEntity);
                     maper.ModifiedDate = DateTime.Now;
-                    maper.EmpCode = "Adm-" + maper.Id.ToString();
+                    maper.EmpCode = "VA01" + maper.Id.ToString("000");
                     _context.Users.Update(maper);
                     await _context.SaveChangesAsync();
                     var attechemnt =await UpdateAttechment(userdata.attchmentObj, maper.Id);

@@ -34,10 +34,11 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
   public pdfViewerComponentRef: ComponentRef<PdfViewerComponent>;
   @ViewChild('componentContainer', { static: false, read: ViewContainerRef })
   componentContainer: ViewContainerRef;
+  public IsViewOnly: any = false;
   public popupToolbarItems: any[];
   public rForm: FormGroup;
   public DocForm: FormGroup;
-  public dtsStates: any = []; 
+  public dtsStates: any = [];
   public StudentId: number = 0;
   public dtsCitys: any = [];
   standards: any = [];
@@ -96,7 +97,9 @@ export class StudentDetailComponent extends DetailBase implements OnInit {
       createdDate: new FormControl(null),
     });
 
-    this.initPopupToolbarItems();
+    if (!this.IsViewOnly) {
+      this.initPopupToolbarItems();
+    }
     this.popupVisible = true;
 
     this.rForm.controls['stateId'].valueChanges.subscribe((res) => {

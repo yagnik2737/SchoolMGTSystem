@@ -61,7 +61,7 @@ export class TeacherDetailComponent extends DetailBase implements OnInit {
   ) {
     super(spinnerser);
   }
-  
+
   ngOnInit(): void {
     this.rForm = this.fb.group({
       id: new FormControl(0),
@@ -79,7 +79,7 @@ export class TeacherDetailComponent extends DetailBase implements OnInit {
       password: new FormControl(null),
       birthDate: new FormControl(null, Validators.required),
       isActive: new FormControl(true),
-      createdById: new FormControl(null),
+      createdById: new FormControl(this.userprofileser.UserId),
       address: new FormControl(null, Validators.required),
       pinCode: new FormControl(null),
       notes: new FormControl(null),

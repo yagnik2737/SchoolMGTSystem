@@ -36,6 +36,10 @@ export class UserDetailComponent extends DetailBase implements OnInit {
       id: 2,
       name: 'Administrator',
     },
+    {
+      id: 1,
+      name: 'Super Admin',
+    },
   ];
 
   rForm: FormGroup;
