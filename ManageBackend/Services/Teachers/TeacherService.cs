@@ -165,7 +165,6 @@ namespace ManageBackend.Services.Teachers
 
              FirstName = t.FirstName + " " + t.LastName ,
 
-
              EmailAddress = t.EmailAddress ,
               
              PhoneNo = t.PhoneNo ,
